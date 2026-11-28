@@ -335,6 +335,7 @@ function render(data){
         '<div class="row"><span class="k">' + dt('pickup') + '</span><span class="v">' + esc(active.pickup.address||dt('store')) + '</span></div>' +
         '<div class="row"><span class="k">' + dt('dropoff') + '</span><span class="v">' + esc(active.dropoff.address||dt('customer')) + '</span></div>' +
         '<div class="row"><span class="k">' + dt('customer') + '</span><span class="v">' + esc((active.customer&&active.customer.name)||dt('customer')) + '</span></div>' +
+        (active.dropoff && active.dropoff.notes ? '<p class="muted" style="margin-top:6px">📝 ' + esc(active.dropoff.notes) + '</p>' : '') +   /* 29 Nov 2026: the customer's delivery instructions */
         '<div class="row"><span class="k">' + dt('youEarn') + '</span><span class="v">' + money(active.fare&&active.fare.driverEarning) + '</span></div>' +
         codeBox + step + drop +
         '<div class="err" id="stepErr"></div>' +
