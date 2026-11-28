@@ -278,8 +278,10 @@ const API = (() => {
     async function solGetAudit(id) { return await request('GET', '/api/sol/' + id + '/audit'); }
 
     // ─── Store Orders ───
-    async function createOrder(storeId, items, paymentMethod, deliveryType, deliveryAddress, isDiasporaOrder, recipient, notes, deliveryFee) {
+    async function createOrder(storeId, items, paymentMethod, deliveryType, deliveryAddress, isDiasporaOrder, recipient, notes, deliveryFee, extra) {
         const body = { storeId, items, paymentMethod, deliveryType: deliveryType || 'delivery' };
+        // 29 Nov 2026: dine-in carries the table number from the restaurant's QR card
+        if (extra && extra.tableNumber) body.tableNumber = extra.tableNumber;
         if (deliveryAddress) body.deliveryAddress = deliveryAddress;
         if (isDiasporaOrder) body.isDiasporaOrder = true;
         if (recipient) body.recipient = recipient;

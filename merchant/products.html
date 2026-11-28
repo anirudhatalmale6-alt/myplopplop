@@ -62,6 +62,7 @@
     <div class="mp-field"><label id="lbCat"></label><input class="mp-input" id="pCat" maxlength="60"></div>
     <div class="mp-field"><label id="lbDesc"></label><textarea class="mp-textarea" id="pDesc" maxlength="500"></textarea></div>
     <label class="mp-hours-closed" style="margin-bottom:var(--space-md);"><input type="checkbox" id="pInStock" checked> <span id="lbInStock"></span></label>
+    <label class="mp-hours-closed" style="margin-bottom:var(--space-md);"><input type="checkbox" id="pFeatured"> <span id="lbFeatured"></span></label>
     <div style="display:flex;gap:8px;">
       <button class="mp-btn mp-btn-ghost" style="flex:1;" id="pCancel"></button>
       <button class="mp-btn mp-btn-red" style="flex:2;" id="pSave"></button>
@@ -97,6 +98,11 @@
     del:      { kr:'Efase', fr:'Supprimer', en:'Delete', es:'Borrar' },
     confirmDel:{ kr:'Efase pwodwi sa a ?', fr:'Supprimer ce produit ?', en:'Delete this product?', es:'¿Borrar este producto?' },
     out:      { kr:'Fini nan estòk', fr:'Rupture de stock', en:'Out of stock', es:'Agotado' },
+    /* 29 Nov 2026: dish of the day + one-tap sold out */
+    featured: { kr:'⭐ Plat du jou (parèt anlè nan meni an)', fr:'⭐ Plat du jour (affiché en haut du menu)', en:'⭐ Dish of the day (shown at the top of the menu)', es:'⭐ Plato del día (arriba del menú)' },
+    featBadge:{ kr:'⭐ Plat du jou', fr:'⭐ Plat du jour', en:'⭐ Dish of the day', es:'⭐ Plato del día' },
+    markOut:  { kr:'Epuize', fr:'Épuisé', en:'Sold out', es:'Agotado' },
+    markIn:   { kr:'Disponib', fr:'Disponible', en:'Available', es:'Disponible' },
     needName: { kr:'Mete yon non ak yon pri.', fr:'Indiquez un nom et un prix.', en:'Enter a name and a price.', es:'Pon nombre y precio.' },
     tooBig:   { kr:'Foto a twò gwo.', fr:'Photo trop lourde.', en:'Photo too heavy.', es:'Foto muy pesada.' }
   };
@@ -144,9 +150,11 @@
             '<div class="mp-row-sub">' + MP.money(p.price) +
               (p.category ? ' · ' + MP.esc(p.category) : '') +
               (p.inStock === false ? ' · <span style="color:var(--error);font-weight:600;">' + L_('out') + '</span>' : '') +
+              (p.isFeatured ? ' · <span style="color:#B45309;font-weight:700;">' + L_('featBadge') + '</span>' : '') +
             '</div>' +
           '</div>' +
           '<div class="mp-row-actions">' +
+            '<button class="mp-btn mp-btn-sm ' + (p.inStock === false ? 'mp-btn-blue' : 'mp-btn-ghost') + '" data-stock="' + p._id + '">' + (p.inStock === false ? L_('markIn') : L_('markOut')) + '</button>' +
             '<button class="mp-btn mp-btn-ghost mp-btn-sm" data-edit="' + p._id + '">' + L_('edit') + '</button>' +
             '<button class="mp-btn mp-btn-ghost mp-btn-sm" data-del="' + p._id + '" style="color:var(--error);">✕</button>' +
           '</div></div>';
@@ -172,6 +180,18 @@
     document.querySelectorAll('[data-del]').forEach(function (b) {
       b.addEventListener('click', function () { del(b.dataset.del); });
     });
+    /* one tap: sold out <-> available (the menu hides / shows it at once) */
+    document.querySelectorAll('[data-stock]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var p = products.filter(function (x) { return x._id === b.dataset.stock; })[0]; if (!p) return;
+        b.disabled = true;
+        MP.req('PUT', '/api/stores/products/' + p._id, { inStock: p.inStock === false }).then(function (d) {
+          if (!d || !d.success) throw new Error('failed');
+          products = products.map(function (x) { return x._id === p._id ? d.data : x; });
+          render(); MP.toast(MP.t('saved'), 'success');
+        }).catch(function () { b.disabled = false; MP.toast(MP.t('saveFail'), 'error'); });
+      });
+    });
   }
 
   /* ---- modal ---- */
@@ -184,6 +204,7 @@
     document.getElementById('lbCat').textContent = L_('cat');
     document.getElementById('lbDesc').textContent = L_('desc');
     document.getElementById('lbInStock').textContent = L_('inStock');
+    document.getElementById('lbFeatured').textContent = L_('featured');
     document.getElementById('pPick').textContent = L_('choose');
     document.getElementById('pClear').textContent = L_('remove');
     document.getElementById('pCancel').textContent = L_('cancel');
@@ -206,6 +227,7 @@
     document.getElementById('pCat').value = p ? (p.category || '') : '';
     document.getElementById('pDesc').value = p ? (p.description || '') : '';
     document.getElementById('pInStock').checked = p ? p.inStock !== false : true;
+    document.getElementById('pFeatured').checked = !!(p && p.isFeatured);
     setPhoto(p && p.images && p.images[0]);
     modal.classList.add('open');
   }
@@ -234,7 +256,8 @@
       description: document.getElementById('pDesc').value.trim(),
       images: photo ? [photo] : [],
       stockQuantity: stockRaw === '' ? -1 : (parseInt(stockRaw, 10) || 0),
-      inStock: document.getElementById('pInStock').checked
+      inStock: document.getElementById('pInStock').checked,
+      isFeatured: document.getElementById('pFeatured').checked
     };
     btn.disabled = true; btn.textContent = L_('saving');
     var call = editing

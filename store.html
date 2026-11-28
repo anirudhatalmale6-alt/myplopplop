@@ -204,6 +204,9 @@
     transition: all var(--transition-fast);
 }
 .product-card.sold-out { opacity: .62; }
+/* 29 Nov 2026: dish of the day + table banner */
+.product-category-title.special { color:#B45309; }
+.table-banner { margin:4px 0 14px; padding:12px 14px; border-radius:12px; background:#F0FDF4; border:1px solid #86EFAC; color:#14532D; font-weight:700; font-size:.92rem; line-height:1.4; }
 .product-card.sold-out .product-price { text-decoration: line-through; }
 .stock-badge { display:inline-block; font-size:.72rem; font-weight:700; padding:4px 10px; border-radius:999px; white-space:nowrap; }
 .stock-badge.out { background:#FDE2E4; color:#B3122B; }
@@ -855,27 +858,27 @@ var STORE_TXT = {
           deliveryDist: 'Livrezon dapre distans', deliveryFrom: 'Livrezon apati {p}', add: '+ Ajoute', qty: 'Kantite',
           addCart: 'Mete nan panye — {p}', address: 'Adrès', delivery: 'Livrezon', eta: 'Tan', minutes: '{n} minit',
           rating: 'Nòt', status: 'Estati', verifiedMerchant: 'Machann verifye',
-          book: '📅 Pran Randevou', byAppt: '📅 Sou randevou', bookTitle: 'Chwazi yon jou ak yon lè', noDays: 'Pa gen randevou disponib kounye a.', callBiz: 'Rele oswa ekri biznis la', loadingB: 'N ap chaje...', freeOnSite: 'Gratis — peye sou plas', spots: '{n} plas', loadFail: 'Paj randevou yo pa ka chaje. Eseye ankò.', servicesH: 'Sèvis' },
+          book: '📅 Pran Randevou', byAppt: '📅 Sou randevou', bookTitle: 'Chwazi yon jou ak yon lè', noDays: 'Pa gen randevou disponib kounye a.', callBiz: 'Rele oswa ekri biznis la', loadingB: 'N ap chaje...', freeOnSite: 'Gratis — peye sou plas', spots: '{n} plas', loadFail: 'Paj randevou yo pa ka chaje. Eseye ankò.', servicesH: 'Sèvis', special: '⭐ Plat du jou', tableOn: '🍽️ Ou nan tab {t}: kòmand ou ap sèvi sou plas, san frè livrezon.' },
     fr: { added: '{name} ajouté au panier', item: '{n} article', items: '{n} articles', back: 'Retour aux boutiques', open: 'Ouvert', closed: 'Fermé', verified: '✓ Vérifié', reviews: '{n} avis',
           deliveryDist: 'Livraison selon la distance', deliveryFrom: 'Livraison à partir de {p}', add: '+ Ajouter', qty: 'Quantité',
           addCart: 'Ajouter au panier — {p}', address: 'Adresse', delivery: 'Livraison', eta: 'Délai', minutes: '{n} minutes',
           rating: 'Note', status: 'Statut', verifiedMerchant: 'Marchand vérifié',
-          book: '📅 Prendre rendez-vous', byAppt: '📅 Sur rendez-vous', bookTitle: 'Choisissez un jour et une heure', noDays: 'Aucun rendez-vous disponible pour le moment.', callBiz: 'Appelez ou écrivez à l’entreprise', loadingB: 'Chargement...', freeOnSite: 'Gratuit — payer sur place', spots: '{n} place(s)', loadFail: 'Impossible de charger les rendez-vous. Réessayez.', servicesH: 'Services' },
+          book: '📅 Prendre rendez-vous', byAppt: '📅 Sur rendez-vous', bookTitle: 'Choisissez un jour et une heure', noDays: 'Aucun rendez-vous disponible pour le moment.', callBiz: 'Appelez ou écrivez à l’entreprise', loadingB: 'Chargement...', freeOnSite: 'Gratuit — payer sur place', spots: '{n} place(s)', loadFail: 'Impossible de charger les rendez-vous. Réessayez.', servicesH: 'Services', special: '⭐ Plat du jour', tableOn: '🍽️ Vous êtes à la table {t} : votre commande est servie sur place, sans frais de livraison.' },
     en: { added: 'Added {name} to cart', item: '{n} item', items: '{n} items', back: 'Back to Stores', open: 'Open Now', closed: 'Closed', verified: '✓ Verified', reviews: '{n} reviews',
           deliveryDist: 'Delivery priced by distance', deliveryFrom: 'Delivery from {p}', add: '+ Add', qty: 'Quantity',
           addCart: 'Add to Cart — {p}', address: 'Address', delivery: 'Delivery', eta: 'ETA', minutes: '{n} minutes',
           rating: 'Rating', status: 'Status', verifiedMerchant: 'Verified Merchant',
-          book: '📅 Book an appointment', byAppt: '📅 By appointment', bookTitle: 'Choose a day and a time', noDays: 'No appointments available right now.', callBiz: 'Call or message the business', loadingB: 'Loading...', freeOnSite: 'Free — pay on site', spots: '{n} spot(s)', loadFail: 'Appointments could not load. Try again.', servicesH: 'Services' },
+          book: '📅 Book an appointment', byAppt: '📅 By appointment', bookTitle: 'Choose a day and a time', noDays: 'No appointments available right now.', callBiz: 'Call or message the business', loadingB: 'Loading...', freeOnSite: 'Free — pay on site', spots: '{n} spot(s)', loadFail: 'Appointments could not load. Try again.', servicesH: 'Services', special: '⭐ Dish of the day', tableOn: '🍽️ You are at table {t}: your order is served at your table, no delivery fee.' },
     es: { added: '{name} añadido al carrito', item: '{n} artículo', items: '{n} artículos', back: 'Volver a las tiendas', open: 'Abierto', closed: 'Cerrado', verified: '✓ Verificado', reviews: '{n} reseñas',
           deliveryDist: 'Entrega según la distancia', deliveryFrom: 'Entrega desde {p}', add: '+ Añadir', qty: 'Cantidad',
           addCart: 'Añadir al carrito — {p}', address: 'Dirección', delivery: 'Entrega', eta: 'Tiempo', minutes: '{n} minutos',
           rating: 'Calificación', status: 'Estado', verifiedMerchant: 'Comerciante verificado',
-          book: '📅 Reservar cita', byAppt: '📅 Con cita', bookTitle: 'Elige un día y una hora', noDays: 'No hay citas disponibles por ahora.', callBiz: 'Llama o escribe al negocio', loadingB: 'Cargando...', freeOnSite: 'Gratis — paga en el lugar', spots: '{n} lugar(es)', loadFail: 'No se pudieron cargar las citas. Inténtalo de nuevo.', servicesH: 'Servicios' },
+          book: '📅 Reservar cita', byAppt: '📅 Con cita', bookTitle: 'Elige un día y una hora', noDays: 'No hay citas disponibles por ahora.', callBiz: 'Llama o escribe al negocio', loadingB: 'Cargando...', freeOnSite: 'Gratis — paga en el lugar', spots: '{n} lugar(es)', loadFail: 'No se pudieron cargar las citas. Inténtalo de nuevo.', servicesH: 'Servicios', special: '⭐ Plato del día', tableOn: '🍽️ Estás en la mesa {t}: tu pedido se sirve en el local, sin costo de entrega.' },
     pt: { added: '{name} adicionado ao carrinho', item: '{n} item', items: '{n} itens', back: 'Voltar às lojas', open: 'Aberto', closed: 'Fechado', verified: '✓ Verificado', reviews: '{n} avaliações',
           deliveryDist: 'Entrega conforme a distância', deliveryFrom: 'Entrega a partir de {p}', add: '+ Adicionar', qty: 'Quantidade',
           addCart: 'Adicionar ao carrinho — {p}', address: 'Endereço', delivery: 'Entrega', eta: 'Prazo', minutes: '{n} minutos',
           rating: 'Avaliação', status: 'Status', verifiedMerchant: 'Comerciante verificado',
-          book: '📅 Marcar horário', byAppt: '📅 Com hora marcada', bookTitle: 'Escolha um dia e um horário', noDays: 'Nenhum horário disponível agora.', callBiz: 'Ligue ou escreva para o negócio', loadingB: 'Carregando...', freeOnSite: 'Grátis — pague no local', spots: '{n} vaga(s)', loadFail: 'Não foi possível carregar os horários. Tente de novo.', servicesH: 'Serviços' }
+          book: '📅 Marcar horário', byAppt: '📅 Com hora marcada', bookTitle: 'Escolha um dia e um horário', noDays: 'Nenhum horário disponível agora.', callBiz: 'Ligue ou escreva para o negócio', loadingB: 'Carregando...', freeOnSite: 'Grátis — pague no local', spots: '{n} vaga(s)', loadFail: 'Não foi possível carregar os horários. Tente de novo.', servicesH: 'Serviços', special: '⭐ Prato do dia', tableOn: '🍽️ Você está na mesa {t}: seu pedido é servido no local, sem taxa de entrega.' }
 };
 /* 4 Nov 2026 (Jeffery, PATENTE): the badge HaitiBiznis gives after verification. 🟢 only while the Patente's fiscal
    year is current (or in its renewal window, Oct-Jan); otherwise 🟡 - identity verified, never "legally registered". */
@@ -1108,13 +1111,15 @@ function buildStoreFromAPI(s, products) {
             category: p.category || 'Products',
             image: (p.images && p.images.length) ? p.images[0] : '',
             inStock: p.inStock !== false,
-            stockQuantity: p.stockQuantity
+            stockQuantity: p.stockQuantity,
+            featured: p.isFeatured === true          // 29 Nov 2026: "⭐ Plat du jou", set by the restaurant
         };
     });
     var catMap = { restaurant:'restaurants', supermarket:'supermarkets', hardware:'hardware', pharmacy:'pharmacies', wholesale:'wholesale', retail:'retail', bakery:'restaurants', other:'retail', beauty:'services', health:'services', services:'services' };
     return {
         /* 24 Nov 2026: barber / salon / spa / clinic / consultant = SERVICE shop: "Pran Randevou" (Tikè Lakay), no cart, no delivery */
         service: ['beauty', 'health', 'services'].indexOf(s.category) >= 0,
+        restaurant: s.category === 'restaurant',
         id: s._id,
         slug: s.slug,
         name: s.name,
@@ -1350,12 +1355,35 @@ bannerHTML += '</div>';
 document.getElementById('storeBanner').innerHTML = bannerHTML;
 
 // ===== RENDER PRODUCTS (grouped by category) =====
+/* 29 Nov 2026: a table QR (store.html?slug=…&table=4) = the customer is sitting in the restaurant.
+   Kept 6 h for THIS shop only; checkout then offers "Sou plas · Tab 4" (no delivery, no driver). */
+function tableHere() {
+    if (!store || !store.fromAPI || !store.restaurant) return '';
+    try {
+        var q = String(params.get('table') || '').replace(/[^0-9A-Za-z \-]/g, '').trim().slice(0, 8);
+        if (q) localStorage.setItem('mpp_table', JSON.stringify({ sid: String(store.id), slug: store.slug, table: q, at: Date.now() }));
+        var t = JSON.parse(localStorage.getItem('mpp_table') || 'null');
+        if (t && t.table && Date.now() - (t.at || 0) < 6 * 3600 * 1000 && (t.sid === String(store.id) || t.slug === store.slug)) return String(t.table);
+    } catch (e) {}
+    return '';
+}
+function escTxt(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function renderProducts() {
     var container = document.getElementById('productsContainer');
     // Group products by category
     var groups = {};
     var order = [];
+    /* 29 Nov 2026: the restaurant's dish of the day first */
+    var SPECIAL = sl('special');
     store.products.forEach(function(p) {
+        if (p.featured && !isSoldOut(p)) {
+            if (!groups[SPECIAL]) { groups[SPECIAL] = []; order.unshift(SPECIAL); }
+            groups[SPECIAL].push(p);
+            return;
+        }
+    });
+    store.products.forEach(function(p) {
+        if (p.featured && !isSoldOut(p)) return;
         var cat = p.category || 'Other';
         if (!groups[cat]) {
             groups[cat] = [];
@@ -1365,6 +1393,8 @@ function renderProducts() {
     });
 
     var html = '';
+    var tbl = tableHere();
+    if (tbl) html += '<div class="table-banner">' + escTxt(sl('tableOn', { t: tbl })) + '</div>';
     if (store.products.length === 0) {
         html += '<div style="text-align:center;padding:48px 20px;">';
         html += '  <div style="font-size:3rem;margin-bottom:16px;">📦</div>';
@@ -1376,7 +1406,7 @@ function renderProducts() {
         html += '</div>';
     }
     order.forEach(function(catName) {
-        html += '<h3 class="product-category-title">' + catName + '</h3>';
+        html += '<h3 class="product-category-title' + (catName === SPECIAL ? ' special' : '') + '">' + catName + '</h3>';
         html += '<div class="product-list">';
         groups[catName].forEach(function(p) {
             var soldOut = isSoldOut(p);

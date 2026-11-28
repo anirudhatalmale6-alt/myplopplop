@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#D21034">
+<title>QR Meni — MyPlopPlop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png">
+<link rel="shortcut icon" href="../favicon.ico">
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/merchant.css">
+<style>
+/* 29 Nov 2026: the restaurant's QR menu + table cards (dine-in) */
+.qr-main { text-align:center; }
+.qr-main img { width:240px; max-width:80%; image-rendering:pixelated; border:1px solid var(--gray-200,#E2E8F0); border-radius:14px; background:#fff; padding:8px; }
+.qr-link { font-size:12px; color:var(--gray-500,#64748B); word-break:break-all; margin:8px 0 12px; }
+.qr-btns { display:flex; gap:8px; flex-wrap:wrap; }
+.qr-btns .mp-btn { flex:1; min-width:140px; }
+.mp-btn-wa { background:#25D366 !important; color:#fff !important; border-color:#25D366 !important; }
+.qr-cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:10px; margin-top:12px; }
+.qr-cards img { width:100%; border:1px solid #E2E8F0; border-radius:10px; background:#fff; }
+.qr-note { font-size:13px; color:var(--gray-600,#475569); line-height:1.45; margin:0 0 10px; }
+@media print {
+  body * { visibility:hidden !important; }
+  #printArea, #printArea * { visibility:visible !important; }
+  #printArea { position:absolute; left:0; top:0; width:100%; display:grid !important; grid-template-columns:1fr 1fr; gap:8mm; padding:8mm; }
+  #printArea img { width:100%; border:1px dashed #999; border-radius:0; page-break-inside:avoid; }
+}
+</style>
+</head>
+<body style="background:var(--bg-light);">
+<div class="mp-topbar">
+  <a class="mp-brand" href="../index.html"><img src="../assets/icon-192.png" alt="MyPlopPlop"><span>Merchant</span></a>
+  <div class="mp-top-actions" id="mpLangBar"></div>
+</div>
+<div class="mp-store-header" id="mpStoreHeader"></div>
+<div class="mp-layout">
+  <aside class="mp-sidebar" id="mpSidebar"></aside>
+  <main class="mp-main">
+    <h1 class="mp-page-title" id="pgTitle">QR</h1>
+    <div id="mpBody"></div>
+  </main>
+</div>
+<div id="printArea" style="display:none"></div>
+<nav class="mp-bottom-nav" id="mpBottomNav"></nav>
+<script src="../js/qrcode.js"></script>
+<script src="../js/merchant.js"></script>
+<script>
+(function () {
+  var L = {
+    title:   { kr:'📱 QR Meni', fr:'📱 Menu QR', en:'📱 QR Menu', es:'📱 Menú QR' },
+    menuQr:  { kr:'QR meni ou', fr:'Le QR de votre menu', en:'Your menu QR', es:'El QR de tu menú' },
+    menuNote:{ kr:'Kliyan an eskane l ak telefòn li: li wè plat ou yo, pri yo ak foto yo, epi li ka kòmande. Mete l sou vitrin, sou kontwa a, sou Facebook.', fr:'Le client le scanne avec son téléphone : il voit vos plats, prix et photos, et peut commander. Mettez-le en vitrine, au comptoir, sur Facebook.', en:'Customers scan it with their phone: they see your dishes, prices and photos, and can order. Put it on your window, at the counter, on Facebook.', es:'El cliente lo escanea: ve tus platos, precios y fotos, y puede pedir. Ponlo en la vitrina, en el mostrador, en Facebook.' },
+    dl:      { kr:'⬇️ Telechaje QR la', fr:'⬇️ Télécharger le QR', en:'⬇️ Download the QR', es:'⬇️ Descargar el QR' },
+    wa:      { kr:'💬 Pataje meni an sou WhatsApp', fr:'💬 Partager le menu sur WhatsApp', en:'💬 Share the menu on WhatsApp', es:'💬 Compartir el menú por WhatsApp' },
+    copy:    { kr:'📋 Kopye lyen an', fr:'📋 Copier le lien', en:'📋 Copy the link', es:'📋 Copiar el enlace' },
+    copied:  { kr:'Lyen an kopye', fr:'Lien copié', en:'Link copied', es:'Enlace copiado' },
+    waMsg:   { kr:'Gade meni {n} sou MyPlopPlop epi kòmande la a: {u}', fr:'Voici le menu de {n} sur MyPlopPlop, commandez ici : {u}', en:'Here is the {n} menu on MyPlopPlop, order here: {u}', es:'Mira el menú de {n} en MyPlopPlop y pide aquí: {u}' },
+    tables:  { kr:'🍽️ Kat pou tab yo (manje sou plas)', fr:'🍽️ Cartes de table (sur place)', en:'🍽️ Table cards (dine-in)', es:'🍽️ Tarjetas de mesa (en el local)' },
+    tblNote: { kr:'Chak tab gen pwòp QR pa l. Kliyan an eskane l, li kòmande, li peye: kòmand lan rive nan "Kòmand" ak nimewo tab la. Pa gen frè livrezon, pa gen chofè.', fr:'Chaque table a son propre QR. Le client scanne, commande et paie : la commande arrive dans « Commandes » avec le numéro de table. Pas de frais de livraison, pas de livreur.', en:'Each table gets its own QR. The customer scans, orders and pays: the order arrives in "Orders" with the table number. No delivery fee, no driver.', es:'Cada mesa tiene su QR. El cliente escanea, pide y paga: el pedido llega a «Pedidos» con el número de mesa. Sin costo de entrega, sin repartidor.' },
+    howMany: { kr:'Konbyen tab ou genyen?', fr:'Combien de tables avez-vous ?', en:'How many tables do you have?', es:'¿Cuántas mesas tienes?' },
+    make:    { kr:'Fè kat yo', fr:'Créer les cartes', en:'Make the cards', es:'Crear las tarjetas' },
+    print:   { kr:'🖨️ Enprime kat yo', fr:'🖨️ Imprimer les cartes', en:'🖨️ Print the cards', es:'🖨️ Imprimir las tarjetas' },
+    scan:    { kr:'Eskane pou wè meni an epi kòmande', fr:'Scannez pour voir le menu et commander', en:'Scan to see the menu and order', es:'Escanea para ver el menú y pedir' },
+    table:   { kr:'Tab {t}', fr:'Table {t}', en:'Table {t}', es:'Mesa {t}' },
+    notResto:{ kr:'Kat tab yo (manje sou plas) se pou restoran sèlman. Kategori boutik ou a pa "Restoran".', fr:'Les cartes de table sont réservées aux restaurants. La catégorie de votre boutique n’est pas « Restaurant ».', en:'Table cards (dine-in) are for restaurants only. Your store category is not "Restaurant".', es:'Las tarjetas de mesa son solo para restaurantes.' }
+  };
+  function L_(k, v) { var e = L[k]; var s = e ? (e[MP.lang()] || e.en) : k; if (v) Object.keys(v).forEach(function (x) { s = s.split('{' + x + '}').join(v[x]); }); return s; }
+  function langBar() {
+    var bar = document.getElementById('mpLangBar');
+    bar.innerHTML = ['kr', 'fr', 'en', 'es'].map(function (l) {
+      return '<button class="mp-lang' + (MP.lang() === l ? ' active' : '') + '" data-l="' + l + '">' + { kr: '🇭🇹', fr: '🇫🇷', en: '🇬🇧', es: '🇪🇸' }[l] + '</button>';
+    }).join('');
+    bar.querySelectorAll('[data-l]').forEach(function (b) { b.addEventListener('click', function () { localStorage.setItem('pp_lang', b.dataset.l); location.reload(); }); });
+  }
+  function menuUrl(s, table) {
+    return 'https://myplopplop.com/store.html?' + (s.slug ? 'slug=' + encodeURIComponent(s.slug) : 'id=' + encodeURIComponent(s._id)) +
+      (table ? '&table=' + encodeURIComponent(table) : '');
+  }
+  function qrCanvas(text, px) {
+    var q = qrcode(0, 'M'); q.addData(text); q.make();
+    var n = q.getModuleCount(), quiet = 4, cell = Math.max(1, Math.floor(px / (n + quiet * 2)));
+    var c = document.createElement('canvas'); c.width = c.height = cell * (n + quiet * 2);
+    var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#000';
+    for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (q.isDark(r, k)) x.fillRect((k + quiet) * cell, (r + quiet) * cell, cell, cell);
+    return c;
+  }
+  /* A printable card: shop name, QR, "scan to order", table number. Drawn on a canvas so the PNG is one file. */
+  function card(s, table) {
+    var W = 800, H = 1080, c = document.createElement('canvas'); c.width = W; c.height = H;
+    var x = c.getContext('2d');
+    x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#00209F'; x.fillRect(0, 0, W, 150); x.fillStyle = '#D21034'; x.fillRect(0, 150, W, 14);
+    x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = '800 54px Poppins, Arial, sans-serif';
+    var name = String(s.name || '').slice(0, 26); x.fillText(name, W / 2, 98);
+    var q = qrCanvas(menuUrl(s, table), 600); x.imageSmoothingEnabled = false;
+    x.drawImage(q, (W - 600) / 2, 200, 600, 600);
+    x.fillStyle = '#0F172A'; x.font = '700 34px Inter, Arial, sans-serif'; x.fillText(L_('scan'), W / 2, 860);
+    if (table) { x.fillStyle = '#D21034'; x.font = '900 78px Poppins, Arial, sans-serif'; x.fillText(L_('table', { t: table }), W / 2, 960); }
+    x.fillStyle = '#64748B'; x.font = '600 26px Inter, Arial, sans-serif'; x.fillText('MyPlopPlop · MsouWout', W / 2, table ? 1035 : 960);
+    return c;
+  }
+  function download(c, name) {
+    var a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  }
+  function render(s) {
+    document.getElementById('pgTitle').textContent = L_('title');
+    var url = menuUrl(s, '');
+    var resto = s.category === 'restaurant';
+    var html =
+      '<div class="mp-card qr-main"><div class="mp-card-title" style="justify-content:center;">' + L_('menuQr') + '</div>' +
+        '<p class="qr-note">' + L_('menuNote') + '</p>' +
+        '<img id="qrImg" alt="QR">' +
+        '<div class="qr-link" id="qrLink">' + MP.esc(url) + '</div>' +
+        '<div class="qr-btns">' +
+          '<button class="mp-btn mp-btn-red" id="qrDl">' + L_('dl') + '</button>' +
+          '<a class="mp-btn mp-btn-wa" id="qrWa" target="_blank" rel="noopener">' + L_('wa') + '</a>' +
+          '<button class="mp-btn mp-btn-ghost" id="qrCopy">' + L_('copy') + '</button>' +
+        '</div></div>' +
+      '<div class="mp-card"><div class="mp-card-title">' + L_('tables') + '</div>' +
+        (resto
+          ? '<p class="qr-note">' + L_('tblNote') + '</p>' +
+            '<div class="mp-field"><label>' + L_('howMany') + '</label>' +
+              '<div style="display:flex;gap:8px;"><input class="mp-input" type="number" min="1" max="60" id="tblN" value="' + (parseInt(localStorage.getItem('mpp_qr_tables'), 10) || 6) + '" style="max-width:110px;">' +
+              '<button class="mp-btn mp-btn-blue" id="tblMake" style="flex:1;">' + L_('make') + '</button></div></div>' +
+            '<div class="qr-cards" id="tblCards"></div>' +
+            '<button class="mp-btn mp-btn-red mp-btn-block" id="tblPrint" style="display:none;margin-top:12px;">' + L_('print') + '</button>'
+          : '<p class="qr-note">' + L_('notResto') + '</p>') +
+      '</div>';
+    document.getElementById('mpBody').innerHTML = html;
+    var main = card(s, '');
+    document.getElementById('qrImg').src = main.toDataURL('image/png');
+    document.getElementById('qrDl').onclick = function () { download(main, 'QR-' + (s.slug || 'menu') + '.png'); };
+    document.getElementById('qrWa').href = 'https://wa.me/?text=' + encodeURIComponent(L_('waMsg', { n: s.name || '', u: url }));
+    document.getElementById('qrCopy').onclick = function () {
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { MP.toast(L_('copied'), 'success'); })
+        .catch(function () { var i = document.createElement('input'); i.value = url; document.body.appendChild(i); i.select(); try { document.execCommand('copy'); MP.toast(L_('copied'), 'success'); } catch (e) {} i.remove(); });
+    };
+    if (resto) {
+      var make = function () {
+        var n = Math.max(1, Math.min(60, parseInt(document.getElementById('tblN').value, 10) || 1));
+        localStorage.setItem('mpp_qr_tables', n);
+        var box = document.getElementById('tblCards'), pa = document.getElementById('printArea');
+        box.innerHTML = ''; pa.innerHTML = '';
+        for (var i = 1; i <= n; i++) {
+          var src = card(s, String(i)).toDataURL('image/png');
+          var im = document.createElement('img'); im.src = src; im.alt = L_('table', { t: i }); im.title = L_('dl');
+          im.style.cursor = 'pointer';
+          (function (t, c) { im.onclick = function () { download(c, 'Tab-' + t + '-' + (s.slug || 'menu') + '.png'); }; })(i, card(s, String(i)));
+          box.appendChild(im);
+          var pi = document.createElement('img'); pi.src = src; pa.appendChild(pi);
+        }
+        document.getElementById('tblPrint').style.display = '';
+      };
+      document.getElementById('tblMake').onclick = make;
+      document.getElementById('tblPrint').onclick = function () { window.print(); };
+      make();
+    }
+  }
+  langBar();
+  MP.boot('settings', function () { render(MP.store()); });
+})();
+</script>
+</body>
+</html>

@@ -90,6 +90,13 @@
     confirmCancel: { kr:'Anile kòmand sa a ?', fr:'Annuler cette commande ?', en:'Cancel this order?', es:'¿Cancelar este pedido?' },
     pickup:  { kr:'Kliyan an ap vin chèche', fr:'Retrait sur place', en:'Customer pickup', es:'Recogida' },
     delivery:{ kr:'Livrezon', fr:'Livraison', en:'Delivery', es:'Entrega' },
+    /* 29 Nov 2026: dine-in (table QR) + the "ready" button for orders that never get a driver */
+    dineIn:  { kr:'🍽️ Sou plas · Tab {t}', fr:'🍽️ Sur place · Table {t}', en:'🍽️ Dine-in · Table {t}', es:'🍽️ En el local · Mesa {t}' },
+    readyNoDrv: { kr:'Li pare', fr:'Prête', en:'Ready', es:'Listo' },
+    readyServe: { kr:'Li pare — sèvi l', fr:'Prête — servir', en:'Ready — serve it', es:'Listo — servir' },
+    dineCode: { kr:'Lè w sèvi l, mande kliyan an kòd li (nan paj kòmand li), tape l la:', fr:'En servant, demandez au client son code (page de sa commande) :', en:'When you serve it, ask the customer for their code (on their order page) and type it:', es:'Al servir, pida al cliente su código (en su pedido):' },
+    served:  { kr:'Kliyan an sèvi', fr:'Client servi', en:'Customer served', es:'Cliente servido' },
+    note:    { kr:'Nòt kliyan an', fr:'Note du client', en:'Customer note', es:'Nota del cliente' },
     driver:  { kr:'Chofè', fr:'Livreur', en:'Driver', es:'Repartidor' },
     pin:     { kr:'Kòd', fr:'Code', en:'PIN', es:'Código' },
     refresh: { kr:'Aktyalize', fr:'Actualiser', en:'Refresh', es:'Actualizar' },
@@ -218,10 +225,17 @@
 
     var actions = '', notes = '';
     if (!paid && o.status === 'pending') notes += '<div class="mp-wait">' + L_('waitPay') + '</div>';
+    var noDrv = o.deliveryType === 'pickup' || o.deliveryType === 'dine_in';
     if (next) {
-      actions += '<button class="mp-btn ' + next.cls + '" style="flex:1;" data-adv="' + o._id + '" data-to="' + next.to + '">' + L_(next.label) + '</button>';
+      var lbl = (next.label === 'ready' && noDrv) ? (o.deliveryType === 'dine_in' ? 'readyServe' : 'readyNoDrv') : next.label;
+      actions += '<button class="mp-btn ' + next.cls + '" style="flex:1;" data-adv="' + o._id + '" data-to="' + next.to + '">' + L_(lbl) + '</button>';
     }
-    if (paid && o.status === 'ready' && o.deliveryType === 'pickup') {
+    if (paid && o.status === 'ready' && o.deliveryType === 'dine_in') {
+      // at the table: the customer's own code closes the order - never a driver
+      actions += '<div class="mp-code-lbl">' + L_('dineCode') + '</div><div class="mp-code-row">' +
+        '<input class="mp-code-in" inputmode="numeric" maxlength="4" autocomplete="off" id="cc_' + o._id + '" aria-label="code">' +
+        '<button class="mp-btn mp-btn-red" style="flex:1;" data-collect="' + o._id + '">' + L_('served') + '</button></div>';
+    } else if (paid && o.status === 'ready' && o.deliveryType === 'pickup') {
       // the customer collects: their own code proves it is them
       actions += '<div class="mp-code-lbl">' + L_('cusCode') + '</div><div class="mp-code-row">' +
         '<input class="mp-code-in" inputmode="numeric" maxlength="4" autocomplete="off" id="cc_' + o._id + '" aria-label="code">' +
@@ -237,6 +251,8 @@
       }
     }
     if (o.status === 'picked_up' || o.status === 'delivering') notes += '<div class="mp-info">' + L_('onWay') + '</div>';
+    var cnote = String(o.notes || (o.deliveryAddress && o.deliveryAddress.notes) || '').trim();
+    if (cnote) notes += '<div class="mp-info">📝 ' + L_('note') + ': ' + MP.esc(cnote) + '</div>';
     if (o.status === 'cancelled' && (o.paymentStatus === 'paid' || o.refund)) notes += '<div class="mp-info">' + L_('refund') + '</div>';
     if (['pending', 'confirmed', 'preparing', 'ready'].indexOf(o.status) !== -1 && (paid || o.status === 'pending')) {
       actions += '<button class="mp-btn mp-btn-ghost mp-btn-sm" data-cancel="' + o._id + '">' + L_('cancel') + '</button>';
@@ -246,7 +262,7 @@
       '<div class="mp-order-top">' +
         '<div><div class="mp-order-num">#' + MP.esc(o.orderNumber || '') + '</div>' +
           '<div class="mp-row-sub">' + MP.esc(cust) + (phone ? ' · ' + MP.esc(phone) : '') + ' · ' + MP.when(o.createdAt) + '</div>' +
-          '<div class="mp-row-sub">' + (o.deliveryType === 'pickup' ? L_('pickup') : L_('delivery')) +
+          '<div class="mp-row-sub">' + (o.deliveryType === 'dine_in' ? '<b>' + MP.esc(L_('dineIn').replace('{t}', o.tableNumber || '?')) + '</b>' : o.deliveryType === 'pickup' ? L_('pickup') : L_('delivery')) +
             (o.rider && o.rider.name ? ' · ' + L_('driver') + ': ' + MP.esc(o.rider.name) : '') + '</div>' +
         '</div>' +
         '<div style="text-align:right;flex-shrink:0;">' +

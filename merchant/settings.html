@@ -61,6 +61,12 @@
     phone:      { kr:'Telefòn', fr:'Téléphone', en:'Phone', es:'Teléfono' },
     email:      { kr:'Imel', fr:'E-mail', en:'Email', es:'Correo' },
     addr:       { kr:'Adrès', fr:'Adresse', en:'Address', es:'Dirección' },
+    /* 29 Nov 2026: the shop's GPS pin + QR menu link */
+    gpsBtn:     { kr:'📍 Itilize pozisyon mwen (mwen nan boutik la)', fr:'📍 Utiliser ma position (je suis à la boutique)', en:'📍 Use my position (I am at the shop)', es:'📍 Usar mi ubicación (estoy en la tienda)' },
+    gpsHas:     { kr:'✅ Pozisyon boutik la anrejistre: chofè yo ap vin dirèk la a.', fr:'✅ Position enregistrée : les livreurs viennent directement ici.', en:'✅ Position saved: drivers come straight here.', es:'✅ Ubicación guardada: los repartidores vienen directo aquí.' },
+    gpsNone:    { kr:'⚠️ Pozisyon boutik la poko mete. Peze bouton an lè w nan boutik la.', fr:'⚠️ Position pas encore enregistrée. Appuyez sur le bouton à la boutique.', en:'⚠️ Position not set yet. Tap the button while at the shop.', es:'⚠️ Ubicación aún no guardada. Pulsa el botón en la tienda.' },
+    gpsErr:     { kr:'Nou pa ka jwenn pozisyon ou. Pèmèt lokalizasyon epi eseye ankò.', fr:'Impossible d’obtenir votre position. Autorisez la localisation.', en:'We could not get your position. Allow location and try again.', es:'No pudimos obtener tu ubicación.' },
+    qrMenu:     { kr:'📱 QR Meni + kat tab', fr:'📱 Menu QR + cartes de table', en:'📱 QR menu + table cards', es:'📱 Menú QR + tarjetas de mesa' },
     city:       { kr:'Vil', fr:'Ville', en:'City', es:'Ciudad' },
     saveProfile:{ kr:'Anrejistre pwofil la', fr:'Enregistrer le profil', en:'Save profile', es:'Guardar perfil' },
     hours:      { kr:'Lè Ouvèti', fr:'Heures d\'ouverture', en:'Business hours', es:'Horario' },
@@ -92,6 +98,7 @@
     pinDone:    { kr:'PIN ou chanje', fr:'Votre PIN est changé', en:'Your PIN is changed', es:'Tu PIN fue cambiado' }
   };
   function L_(k) { var e = L[k]; return e ? (e[MP.lang()] || e.en) : k; }
+  function hasPin(st) { var c = st && st.address && st.address.coordinates && st.address.coordinates.coordinates; return !!(c && c.length === 2 && (Math.abs(c[0]) > 0.01 || Math.abs(c[1]) > 0.01)); }
 
   var DAYS = [
     ['monday',    { kr:'Len', fr:'Lun', en:'Mon', es:'Lun' }],
@@ -178,6 +185,8 @@
           '<div class="mp-field"><label>' + L_('addr') + '</label><input class="mp-input" id="fStreet" value="' + MP.esc((s.address && s.address.street) || '') + '"></div>' +
           '<div class="mp-field"><label>' + L_('city') + '</label><input class="mp-input" id="fCity" value="' + MP.esc((s.address && s.address.city) || '') + '"></div>' +
         '</div>' +
+        '<button class="mp-btn mp-btn-ghost mp-btn-block" id="gpsShop" style="margin-bottom:6px;">' + L_('gpsBtn') + '</button>' +
+        '<div class="mp-row-sub" id="gpsShopMsg" style="margin-bottom:var(--space-md);">' + (hasPin(s) ? L_('gpsHas') : L_('gpsNone')) + '</div>' +
         '<button class="mp-btn mp-btn-red mp-btn-block" id="saveProfile">' + L_('saveProfile') + '</button>' +
       '</div>' +
 
@@ -215,6 +224,7 @@
         '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
           '<button class="mp-btn mp-btn-blue mp-btn-sm" id="copyLink">' + L_('copy') + '</button>' +
           '<a class="mp-btn mp-btn-ghost mp-btn-sm" href="' + storeUrl + '" target="_blank" rel="noopener">' + L_('open') + '</a>' +
+          '<a class="mp-btn mp-btn-red mp-btn-sm" href="qr.html">' + L_('qrMenu') + '</a>' +
         '</div>' +
       '</div>' +
 
@@ -286,6 +296,18 @@
         MP.toast(e && e.message === 'too_large' ? L_('tooBig') : MP.t('saveFail'), 'error');
       });
     }
+
+    /* 29 Nov 2026: the shop's GPS pin, saved on its own (the server keeps it only inside Haiti) */
+    document.getElementById('gpsShop').addEventListener('click', function () {
+      var btn = this, msg = document.getElementById('gpsShopMsg');
+      if (!navigator.geolocation) { msg.textContent = L_('gpsErr'); return; }
+      btn.disabled = true;
+      navigator.geolocation.getCurrentPosition(function (p) {
+        MP.saveStore({ address: Object.assign({}, MP.store().address, { coordinates: { type: 'Point', coordinates: [p.coords.longitude, p.coords.latitude] } }) })
+          .then(function () { btn.disabled = false; msg.textContent = hasPin(MP.store()) ? L_('gpsHas') : L_('gpsErr'); MP.toast(MP.t('saved'), 'success'); })
+          .catch(function () { btn.disabled = false; MP.toast(MP.t('saveFail'), 'error'); });
+      }, function () { btn.disabled = false; msg.textContent = L_('gpsErr'); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+    });
 
     /* profile */
     document.getElementById('saveProfile').addEventListener('click', function () {

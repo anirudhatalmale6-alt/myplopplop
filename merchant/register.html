@@ -220,6 +220,9 @@ body{font-family:var(--body);background:var(--bg);color:var(--text);min-height:1
       <div class="field">
         <label data-i18n="lbl_location">Lokasyon / Adrès<span class="req">*</span></label>
         <input type="text" id="location" required data-i18n-placeholder="ph_loc" placeholder="Ex: Delmas 32, Petyonvil, Okap...">
+        <!-- 29 Nov 2026: the shop's GPS pin - where MsouWout drivers come to pick up -->
+        <button type="button" id="gpsShop" data-i18n="gps_btn" style="margin-top:8px;width:100%;padding:12px;border-radius:10px;border:2px solid #00209F;background:#fff;color:#00209F;font-weight:700;cursor:pointer;">📍 Itilize pozisyon mwen (mwen nan boutik la)</button>
+        <div id="gpsShopMsg" data-i18n="gps_help" style="font-size:12.5px;color:#64748B;margin-top:6px;">Fè sa lè w nan boutik la: se la chofè MsouWout yo ap vin pran kòmand yo.</div>
       </div>
 
       <div class="field">
@@ -345,7 +348,7 @@ const T = {
     b1:'0 HTG pou kòmanse',b2:'Jere ak telefòn',b3:'Lanse nan 5 minit',
     form_title:'Enfòmasyon Magazen Ou',form_sub:'Ranpli fòm sa a pou kreye magazen ou gratis.',
     lbl_name:'Non Magazen',lbl_category:'Kategori',lbl_owner:'Non Pwopriyetè',lbl_phone:'Telefòn',lbl_whatsapp:'Nimewo WhatsApp',lbl_location:'Lokasyon / Adrès',lbl_desc:'Deskripsyon Magazen',
-    ph_name:'Ex: Kay Griye, Magazen Marie...',ph_owner:'Non konplè ou',ph_wa:'Menm nimewo oswa yon lòt',ph_loc:'Ex: Delmas 32, Petyonvil, Okap...',ph_desc:'Dekri sa ou vann oswa sèvis ou ofri...',
+    ph_name:'Ex: Kay Griye, Magazen Marie...',gps_btn:'📍 Itilize pozisyon mwen (mwen nan boutik la)',gps_help:'Fè sa lè w nan boutik la: se la chofè MsouWout yo ap vin pran kòmand yo.',gps_ok:'✅ Pozisyon boutik la anrejistre',gps_err:'Nou pa ka jwenn pozisyon ou. Pèmèt lokalizasyon epi eseye ankò.',ph_owner:'Non konplè ou',ph_wa:'Menm nimewo oswa yon lòt',ph_loc:'Ex: Delmas 32, Petyonvil, Okap...',ph_desc:'Dekri sa ou vann oswa sèvis ou ofri...',
     hint_wa:'Kliyan ap kontakte ou sou WhatsApp',
     cat_select:'-- Chwazi kategori --',cat_salon:'✂️ Salon / Barbye / Spa (randevou)',cat_clinic:'🩺 Klinik / Sante (randevou)',cat_svc:'📅 Lòt sèvis: konsiltan, fòmasyon (randevou)',cat_rest:'🍽️ Restoran / Manje',cat_groc:'🛒 Sipèmache / Makèt',cat_pharm:'💊 Famasi',cat_cloth:'👕 Rad / Mòd',cat_elec:'📱 Elektwonik',cat_beauty:'💄 Bote / Swen Pèsonèl',cat_home:'🏠 Atik Mezon',cat_other:'📦 Lòt',
     take_photo:'📷 Pran foto a',pick_photo:'🖼️ Chwazi nan galri',lbl_referral:'Patnè Referans',ref_select:'-- Kijan ou te tande pale de MyPlopPlop? --',ref_friend:'Zanmi / Fanmi',ref_other:'Lòt',
@@ -364,7 +367,7 @@ const T = {
     b1:'R$ 0 para começar',b2:'Gerencie pelo celular',b3:'No ar em 5 minutos',
     form_title:'Dados da sua loja',form_sub:'Preencha este formulário para criar a sua loja grátis.',
     lbl_name:'Nome da loja',lbl_category:'Categoria',lbl_owner:'Nome do responsável',lbl_phone:'Telefone',lbl_whatsapp:'Número de WhatsApp',lbl_location:'Local / Endereço',lbl_desc:'Descrição da loja',
-    ph_name:'Ex: Kay Griye, Magazen Marie...',ph_owner:'Seu nome completo',ph_wa:'O mesmo número ou outro',ph_loc:'Ex: Delmas 32, Pétionville, Cap-Haïtien...',ph_desc:'Descreva o que você vende ou os serviços que oferece...',
+    ph_name:'Ex: Kay Griye, Magazen Marie...',gps_btn:'📍 Usar minha localização (estou na loja)',gps_help:'Faça isso na loja: é lá que os entregadores MsouWout buscam os pedidos.',gps_ok:'✅ Localização da loja salva',gps_err:'Não foi possível obter sua localização. Permita e tente de novo.',ph_owner:'Seu nome completo',ph_wa:'O mesmo número ou outro',ph_loc:'Ex: Delmas 32, Pétionville, Cap-Haïtien...',ph_desc:'Descreva o que você vende ou os serviços que oferece...',
     hint_wa:'Os clientes vão falar com você pelo WhatsApp',
     cat_select:'-- Escolha a categoria --',cat_salon:'✂️ Salão / Barbearia / Spa (agendamento)',cat_clinic:'🩺 Clínica / Saúde (agendamento)',cat_svc:'📅 Outros serviços: consultor, formação (agendamento)',cat_rest:'🍽️ Restaurante / Comida',cat_groc:'🛒 Mercado / Feira',cat_pharm:'💊 Farmácia',cat_cloth:'👕 Roupas / Moda',cat_elec:'📱 Eletrônicos',cat_beauty:'💄 Beleza / Cuidados pessoais',cat_home:'🏠 Casa',cat_other:'📦 Outro',
     take_photo:'📷 Tirar foto',pick_photo:'🖼️ Escolher da galeria',lbl_referral:'Parceiro que indicou',ref_select:'-- Como você conheceu o MyPlopPlop? --',ref_friend:'Amigo / Família',ref_other:'Outro',
@@ -383,7 +386,7 @@ const T = {
     b1:'$0 to start',b2:'Manage from phone',b3:'Launch in 5 min',
     form_title:'Your Store Info',form_sub:'Fill out this form to create your free store.',
     lbl_name:'Store Name',lbl_category:'Category',lbl_owner:'Owner Name',lbl_phone:'Phone',lbl_whatsapp:'WhatsApp Number',lbl_location:'Location / Address',lbl_desc:'Store Description',
-    ph_name:'Ex: Kay Griye, Magazen Marie...',ph_owner:'Your full name',ph_wa:'Same number or a different one',ph_loc:'Ex: Delmas 32, Petionville, Cap-Haitien...',ph_desc:'Describe what you sell or services you offer...',
+    ph_name:'Ex: Kay Griye, Magazen Marie...',gps_btn:'📍 Use my position (I am at the shop)',gps_help:'Do this at the shop: that is where MsouWout drivers pick up the orders.',gps_ok:'✅ Shop position saved',gps_err:'We could not get your position. Allow location and try again.',ph_owner:'Your full name',ph_wa:'Same number or a different one',ph_loc:'Ex: Delmas 32, Petionville, Cap-Haitien...',ph_desc:'Describe what you sell or services you offer...',
     hint_wa:'Customers will contact you on WhatsApp',
     cat_select:'-- Choose category --',cat_salon:'✂️ Salon / Barber / Spa (appointments)',cat_clinic:'🩺 Clinic / Health (appointments)',cat_svc:'📅 Other services: consultant, training (appointments)',cat_rest:'🍽️ Restaurant / Food',cat_groc:'🛒 Grocery / Market',cat_pharm:'💊 Pharmacy',cat_cloth:'👕 Clothing / Fashion',cat_elec:'📱 Electronics',cat_beauty:'💄 Beauty / Personal Care',cat_home:'🏠 Home Goods',cat_other:'📦 Other',
     take_photo:'📷 Take a photo',pick_photo:'🖼️ Choose from gallery',lbl_referral:'Referral Partner',ref_select:'-- How did you hear about MyPlopPlop? --',ref_friend:'Friend / Family',ref_other:'Other',
@@ -402,7 +405,7 @@ const T = {
     b1:'0 HTG pour commencer',b2:'Gérer depuis le téléphone',b3:'Lancer en 5 min',
     form_title:'Infos de Votre Boutique',form_sub:'Remplissez ce formulaire pour créer votre boutique gratuite.',
     lbl_name:'Nom de la Boutique',lbl_category:'Catégorie',lbl_owner:'Nom du Propriétaire',lbl_phone:'Téléphone',lbl_whatsapp:'Numéro WhatsApp',lbl_location:'Emplacement / Adresse',lbl_desc:'Description de la Boutique',
-    ph_name:'Ex: Kay Griye, Magazen Marie...',ph_owner:'Votre nom complet',ph_wa:'Même numéro ou un autre',ph_loc:'Ex: Delmas 32, Pétionville, Cap-Haïtien...',ph_desc:'Décrivez ce que vous vendez ou les services que vous offrez...',
+    ph_name:'Ex: Kay Griye, Magazen Marie...',gps_btn:'📍 Utiliser ma position (je suis à la boutique)',gps_help:'Faites-le à la boutique : c’est là que les livreurs MsouWout récupèrent les commandes.',gps_ok:'✅ Position de la boutique enregistrée',gps_err:'Impossible d’obtenir votre position. Autorisez la localisation et réessayez.',ph_owner:'Votre nom complet',ph_wa:'Même numéro ou un autre',ph_loc:'Ex: Delmas 32, Pétionville, Cap-Haïtien...',ph_desc:'Décrivez ce que vous vendez ou les services que vous offrez...',
     hint_wa:'Les clients vous contacteront sur WhatsApp',
     cat_select:'-- Choisir catégorie --',cat_salon:'✂️ Salon / Barbier / Spa (rendez-vous)',cat_clinic:'🩺 Clinique / Santé (rendez-vous)',cat_svc:'📅 Autres services : consultant, formation (rendez-vous)',cat_rest:'🍽️ Restaurant / Nourriture',cat_groc:'🛒 Supermarché / Marché',cat_pharm:'💊 Pharmacie',cat_cloth:'👕 Vêtements / Mode',cat_elec:'📱 Électronique',cat_beauty:'💄 Beauté / Soins',cat_home:'🏠 Articles Maison',cat_other:'📦 Autre',
     take_photo:'📷 Prendre la photo',pick_photo:'🖼️ Choisir dans la galerie',lbl_referral:'Partenaire de Référence',ref_select:'-- Comment avez-vous entendu parler de MyPlopPlop? --',ref_friend:'Ami / Famille',ref_other:'Autre',
@@ -421,7 +424,7 @@ const T = {
     b1:'$0 para empezar',b2:'Gestiona desde el celular',b3:'Lanza en 5 min',
     form_title:'Info de Tu Tienda',form_sub:'Completa este formulario para crear tu tienda gratis.',
     lbl_name:'Nombre de Tienda',lbl_category:'Categoría',lbl_owner:'Nombre del Dueño',lbl_phone:'Teléfono',lbl_whatsapp:'Número WhatsApp',lbl_location:'Ubicación / Dirección',lbl_desc:'Descripción de la Tienda',
-    ph_name:'Ex: Kay Griye, Magazen Marie...',ph_owner:'Tu nombre completo',ph_wa:'Mismo número u otro',ph_loc:'Ex: Delmas 32, Petionville, Cap-Haitien...',ph_desc:'Describe lo que vendes o los servicios que ofreces...',
+    ph_name:'Ex: Kay Griye, Magazen Marie...',gps_btn:'📍 Usar mi ubicación (estoy en la tienda)',gps_help:'Hazlo en la tienda: ahí recogen los pedidos los repartidores MsouWout.',gps_ok:'✅ Ubicación de la tienda guardada',gps_err:'No pudimos obtener tu ubicación. Permítela e inténtalo de nuevo.',ph_owner:'Tu nombre completo',ph_wa:'Mismo número u otro',ph_loc:'Ex: Delmas 32, Petionville, Cap-Haitien...',ph_desc:'Describe lo que vendes o los servicios que ofreces...',
     hint_wa:'Los clientes te contactarán en WhatsApp',
     cat_select:'-- Elegir categoría --',cat_salon:'✂️ Salón / Barbería / Spa (citas)',cat_clinic:'🩺 Clínica / Salud (citas)',cat_svc:'📅 Otros servicios: consultor, formación (citas)',cat_rest:'🍽️ Restaurante / Comida',cat_groc:'🛒 Supermercado / Mercado',cat_pharm:'💊 Farmacia',cat_cloth:'👕 Ropa / Moda',cat_elec:'📱 Electrónica',cat_beauty:'💄 Belleza / Cuidado Personal',cat_home:'🏠 Artículos del Hogar',cat_other:'📦 Otro',
     take_photo:'📷 Tomar foto',pick_photo:'🖼️ Elegir de la galería',lbl_referral:'Socio de Referencia',ref_select:'-- Como se entero de MyPlopPlop? --',ref_friend:'Amigo / Familia',ref_other:'Otro',
@@ -438,6 +441,23 @@ const T = {
 };
 
 let currentLang = localStorage.getItem('mp-lang') || 'ht';
+/* 29 Nov 2026: optional GPS pin of the shop (the server keeps it only inside Haiti) */
+var shopPin = null;
+document.addEventListener('DOMContentLoaded', function () {
+  var b = document.getElementById('gpsShop'), m = document.getElementById('gpsShopMsg');
+  if (!b) return;
+  b.addEventListener('click', function () {
+    var tt = T[currentLang] || T.ht;
+    if (!navigator.geolocation) { m.textContent = tt.gps_err; m.style.color = '#B91C1C'; return; }
+    b.disabled = true;
+    navigator.geolocation.getCurrentPosition(function (p) {
+      shopPin = { lat: p.coords.latitude, lng: p.coords.longitude };
+      b.disabled = false; b.style.background = '#F0FDF4'; b.style.borderColor = '#16A34A'; b.style.color = '#15803D';
+      m.removeAttribute('data-i18n'); m.textContent = tt.gps_ok; m.style.color = '#15803D';
+    }, function () { b.disabled = false; m.removeAttribute('data-i18n'); m.textContent = tt.gps_err; m.style.color = '#B91C1C'; },
+    { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+  });
+});
 
 function setLang(lang) {
   currentLang = lang;
@@ -576,7 +596,7 @@ function handleSubmit(e) {
       description: desc,
       category: CAT_MAP[cat] || 'other',
       phone: waPhone,
-      address: { street: loc },
+      address: shopPin ? { street: loc, coordinates: { type: 'Point', coordinates: [shopPin.lng, shopPin.lat] } } : { street: loc },
       deliveryOptions: { delivery: true, selfPickup: true },
       referralPartner: referral || undefined,
       koutyeCode: (window.Referral && window.Referral.code()) || undefined

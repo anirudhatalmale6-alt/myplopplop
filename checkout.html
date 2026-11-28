@@ -583,6 +583,11 @@
     transform: none;
 }
 
+/* 29 Nov 2026: delivery / pickup / at the table */
+.mode-opts { display:flex; flex-direction:column; gap:8px; }
+.mode-opt { text-align:left; padding:14px 16px; border-radius:12px; border:2px solid #E2E8F0; background:#fff; font-weight:700; font-size:15px; cursor:pointer; color:#0F172A; }
+.mode-opt.selected { border-color:#00209F; background:#EEF2FF; color:#00209F; }
+.mode-note { margin-top:10px; padding:10px 12px; border-radius:10px; background:#F0FDF4; border:1px solid #BBF7D0; font-size:14px; line-height:1.45; color:#14532D; }
 /* Schedule picker (hidden by default) */
 .schedule-picker {
     display: none;
@@ -676,8 +681,10 @@
 
         <!-- STEP 1: Delivery -->
         <div class="step-panel active" id="step1">
+            <!-- 29 Nov 2026: how the customer gets the food (delivery / pickup / at the table) -->
+            <div class="form-section" id="modeBox" style="display:none"></div>
             <div class="form-section">
-                <div class="form-section-title">📍 Delivery Details</div>
+                <div class="form-section-title" id="detailsTitle">📍 Delivery Details</div>
 
                 <div class="form-row">
                     <div class="input-group">
@@ -690,6 +697,7 @@
                     </div>
                 </div>
 
+                <div id="deliveryOnly">
                 <div class="input-group">
                     <label for="deliveryAddress">Delivery Address</label>
                     <input type="text" id="deliveryAddress" class="input" placeholder="Street address, neighborhood, city">
@@ -708,14 +716,15 @@
                     <div class="gps-status" id="gpsStatus"></div>
                     <div class="gps-quote" id="gpsQuote" style="display:none;"></div>
                 </div>
+                </div>
 
                 <div class="input-group">
                     <label for="deliveryInstructions">Delivery Instructions (optional)</label>
-                    <textarea id="deliveryInstructions" class="input" rows="3" placeholder="Gate code, landmark, special instructions..." style="resize:vertical;">Blue gate next to the mango tree. Ring the bell twice.</textarea>
+                    <textarea id="deliveryInstructions" class="input" rows="3" placeholder="Gate code, landmark, special instructions..." style="resize:vertical;"></textarea>
                 </div>
             </div>
 
-            <div class="form-section">
+            <div class="form-section" id="timingBox">
                 <div class="form-section-title">🕐 Delivery Timing</div>
                 <div class="timing-options">
                     <label class="timing-option selected" data-timing="asap">
@@ -726,7 +735,8 @@
                             <span>25-45 min</span>
                         </div>
                     </label>
-                    <label class="timing-option" data-timing="schedule">
+                    <!-- 29 Nov 2026: hidden until scheduled orders exist - the chosen time was never sent to the shop -->
+                    <label class="timing-option" data-timing="schedule" style="display:none">
                         <input type="radio" name="timing" value="schedule">
                         <div class="timing-radio"></div>
                         <div class="timing-info">
@@ -736,7 +746,7 @@
                     </label>
                 </div>
 
-                <div class="schedule-picker" id="schedulePicker">
+                <div class="schedule-picker" id="schedulePicker" style="display:none">
                     <div class="form-row" style="margin-top: var(--space-sm);">
                         <div class="input-group">
                             <label for="scheduleDate">Date</label>
@@ -1077,6 +1087,20 @@
         payDown: ['Sèvis peman an pa disponib pou kounye a. Eseye ankò nan yon ti moman.', 'Le service de paiement est indisponible pour le moment. Réessayez.', 'Payment service is temporarily unavailable. Please try again.', 'El servicio de pago no está disponible ahora. Inténtalo de nuevo.', 'O serviço de pagamento está indisponível agora. Tente de novo.'],
         needGps: ['Tanpri peze « Sèvi ak kote m ye kounye a » pou chofè a ka jwenn ou epi pou nou kalkile pri livrezon an.', 'Touchez « Utiliser ma position actuelle » pour que le livreur vous trouve et que nous calculions le prix.', 'Please tap "Use my current location" so your driver can find you and we can calculate your delivery price.', 'Toca «Usar mi ubicación actual» para que el repartidor te encuentre y calculemos el precio.', 'Toque em «Usar minha localização atual» para o entregador encontrar você e calcularmos o preço.']
     };
+    /* 29 Nov 2026: delivery / pickup / at the table */
+    Object.assign(CK, {
+        modeTitle: ['🍽️ Kijan ou vle resevwa l?', '🍽️ Comment voulez-vous le recevoir ?', '🍽️ How do you want it?', '🍽️ ¿Cómo lo quieres?', '🍽️ Como você quer receber?'],
+        mDelivery: ['🛵 Livrezon lakay mwen', '🛵 Livraison chez moi', '🛵 Deliver to me', '🛵 Entrega a domicilio', '🛵 Entrega em casa'],
+        mPickup: ['🏃 M ap vin chèche l', '🏃 Je viens le chercher', "🏃 I'll pick it up", '🏃 Lo recojo yo', '🏃 Vou buscar'],
+        mDine: ['🍽️ Sou plas · Tab {t}', '🍽️ Sur place · Table {t}', '🍽️ Dine-in · Table {t}', '🍽️ En el local · Mesa {t}', '🍽️ No local · Mesa {t}'],
+        dineNote: ['Ou nan tab {t}. Pa gen frè livrezon, pa gen chofè: restoran an ap sèvi w nan tab ou. Montre kòd ou a lè yo sèvi w.', 'Vous êtes à la table {t}. Pas de frais de livraison ni de livreur : le restaurant vous sert à votre table. Montrez votre code quand on vous sert.', 'You are at table {t}. No delivery fee, no driver: the restaurant serves you at your table. Show your code when you are served.', 'Estás en la mesa {t}. Sin costo de entrega ni repartidor: el restaurante te sirve en tu mesa. Muestra tu código al recibirlo.', 'Você está na mesa {t}. Sem taxa de entrega nem entregador: o restaurante serve você na mesa. Mostre seu código ao ser servido.'],
+        pickupNote: ['Pa gen frè livrezon. Lè kòmand lan pare, vin chèche l epi bay kòd ou a nan kès la.', 'Pas de frais de livraison. Quand la commande est prête, venez la chercher et donnez votre code au comptoir.', 'No delivery fee. When the order is ready, come and get it and give your code at the counter.', 'Sin costo de entrega. Cuando esté listo, ven a buscarlo y da tu código en el mostrador.', 'Sem taxa de entrega. Quando estiver pronto, venha buscar e informe seu código no balcão.'],
+        detDelivery: ['📍 Enfòmasyon livrezon', '📍 Informations de livraison', '📍 Delivery Details', '📍 Datos de entrega', '📍 Dados da entrega'],
+        detOther: ['👤 Enfòmasyon ou', '👤 Vos informations', '👤 Your details', '👤 Tus datos', '👤 Seus dados'],
+        fillShort: ['Tanpri mete non ou ak telefòn ou.', 'Veuillez indiquer votre nom et votre téléphone.', 'Please enter your name and phone.', 'Escribe tu nombre y teléfono.', 'Informe seu nome e telefone.'],
+        revPickup: ['🏃 W ap vin chèche l nan boutik la', '🏃 Retrait à la boutique', '🏃 Pickup at the shop', '🏃 Recogida en la tienda', '🏃 Retirada na loja'],
+        revNow: ['Pi vit posib', 'Au plus vite', 'As soon as possible', 'Lo antes posible', 'O quanto antes']
+    });
     var CK_ORDER = ['kr', 'fr', 'en', 'es', 'pt'];
     function ckLang() {
         var l = (window.MyPlopPlopI18n && MyPlopPlopI18n.getLang()) || (function(){ try { return localStorage.getItem('myplopplop_lang'); } catch (e) { return null; } })() || 'kr';
@@ -1119,6 +1143,68 @@
     const CART_KEY = 'myplopplop_cart';
     let currentStep = 1;
     let selectedPayment = 'moncash';
+
+    /* ═══ 29 Nov 2026: DELIVERY / PICKUP / AT THE TABLE ═══════════════════════
+       One shop in the basket → the choices that shop offers (its Settings: "Mwen fè livrezon",
+       "Kliyan ka vin chèche"). A table QR (store.html?table=N, kept 6 h for that shop) adds
+       "Sou plas · Tab N" for a restaurant and selects it. Several shops → delivery only, as before.
+       Pickup and dine-in: no address, no GPS, no delivery fee - the server refuses both a fee and a
+       driver for them anyway (routes/orders.js, orderLifecycle dispatches 'delivery' only). */
+    var orderMode = 'delivery', tableNo = '', modeOpts = ['delivery'];
+    function readTable(st) {
+        try {
+            var t = JSON.parse(localStorage.getItem('mpp_table') || 'null');
+            if (!t || !t.table || Date.now() - (t.at || 0) > 6 * 3600 * 1000) return '';
+            if (t.sid !== String(st._id || st.id) && t.slug !== st.slug) return '';
+            return String(t.table).replace(/[^0-9A-Za-z \-]/g, '').slice(0, 8);
+        } catch (e) { return ''; }
+    }
+    function renderModes() {
+        var box = document.getElementById('modeBox');
+        if (modeOpts.length < 2) { box.style.display = 'none'; }
+        else {
+            box.style.display = '';
+            box.innerHTML = '<div class="form-section-title">' + ck('modeTitle') + '</div><div class="mode-opts">' +
+                modeOpts.map(function (m) {
+                    var lbl = m === 'delivery' ? ck('mDelivery') : m === 'pickup' ? ck('mPickup') : ck('mDine', { t: tableNo });
+                    return '<button type="button" class="mode-opt' + (m === orderMode ? ' selected' : '') + '" data-mode="' + m + '">' + lbl + '</button>';
+                }).join('') + '</div>';
+            box.querySelectorAll('[data-mode]').forEach(function (b) { b.onclick = function () { setMode(b.getAttribute('data-mode')); }; });
+        }
+        var note = orderMode === 'dine_in' ? ck('dineNote', { t: tableNo }) : orderMode === 'pickup' ? ck('pickupNote') : '';
+        if (note) box.insertAdjacentHTML('beforeend', '<div class="mode-note">' + note + '</div>');
+        if (note && modeOpts.length < 2) box.style.display = '';
+    }
+    function setMode(m) {
+        if (modeOpts.indexOf(m) === -1) return;
+        orderMode = m;
+        var del = m === 'delivery';
+        document.getElementById('deliveryOnly').style.display = del ? '' : 'none';
+        document.getElementById('timingBox').style.display = del ? '' : 'none';
+        document.getElementById('detailsTitle').textContent = del ? ck('detDelivery') : ck('detOther');
+        renderModes();
+        if (currentStep === 3) populateReview();
+    }
+    window.MPPCheckoutMode = function () { return { mode: orderMode, table: tableNo, options: modeOpts.slice() }; };
+    (function initModes() {
+        var cart = getCart(), sids = {};
+        cart.forEach(function (i) { if (i.storeId) sids[i.storeId] = 1; });
+        var ids = Object.keys(sids);
+        if (ids.length !== 1 || !/^[a-f0-9]{24}$/i.test(ids[0])) return;
+        fetch('https://myplopplop-api.onrender.com/api/stores/' + encodeURIComponent(ids[0]))
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+                var st = d && d.data && (d.data.store || d.data); if (!st) return;
+                var o = st.deliveryOptions || {}, opts = [];
+                tableNo = st.category === 'restaurant' ? readTable(st) : '';
+                if (tableNo) opts.push('dine_in');
+                if (o.delivery !== false) opts.push('delivery');
+                if (o.selfPickup !== false) opts.push('pickup');
+                if (!opts.length) opts = ['delivery'];
+                modeOpts = opts;
+                setMode(opts[0]);
+            }).catch(function () {});
+    })();
 
     // Payment method display names
     const PAYMENT_LABELS = {
@@ -1247,6 +1333,10 @@
                 total: subtotal + liveQuote.deliveryFee + serviceFee - promo
             });
         }
+        if (summary && orderMode !== 'delivery') {   /* pickup / at the table: never a delivery fee */
+            summary = Object.assign({}, summary, { deliveryFee: 0,
+                total: (summary.subtotal || 0) + (summary.serviceFee || 0) - (summary.promoDiscount || 0) });
+        }
         return summary;
     }
 
@@ -1345,6 +1435,12 @@
             const name = document.getElementById('recipientName').value.trim();
             const phone = document.getElementById('recipientPhone').value.trim();
             const addr = document.getElementById('deliveryAddress').value.trim();
+            if (orderMode !== 'delivery') {
+                if (!name || !phone) { alert(ck('fillShort')); return; }
+                currentStep = 2;
+                updateStepUI(); window.scrollTo(0, 0);
+                return;
+            }
             if (!name || !phone || !addr) {
                 alert(ck('fill'));
                 return;
@@ -1383,7 +1479,7 @@
 
         document.getElementById('reviewRecipient').textContent = name;
         document.getElementById('reviewPhone').textContent = phone;
-        document.getElementById('reviewAddress').textContent = addr;
+        document.getElementById('reviewAddress').textContent = orderMode === 'dine_in' ? ck('mDine', { t: tableNo }) : orderMode === 'pickup' ? ck('revPickup') : addr;
 
         // Timing
         const isScheduled = document.querySelector('.timing-option[data-timing="schedule"]').classList.contains('selected');
@@ -1392,7 +1488,7 @@
             const time = document.getElementById('scheduleTime').value;
             document.getElementById('reviewTiming').textContent = ck('scheduled', { d: date, t: time });
         } else {
-            document.getElementById('reviewTiming').textContent = ck('asap');
+            document.getElementById('reviewTiming').textContent = orderMode === 'delivery' ? ck('asap') : ck('revNow');
         }
 
         // Payment
@@ -1499,7 +1595,7 @@
         var name = document.getElementById('recipientName').value.trim();
         var phone = document.getElementById('recipientPhone').value.trim();
         var addr = document.getElementById('deliveryAddress').value.trim();
-        var notesEl = document.getElementById('deliveryNotes');
+        var notesEl = document.getElementById('deliveryInstructions');   // 29 Nov 2026: was 'deliveryNotes' (no such field) - instructions never reached the shop
         var notes = notesEl ? notesEl.value.trim() : '';
 
         var createdOrders = [];
@@ -1517,7 +1613,7 @@
                 storeId: sid,
                 items: items,
                 paymentMethod: getAPIPaymentMethod(selectedPayment),
-                deliveryType: 'delivery',
+                deliveryType: orderMode,
                 // GPS pin travels with the order so the dispatch engine can route the driver
                 deliveryAddress: {
                     street: addr,
@@ -1534,7 +1630,7 @@
                 // flat fee and the rider's cut came out of nothing.
                 // One trip is quoted for the whole basket, so it belongs to the
                 // first order only - putting it on each would pay two riders.
-                deliveryFee: s === 0 ? ((getFinalSummary() || {}).deliveryFee || 0) : 0
+                deliveryFee: (s === 0 && orderMode === 'delivery') ? ((getFinalSummary() || {}).deliveryFee || 0) : 0
             };
 
             try {
@@ -1547,7 +1643,8 @@
                     false,
                     orderData.recipient,
                     orderData.notes,
-                    orderData.deliveryFee
+                    orderData.deliveryFee,
+                    { tableNumber: orderMode === 'dine_in' ? tableNo : '' }
                 );
                 if (result.success && result.data) {
                     createdOrders.push(result.data);
@@ -1784,7 +1881,7 @@
 
     /* Translate the fixed text now (i18n.js has already run its own pass),
        and again whenever the language is switched on this page. */
-    function ckApply(){ try { ckStatic(); var b = document.getElementById('continueBtn'); if (b && currentStep < 3) b.textContent = ck('cont'); } catch (e) {} }
+    function ckApply(){ try { ckStatic(); var b = document.getElementById('continueBtn'); if (b && currentStep < 3) b.textContent = ck('cont'); if (modeOpts.length > 1 || orderMode !== 'delivery') setMode(orderMode); } catch (e) {} }
     ckApply();
     if (window.MyPlopPlopI18n && typeof window.switchLang === 'function') {
         var ckSwitch = window.switchLang;

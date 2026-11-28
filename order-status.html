@@ -1058,7 +1058,7 @@ var T2 = {
     ht: {
         code_label: 'Kòd livrezon ou', code_label_pickup: 'Kòd pou ranmase kòmand lan',
         code_help: 'Bay chofè a kòd sa a SÈLMAN lè ou gen kòmand lan nan men w.',
-        code_help_pickup: 'Montre kòd sa a nan magazen an lè w ap ranmase kòmand lan.',
+        code_help_pickup: 'Montre kòd sa a nan magazen an lè w ap ranmase kòmand lan.', code_label_dine: 'Kòd ou · Tab {t}', code_help_dine: 'Restoran an ap sèvi w nan tab ou. Bay kòd sa a lè yo pote manje a.',
         code_warn: 'Pa janm bay kòd la anvan ou resevwa kòmand lan, ni pa telefòn.',
         os_status_cancelled: 'Kòmand anile', os_sub_cancelled: 'Kòmand sa a anile.',
         refund_note: 'Ou te peye kòmand sa a: yon ranbousman louvri. Yon administratè ap verifye l epi voye kòb la sou menm kont lan.',
@@ -1069,7 +1069,7 @@ var T2 = {
     fr: {
         code_label: 'Votre code de livraison', code_label_pickup: 'Code de retrait',
         code_help: 'Donnez ce code au livreur UNIQUEMENT quand vous avez la commande en main.',
-        code_help_pickup: 'Montrez ce code au magasin quand vous récupérez la commande.',
+        code_help_pickup: 'Montrez ce code au magasin quand vous récupérez la commande.', code_label_dine: 'Votre code · Table {t}', code_help_dine: 'Le restaurant vous sert à votre table. Donnez ce code quand on vous apporte le repas.',
         code_warn: 'Ne donnez jamais le code avant d\'avoir reçu la commande, ni par téléphone.',
         os_status_cancelled: 'Commande annulée', os_sub_cancelled: 'Cette commande a été annulée.',
         refund_note: 'Vous aviez payé cette commande : un remboursement est ouvert. Un administrateur le vérifie et renvoie l\'argent sur le même compte.',
@@ -1080,7 +1080,7 @@ var T2 = {
     en: {
         code_label: 'Your delivery code', code_label_pickup: 'Your pickup code',
         code_help: 'Give this code to the driver ONLY when the order is in your hands.',
-        code_help_pickup: 'Show this code at the shop when you collect your order.',
+        code_help_pickup: 'Show this code at the shop when you collect your order.', code_label_dine: 'Your code · Table {t}', code_help_dine: 'The restaurant serves you at your table. Give this code when your food arrives.',
         code_warn: 'Never give the code before you have the order, and never by phone.',
         os_status_cancelled: 'Order cancelled', os_sub_cancelled: 'This order was cancelled.',
         refund_note: 'You had paid for this order, so a refund is open. An administrator checks it and sends the money back to the same account.',
@@ -1091,7 +1091,7 @@ var T2 = {
     es: {
         code_label: 'Tu código de entrega', code_label_pickup: 'Tu código de retiro',
         code_help: 'Da este código al repartidor SOLO cuando tengas el pedido en la mano.',
-        code_help_pickup: 'Muestra este código en la tienda al recoger tu pedido.',
+        code_help_pickup: 'Muestra este código en la tienda al recoger tu pedido.', code_label_dine: 'Tu código · Mesa {t}', code_help_dine: 'El restaurante te sirve en tu mesa. Da este código cuando llegue tu comida.',
         code_warn: 'Nunca des el código antes de recibir el pedido, ni por teléfono.',
         os_status_cancelled: 'Pedido cancelado', os_sub_cancelled: 'Este pedido fue cancelado.',
         refund_note: 'Habías pagado este pedido: hay un reembolso abierto. Un administrador lo revisa y devuelve el dinero a la misma cuenta.',
@@ -1102,7 +1102,7 @@ var T2 = {
     pt: {
         code_label: 'Seu código de entrega', code_label_pickup: 'Seu código de retirada',
         code_help: 'Dê este código ao entregador SÓ quando o pedido estiver na sua mão.',
-        code_help_pickup: 'Mostre este código na loja ao retirar o pedido.',
+        code_help_pickup: 'Mostre este código na loja ao retirar o pedido.', code_label_dine: 'Seu código · Mesa {t}', code_help_dine: 'O restaurante serve você na mesa. Informe este código quando a comida chegar.',
         code_warn: 'Nunca dê o código antes de receber o pedido, nem por telefone.',
         os_status_cancelled: 'Pedido cancelado', os_sub_cancelled: 'Este pedido foi cancelado.',
         refund_note: 'Você pagou este pedido: um reembolso foi aberto. Um administrador verifica e devolve o dinheiro para a mesma conta.',
@@ -1216,10 +1216,11 @@ function renderOrder(order) {
     // 16 Oct 2026: the customer's delivery code - shown to them and nobody else
     if (order.isPP && order.deliveryPin && ['delivered', 'cancelled', 'refunded'].indexOf(order.status) < 0) {
         var pk = order.deliveryType === 'pickup';
+        var dn = order.deliveryType === 'dine_in';   // 29 Nov 2026: served at the table (restaurant QR)
         html += '<div class="os-code" id="osCode">';
-        html += '<div class="os-code-label">' + t(pk ? 'code_label_pickup' : 'code_label') + '</div>';
+        html += '<div class="os-code-label">' + (dn ? esc(t('code_label_dine').replace('{t}', order.tableNumber || '')) : t(pk ? 'code_label_pickup' : 'code_label')) + '</div>';
         html += '<div class="os-code-digits">' + esc(order.deliveryPin) + '</div>';
-        html += '<div class="os-code-help">' + t(pk ? 'code_help_pickup' : 'code_help') + '</div>';
+        html += '<div class="os-code-help">' + t(dn ? 'code_help_dine' : pk ? 'code_help_pickup' : 'code_help') + '</div>';
         html += '<div class="os-code-warn">' + t('code_warn') + '</div>';
         html += '</div>';
     }
@@ -1472,6 +1473,7 @@ function mapPPOrderToDisplay(order) {
         isPP: true,
         deliveryPin: order.deliveryPin,
         deliveryType: order.deliveryType,
+        tableNumber: order.tableNumber || '',
         serviceFee: order.serviceFee,
         wasPaid: order.paymentStatus === 'paid' || order.paymentStatus === 'refunded' || !!order.refund,
         driver: order.rider ? { name: order.rider.name, phone: order.rider.phone } : null,
