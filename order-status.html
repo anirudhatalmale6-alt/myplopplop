@@ -1046,7 +1046,11 @@ var i18n = {
     }
 };
 
-var currentLang = localStorage.getItem('mp_lang') || 'ht';
+/* 29 Nov 2026: this page used its own language key only, so a customer who chose French or English on the rest of
+   MyPlopPlop (myplopplop_lang) got this page in Kreyòl. Its own choice still wins; otherwise follow the site. */
+var currentLang = localStorage.getItem('mp_lang') || (function () {
+    try { var l = localStorage.getItem('myplopplop_lang'); l = l === 'kr' ? 'ht' : l; return ['ht', 'fr', 'en', 'es', 'pt'].indexOf(l) >= 0 ? l : null; } catch (e) { return null; }
+})() || 'ht';
 var currentOrder = null;
 
 function t(key) {
