@@ -1599,6 +1599,7 @@
         var notes = notesEl ? notesEl.value.trim() : '';
 
         var createdOrders = [];
+        window.__lastOrderErr = null;   // 1 Dec 2026: why the server refused, so the customer is told the real reason
 
         for (var s = 0; s < storeIds.length; s++) {
             var sid = storeIds[s];
@@ -1648,6 +1649,8 @@
                 );
                 if (result.success && result.data) {
                     createdOrders.push(result.data);
+                } else {
+                    window.__lastOrderErr = result || null;
                 }
             } catch (e) {
                 console.error('Order creation failed for store ' + sid, e);
@@ -1684,7 +1687,18 @@
         if (!apiOrders.length) {
             btn.disabled = false;
             btn.textContent = ck('place');
-            alert('Nou pa t kapab anrejistre kòmand ou. Pa peye - eseye ankò.\n\nWe could not save your order, so we have not charged you. Please try again.');
+            /* 1 Dec 2026 (Jennifer's test "couldn't pay MonCash"): a login lasts 7 days. With an expired one the
+               order was refused and the page only said "try again" - forever. Say it, and send her to log in;
+               the basket is in localStorage and survives the trip. */
+            var le = window.__lastOrderErr || {}, lm = String(le.message || '');
+            if (/Token invalid|Not authorized|User not found|jwt/i.test(lm)) {
+                try { localStorage.removeItem('pp_token'); localStorage.removeItem('pp_user'); } catch (e) {}
+                alert('Koneksyon ou ekspire. Konekte ankò: panye ou ap tann ou.\n\nYour session expired. Please log in again: your basket is saved.');
+                window.location.href = 'login.html?redirect=checkout.html';
+                return;
+            }
+            alert('Nou pa t kapab anrejistre kòmand ou. Pa peye - eseye ankò.' + (lm && lm !== 'Server error' ? '\n(' + lm + ')' : '') +
+                  '\n\nWe could not save your order, so we have not charged you. Please try again.');
             return;
         }
 
