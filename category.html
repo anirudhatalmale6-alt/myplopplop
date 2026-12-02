@@ -478,6 +478,9 @@
 
 <script src="js/mock-data.js"></script>
 <script>
+/* 2 Dec 2026: shop/product text from merchants is shown as text, never as HTML (stored-XSS fix) */
+function escH(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
 // Read ?cat= from URL
 const params = new URLSearchParams(window.location.search);
 const catId = params.get('cat') || 'restaurants';
@@ -555,7 +558,7 @@ function renderStores() {
                 <div class="store-thumb">${catIcon}</div>
                 <div class="store-details">
                     <div class="store-top">
-                        <span class="store-name">${store.name}</span>
+                        <span class="store-name">${escH(store.name)}</span>
                         ${store.verified ? '<span class="verified-badge">✓ Verified</span>' : ''}
                     </div>
                     <div class="flex items-center gap-xs" style="margin-top:2px;">
@@ -563,7 +566,7 @@ function renderStores() {
                             ? '<span class="store-status-open"><span class="dot-live"></span> Open Now</span>'
                             : '<span class="store-status-closed">Closed</span>'}
                     </div>
-                    <div class="store-desc">${store.description}</div>
+                    <div class="store-desc">${escH(store.description)}</div>
                     <div class="store-meta">
                         <span>⭐ ${store.rating} (${store.reviews})</span>
                         <span class="dot"></span>

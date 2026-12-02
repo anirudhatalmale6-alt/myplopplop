@@ -570,6 +570,9 @@
 <script src="/js/fees.js"></script>
 <script src="js/mock-data.js"></script>
 <script>
+/* 2 Dec 2026: shop/product text from merchants is shown as text, never as HTML (stored-XSS fix) */
+function escH(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
 /* 22 Oct 2026: "2 items", "Line total" and "Total" stayed English on a
    Kreyòl phone. */
 /* The cart also added a flat 100 HTG "delivery" (a demo-data default) to the
@@ -727,7 +730,7 @@ function cartTxt(k, v) {
                 <div class="store-group">
                     <div class="store-group-header">
                         <div class="store-group-icon">${storeIcon}</div>
-                        <span class="store-group-name">${group.storeName}</span>
+                        <span class="store-group-name">${escH(group.storeName)}</span>
                         <span class="store-group-delivery">${cartTxt('del')}</span>
                     </div>
             `;
@@ -740,7 +743,7 @@ function cartTxt(k, v) {
                     <div class="cart-item">
                         <div class="cart-item-img">${item.image ? '<img src="' + item.image + '" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">' : storeIcon}</div>
                         <div class="cart-item-details">
-                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-name">${escH(item.name)}</div>
                             <div class="cart-item-price">${MOCK.formatHTG(item.price)}</div>
                             <div class="cart-item-total">${cartTxt('line', MOCK.formatHTG(lineTotal))}</div>
                         </div>

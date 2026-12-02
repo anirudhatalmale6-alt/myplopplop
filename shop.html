@@ -463,6 +463,9 @@
 
 <script src="js/mock-data.js"></script>
 <script>
+/* 2 Dec 2026: shop/product text from merchants is shown as text, never as HTML (stored-XSS fix) */
+function escH(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
 const API_BASE = 'https://myplopplop-api.onrender.com';
 let activeCategory = 'all';
 let apiStores = [];
@@ -584,10 +587,10 @@ function renderStores(stores) {
         const catColor = cat ? cat.color : '#00209F';
         return `
             <a href="${store.customLink || (store.slug ? 'store.html?slug=' + store.slug : 'store.html?id=' + store.id)}" class="store-card-grid" style="border-left:4px solid ${catColor}">
-                <div class="store-thumb" style="${store.image ? 'padding:0;overflow:hidden' : 'background:linear-gradient(135deg, ' + catColor + '15, ' + catColor + '30);color:' + catColor}">${store.image ? '<img src="' + store.image + '" alt="' + store.name + '" style="width:100%;height:100%;object-fit:cover">' : catIcon}</div>
+                <div class="store-thumb" style="${store.image ? 'padding:0;overflow:hidden' : 'background:linear-gradient(135deg, ' + catColor + '15, ' + catColor + '30);color:' + catColor}">${store.image ? '<img src="' + escH(store.image) + '" alt="' + escH(store.name) + '" style="width:100%;height:100%;object-fit:cover">' : catIcon}</div>
                 <div class="store-details">
                     <div class="store-top">
-                        <span class="store-name">${store.name}</span>
+                        <span class="store-name">${escH(store.name)}</span>
                         ${store.verified ? '<span class="verified-badge">✓ Verified</span>' : ''}
                     </div>
                     <div class="flex items-center gap-xs" style="margin-top:2px;">
@@ -596,7 +599,7 @@ function renderStores(stores) {
                             ? '<span class="store-status-open"><span class="dot-live"></span> Open</span>'
                             : '<span class="store-status-closed">Closed</span>'}
                     </div>
-                    <div class="store-desc">${store.description}</div>
+                    <div class="store-desc">${escH(store.description)}</div>
                     <div class="store-meta">
                         <span>⭐ ${store.rating} (${store.reviews})</span>
                         <span class="dot"></span>

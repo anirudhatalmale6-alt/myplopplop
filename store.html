@@ -854,27 +854,27 @@ function stockTxt(k, n) {
    its own fee said "Free delivery" - while checkout charges the distance
    price (150 HTG minimum). Delivery is now described as it is charged. */
 var STORE_TXT = {
-    kr: { added: '{name} ajoute nan panye a', item: '{n} atik', items: '{n} atik', back: 'Tounen nan magazen yo', open: 'Ouvè kounye a', closed: 'Fèmen', verified: '✓ Verifye', reviews: '{n} avi',
+    kr: { mto: '🧵 Fèt sou kòmand: yon fwa machann nan aksepte kòmand lan, ou pa ka anile l. Si se fòt machann nan, ou ranbouse an antye.', added: '{name} ajoute nan panye a', item: '{n} atik', items: '{n} atik', back: 'Tounen nan magazen yo', open: 'Ouvè kounye a', closed: 'Fèmen', verified: '✓ Verifye', reviews: '{n} avi',
           deliveryDist: 'Livrezon dapre distans', deliveryFrom: 'Livrezon apati {p}', add: '+ Ajoute', qty: 'Kantite',
           addCart: 'Mete nan panye — {p}', address: 'Adrès', delivery: 'Livrezon', eta: 'Tan', minutes: '{n} minit',
           rating: 'Nòt', status: 'Estati', verifiedMerchant: 'Machann verifye',
           book: '📅 Pran Randevou', byAppt: '📅 Sou randevou', bookTitle: 'Chwazi yon jou ak yon lè', noDays: 'Pa gen randevou disponib kounye a.', callBiz: 'Rele oswa ekri biznis la', loadingB: 'N ap chaje...', freeOnSite: 'Gratis — peye sou plas', spots: '{n} plas', loadFail: 'Paj randevou yo pa ka chaje. Eseye ankò.', servicesH: 'Sèvis', special: '⭐ Plat du jou', tableOn: '🍽️ Ou nan tab {t}: kòmand ou ap sèvi sou plas, san frè livrezon.' },
-    fr: { added: '{name} ajouté au panier', item: '{n} article', items: '{n} articles', back: 'Retour aux boutiques', open: 'Ouvert', closed: 'Fermé', verified: '✓ Vérifié', reviews: '{n} avis',
+    fr: { mto: '🧵 Fait sur commande : une fois la commande acceptée par le vendeur, elle ne peut plus être annulée. En cas de faute du vendeur, remboursement intégral.', added: '{name} ajouté au panier', item: '{n} article', items: '{n} articles', back: 'Retour aux boutiques', open: 'Ouvert', closed: 'Fermé', verified: '✓ Vérifié', reviews: '{n} avis',
           deliveryDist: 'Livraison selon la distance', deliveryFrom: 'Livraison à partir de {p}', add: '+ Ajouter', qty: 'Quantité',
           addCart: 'Ajouter au panier — {p}', address: 'Adresse', delivery: 'Livraison', eta: 'Délai', minutes: '{n} minutes',
           rating: 'Note', status: 'Statut', verifiedMerchant: 'Marchand vérifié',
           book: '📅 Prendre rendez-vous', byAppt: '📅 Sur rendez-vous', bookTitle: 'Choisissez un jour et une heure', noDays: 'Aucun rendez-vous disponible pour le moment.', callBiz: 'Appelez ou écrivez à l’entreprise', loadingB: 'Chargement...', freeOnSite: 'Gratuit — payer sur place', spots: '{n} place(s)', loadFail: 'Impossible de charger les rendez-vous. Réessayez.', servicesH: 'Services', special: '⭐ Plat du jour', tableOn: '🍽️ Vous êtes à la table {t} : votre commande est servie sur place, sans frais de livraison.' },
-    en: { added: 'Added {name} to cart', item: '{n} item', items: '{n} items', back: 'Back to Stores', open: 'Open Now', closed: 'Closed', verified: '✓ Verified', reviews: '{n} reviews',
+    en: { mto: '🧵 Made to order: once the seller accepts the order, it cannot be cancelled. If the seller is at fault, you are refunded in full.', added: 'Added {name} to cart', item: '{n} item', items: '{n} items', back: 'Back to Stores', open: 'Open Now', closed: 'Closed', verified: '✓ Verified', reviews: '{n} reviews',
           deliveryDist: 'Delivery priced by distance', deliveryFrom: 'Delivery from {p}', add: '+ Add', qty: 'Quantity',
           addCart: 'Add to Cart — {p}', address: 'Address', delivery: 'Delivery', eta: 'ETA', minutes: '{n} minutes',
           rating: 'Rating', status: 'Status', verifiedMerchant: 'Verified Merchant',
           book: '📅 Book an appointment', byAppt: '📅 By appointment', bookTitle: 'Choose a day and a time', noDays: 'No appointments available right now.', callBiz: 'Call or message the business', loadingB: 'Loading...', freeOnSite: 'Free — pay on site', spots: '{n} spot(s)', loadFail: 'Appointments could not load. Try again.', servicesH: 'Services', special: '⭐ Dish of the day', tableOn: '🍽️ You are at table {t}: your order is served at your table, no delivery fee.' },
-    es: { added: '{name} añadido al carrito', item: '{n} artículo', items: '{n} artículos', back: 'Volver a las tiendas', open: 'Abierto', closed: 'Cerrado', verified: '✓ Verificado', reviews: '{n} reseñas',
+    es: { mto: '🧵 Hecho por encargo: una vez que el vendedor acepta el pedido, no se puede cancelar. Si es culpa del vendedor, reembolso total.', added: '{name} añadido al carrito', item: '{n} artículo', items: '{n} artículos', back: 'Volver a las tiendas', open: 'Abierto', closed: 'Cerrado', verified: '✓ Verificado', reviews: '{n} reseñas',
           deliveryDist: 'Entrega según la distancia', deliveryFrom: 'Entrega desde {p}', add: '+ Añadir', qty: 'Cantidad',
           addCart: 'Añadir al carrito — {p}', address: 'Dirección', delivery: 'Entrega', eta: 'Tiempo', minutes: '{n} minutos',
           rating: 'Calificación', status: 'Estado', verifiedMerchant: 'Comerciante verificado',
           book: '📅 Reservar cita', byAppt: '📅 Con cita', bookTitle: 'Elige un día y una hora', noDays: 'No hay citas disponibles por ahora.', callBiz: 'Llama o escribe al negocio', loadingB: 'Cargando...', freeOnSite: 'Gratis — paga en el lugar', spots: '{n} lugar(es)', loadFail: 'No se pudieron cargar las citas. Inténtalo de nuevo.', servicesH: 'Servicios', special: '⭐ Plato del día', tableOn: '🍽️ Estás en la mesa {t}: tu pedido se sirve en el local, sin costo de entrega.' },
-    pt: { added: '{name} adicionado ao carrinho', item: '{n} item', items: '{n} itens', back: 'Voltar às lojas', open: 'Aberto', closed: 'Fechado', verified: '✓ Verificado', reviews: '{n} avaliações',
+    pt: { mto: '🧵 Feito sob encomenda: depois que o vendedor aceitar, o pedido não pode ser cancelado. Se for falha do vendedor, reembolso total.', added: '{name} adicionado ao carrinho', item: '{n} item', items: '{n} itens', back: 'Voltar às lojas', open: 'Aberto', closed: 'Fechado', verified: '✓ Verificado', reviews: '{n} avaliações',
           deliveryDist: 'Entrega conforme a distância', deliveryFrom: 'Entrega a partir de {p}', add: '+ Adicionar', qty: 'Quantidade',
           addCart: 'Adicionar ao carrinho — {p}', address: 'Endereço', delivery: 'Entrega', eta: 'Prazo', minutes: '{n} minutos',
           rating: 'Avaliação', status: 'Status', verifiedMerchant: 'Comerciante verificado',
@@ -1112,7 +1112,8 @@ function buildStoreFromAPI(s, products) {
             image: (p.images && p.images.length) ? p.images[0] : '',
             inStock: p.inStock !== false,
             stockQuantity: p.stockQuantity,
-            featured: p.isFeatured === true          // 29 Nov 2026: "⭐ Plat du jou", set by the restaurant
+            featured: p.isFeatured === true,         // 29 Nov 2026: "⭐ Plat du jou", set by the restaurant
+            madeToOrder: p.madeToOrder === true      // 2 Dec 2026: made to order / final sale
         };
     });
     var catMap = { restaurant:'restaurants', supermarket:'supermarkets', hardware:'hardware', pharmacy:'pharmacies', wholesale:'wholesale', retail:'retail', bakery:'restaurants', other:'retail', beauty:'services', health:'services', services:'services' };
@@ -1321,12 +1322,12 @@ if (isCustomStore) {
 }
 bannerHTML += '  <div class="store-banner-row">';
 if (store.logo) {
-    bannerHTML += '    <div class="store-icon-large" style="background:' + theme.iconBg + ';padding:0;overflow:hidden;"><img src="' + store.logo + '" alt="Logo" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;"></div>';
+    bannerHTML += '    <div class="store-icon-large" style="background:' + theme.iconBg + ';padding:0;overflow:hidden;"><img src="' + escTxt(store.logo) + '" alt="Logo" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;"></div>';
 } else {
     bannerHTML += '    <div class="store-icon-large" style="background:' + theme.iconBg + '">' + (category ? category.icon : '🏪') + '</div>';
 }
 bannerHTML += '    <div class="store-banner-info">';
-bannerHTML += '      <h1 class="store-banner-name">' + store.name + '</h1>';
+bannerHTML += '      <h1 class="store-banner-name">' + escTxt(store.name) + '</h1>';
 if (isCustomStore && store.slogan) {
     bannerHTML += '      <div style="font-size:0.85rem;opacity:0.85;margin-bottom:6px;font-style:italic;">' + store.slogan + '</div>';
 }
@@ -1353,7 +1354,7 @@ if (!store.service || isCustomStore) bannerHTML += '        <span class="meta-it
 bannerHTML += store.service ? '        <span class="meta-item">' + sl('byAppt') + '</span>' : '        <span class="meta-item">🛵 ' + deliveryLabel(store.deliveryFee) + '</span>';
 bannerHTML += '      </div>';
 if (store.address) {
-    bannerHTML += '      <div class="store-banner-address">📍 ' + store.address + '</div>';
+    bannerHTML += '      <div class="store-banner-address">📍 ' + escTxt(store.address) + '</div>';
 }
 if (store.service) {
     bannerHTML += '      <button type="button" class="book-btn" id="bookTop" onclick="openBooking()">' + sl('book') + '</button>';
@@ -1421,13 +1422,13 @@ function renderProducts() {
             var soldOut = isSoldOut(p);
             html += '<div class="product-card' + (soldOut ? ' sold-out' : '') + '" onclick="openProductModal(\'' + p.id + '\')">';
             if (p.image) {
-                html += '  <div class="product-img-placeholder" style="padding:0;overflow:hidden;"><img src="' + p.image + '" alt="' + p.name + '" style="width:100%;height:100%;object-fit:cover;"></div>';
+                html += '  <div class="product-img-placeholder" style="padding:0;overflow:hidden;"><img src="' + escTxt(p.image) + '" alt="' + escTxt(p.name) + '" style="width:100%;height:100%;object-fit:cover;"></div>';
             } else {
                 html += '  <div class="product-img-placeholder">' + (p.emoji || (category ? category.icon : '📦')) + '</div>';
             }
             html += '  <div class="product-details">';
-            html += '    <div class="product-name">' + p.name + '</div>';
-            html += '    <div class="product-desc">' + p.description + '</div>';
+            html += '    <div class="product-name">' + escTxt(p.name) + '</div>';
+            html += '    <div class="product-desc">' + escTxt(p.description) + '</div>';
             html += '    <div class="product-bottom">';
             html += '      <span class="product-price">' + MOCK.formatHTG(p.price) + '</span>';
             if (soldOut) {
@@ -1460,8 +1461,8 @@ function renderAbout() {
 
     // Description card
     html += '<div class="about-card">';
-    html += '  <h4>About ' + store.name + '</h4>';
-    html += '  <p>' + store.description + '</p>';
+    html += '  <h4>About ' + escTxt(store.name) + '</h4>';
+    html += '  <p>' + escTxt(store.description) + '</p>';
     html += '</div>';
 
     // Details card
@@ -1470,7 +1471,7 @@ function renderAbout() {
     html += '  <div class="about-row">';
     html += '    <span class="about-row-icon">📍</span>';
     html += '    <span class="about-row-label">' + sl('address') + '</span>';
-    html += '    <span class="about-row-value">' + store.address + '</span>';
+    html += '    <span class="about-row-value">' + escTxt(store.address) + '</span>';
     html += '  </div>';
     if (!store.service) {
     html += '  <div class="about-row">';
@@ -1653,12 +1654,14 @@ function renderModalContent() {
     var mc = document.getElementById('productModalContent');
     var html = '';
     if (modalProduct.image) {
-        html += '<div class="product-modal-img" style="padding:0;overflow:hidden;border-radius:16px;"><img src="' + modalProduct.image + '" alt="' + modalProduct.name + '" style="width:100%;height:100%;object-fit:cover;"></div>';
+        html += '<div class="product-modal-img" style="padding:0;overflow:hidden;border-radius:16px;"><img src="' + escTxt(modalProduct.image) + '" alt="' + escTxt(modalProduct.name) + '" style="width:100%;height:100%;object-fit:cover;"></div>';
     } else {
         html += '<div class="product-modal-img">' + (modalProduct.emoji || (category ? category.icon : '📦')) + '</div>';
     }
-    html += '<div class="product-modal-name">' + modalProduct.name + '</div>';
-    html += '<div class="product-modal-desc">' + modalProduct.description + '</div>';
+    /* 2 Dec 2026: the shop's own text is shown as text (a product name/description could carry HTML) */
+    html += '<div class="product-modal-name">' + escTxt(modalProduct.name) + '</div>';
+    html += '<div class="product-modal-desc">' + escTxt(modalProduct.description) + '</div>';
+    if (modalProduct.madeToOrder) html += '<div style="margin:8px 0;font-size:13px;line-height:1.45;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:8px 10px">' + sl('mto') + '</div>';
     html += '<div class="product-modal-price">' + MOCK.formatHTG(modalProduct.price) + '</div>';
 
     // Quantity selector
