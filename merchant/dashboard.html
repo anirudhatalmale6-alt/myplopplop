@@ -51,6 +51,12 @@
     addProd:   { kr:'Ajoute pwodwi', fr:'Ajouter produit', en:'Add product', es:'Añadir producto' },
     seeOrders: { kr:'Wè kòmand', fr:'Voir commandes', en:'View orders', es:'Ver pedidos' },
     editStore: { kr:'Modifye boutik', fr:'Modifier la boutique', en:'Edit store', es:'Editar tienda' },
+    /* 2 Dec 2026 (Jeffery): "0% Commission on Your Sales" - shown only while the server charges sellers 0% */
+    zeroT:     { kr:'💚 0% komisyon sou lavant ou', fr:'💚 0 % de commission sur vos ventes', en:'💚 0% commission on your sales', es:'💚 0% de comisión sobre tus ventas' },
+    zero1:     { kr:'Enskripsyon gratis. Mete pwodwi ou yo gratis.', fr:'Inscription gratuite. Mise en ligne de vos produits gratuite.', en:'Free registration. Free product listings.', es:'Registro gratis. Publicar tus productos es gratis.' },
+    zero2:     { kr:'Ou resevwa 100% pri pwodwi ou yo. MyPlopPlop pa pran anyen sou lavant ou.', fr:'Vous recevez 100 % du prix de vos produits. MyPlopPlop ne prend rien sur vos ventes.', en:'You receive 100% of your product prices. MyPlopPlop takes nothing from your sales.', es:'Recibes el 100% del precio de tus productos. MyPlopPlop no se queda con nada de tus ventas.' },
+    zero3:     { kr:'Se kliyan an ki peye yon frè sèvis {p}% sou kòmand li.', fr:'C’est le client qui paie des frais de service de {p} % sur sa commande.', en:'The customer pays a {p}% service fee on their order.', es:'El cliente paga una tarifa de servicio del {p}% en su pedido.' },
+    designer:  { kr:'✨ Boutik Designer', fr:'✨ Boutique Créateur', en:'✨ Designer Boutique', es:'✨ Boutique de diseñador' },
     qrMenu:    { kr:'📱 QR Meni (pou tab yo, vitrin, WhatsApp)', fr:'📱 Menu QR (tables, vitrine, WhatsApp)', en:'📱 QR menu (tables, window, WhatsApp)', es:'📱 Menú QR (mesas, vitrina, WhatsApp)' },
     viewLive:  { kr:'Wè boutik la an dirèk', fr:'Voir la boutique en ligne', en:'View live store', es:'Ver tienda en vivo' },
     products:  { kr:'Pwodwi', fr:'Produits', en:'Products', es:'Productos' },
@@ -116,6 +122,7 @@
           '<a class="mp-btn mp-btn-ghost" href="settings.html">' + L_('editStore') + '</a>' +
           '<a class="mp-btn mp-btn-ghost" href="' + storeUrl + '" target="_blank" rel="noopener">' + L_('viewLive') + '</a>' +
           '<a class="mp-btn mp-btn-blue" href="qr.html" style="grid-column:1 / -1;">' + L_('qrMenu') + '</a>' +
+          '<a class="mp-btn" href="designer.html" style="grid-column:1 / -1;background:#0E0D0B;color:#E8D48A;border-color:#0E0D0B;">' + L_('designer') + '</a>' +
         '</div>' +
       '</div>';
 
@@ -150,6 +157,7 @@
     html += '</div>';
 
     document.getElementById('mpBody').innerHTML = html;
+    zeroCommission();
     verifyCard();
   }
 
@@ -279,6 +287,22 @@
   }
 
   langBar();
+  /* Asks the server what this shop is charged, so the card can never promise 0% after a change Jeffery approves. */
+  function zeroCommission() {
+    MP.req('GET', '/api/stores/merchant/pricing').then(function (d) {
+      var p = d && d.success && d.data; if (!p) return;
+      var charged = p.phase === 'active' && p.sellerFeePct > 0 && p.accepted;
+      if (p.phase === 'off' || charged) return;
+      var body = document.getElementById('mpBody'); if (!body || document.getElementById('zeroCard')) return;
+      var c = document.createElement('div'); c.className = 'mp-card'; c.id = 'zeroCard';
+      c.style.cssText = 'border:2px solid #16A34A;background:#F0FDF4;';
+      var fee = String(p.buyerFeePct != null ? p.buyerFeePct : 7.5);
+      c.innerHTML = '<div class="mp-card-title" style="color:#15803D;white-space:normal">' + L_('zeroT') + '</div>' +
+        '<div style="font-size:14px;line-height:1.55;color:#14532D">✅ ' + L_('zero1') + '<br>✅ ' + L_('zero2') + '<br>ℹ️ ' + L_('zero3').replace('{p}', MP.esc(fee)) + '</div>';
+      var stats = body.querySelector('.mp-stats');
+      if (stats && stats.nextSibling) body.insertBefore(c, stats.nextSibling); else body.insertBefore(c, body.firstChild);
+    }).catch(function () {});
+  }
   MP.boot('dashboard', render);
 })();
 </script>
