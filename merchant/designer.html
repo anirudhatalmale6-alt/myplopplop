@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#D21034">
+<title>Boutik Designer — MyPlopPlop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png">
+<link rel="shortcut icon" href="../favicon.ico">
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/merchant.css">
+<style>
+/* 2 Dec 2026: the DESIGNER BOUTIQUE editor (Zeelee template). Saved on the store as `designer` (+ coverImage). */
+.dz-row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.dz-ph { width:96px; height:120px; border-radius:10px; background:#F1F5F9; border:1px solid #E2E8F0; overflow:hidden; display:grid; place-items:center; font-size:28px; }
+.dz-ph.wide { width:160px; height:100px; }
+.dz-ph img { width:100%; height:100%; object-fit:cover; }
+.dz-gal { display:grid; grid-template-columns:repeat(auto-fill,minmax(84px,1fr)); gap:8px; margin:8px 0; }
+.dz-gal div { position:relative; aspect-ratio:3/4; border-radius:8px; overflow:hidden; background:#F1F5F9; }
+.dz-gal img { width:100%; height:100%; object-fit:cover; }
+.dz-gal button { position:absolute; top:4px; right:4px; width:24px; height:24px; border-radius:50%; border:0; background:rgba(0,0,0,.6); color:#fff; cursor:pointer; }
+.dz-tabs { display:flex; gap:6px; margin-bottom:6px; }
+.dz-tabs button { padding:5px 10px; border-radius:8px; border:1px solid #E2E8F0; background:#fff; font-weight:700; font-size:12px; cursor:pointer; }
+.dz-tabs button.on { background:#0E0D0B; color:#fff; border-color:#0E0D0B; }
+.dz-l { display:none; } .dz-l.on { display:block; }
+.dz-hint { font-size:12.5px; color:#64748B; margin:4px 0 0; }
+.dz-gold { background:#C9A227 !important; color:#0E0D0B !important; border-color:#C9A227 !important; }
+</style>
+</head>
+<body style="background:var(--bg-light);">
+<div class="mp-topbar">
+  <a class="mp-brand" href="../index.html"><img src="../assets/icon-192.png" alt="MyPlopPlop"><span>Merchant</span></a>
+  <div class="mp-top-actions" id="mpLangBar"></div>
+</div>
+<div class="mp-store-header" id="mpStoreHeader"></div>
+<div class="mp-layout">
+  <aside class="mp-sidebar" id="mpSidebar"></aside>
+  <main class="mp-main">
+    <h1 class="mp-page-title" id="pgTitle">✨</h1>
+    <div id="mpBody"></div>
+  </main>
+</div>
+<nav class="mp-bottom-nav" id="mpBottomNav"></nav>
+<script src="../js/merchant.js"></script>
+<script>
+(function () {
+  var L = {
+    title:   { kr:'✨ Boutik Designer', fr:'✨ Boutique Créateur', en:'✨ Designer Boutique' },
+    intro:   { kr:'Yon boutik prestij pou designer ak atis: pòtrè, istwa, videyo, lookbook, koleksyon. Menm panye, menm peman (MonCash, NatCash, kat) ak menm livrezon MsouWout.', fr:'Une boutique prestige pour créateurs et artistes : portrait, histoire, vidéos, lookbook, collections. Même panier, mêmes paiements (MonCash, NatCash, carte) et même livraison MsouWout.', en:'A prestige boutique for designers and artists: portrait, story, videos, lookbook, collections. Same cart, same payments (MonCash, NatCash, card) and same MsouWout delivery.' },
+    on:      { kr:'Boutik Designer AKTIVE', fr:'Boutique Créateur ACTIVÉE', en:'Designer Boutique ON' },
+    off:     { kr:'Boutik Designer pa aktive', fr:'Boutique Créateur désactivée', en:'Designer Boutique OFF' },
+    onSub:   { kr:'Lyen boutik ou ak QR ou louvri paj prestij la.', fr:'Votre lien et votre QR ouvrent la page prestige.', en:'Your shop link and QR open the prestige page.' },
+    offSub:  { kr:'Kliyan yo wè paj magazen nòmal la.', fr:'Les clients voient la page boutique normale.', en:'Customers see the normal shop page.' },
+    who:     { kr:'Designer a', fr:'Le créateur', en:'The designer' },
+    name:    { kr:'Non designer a', fr:'Nom du créateur', en:'Designer name' },
+    portrait:{ kr:'Pòtrè', fr:'Portrait', en:'Portrait' },
+    cover:   { kr:'Gwo foto anlè a (couverture)', fr:'Grande photo du haut (couverture)', en:'Big top photo (cover)' },
+    choose:  { kr:'Chwazi foto', fr:'Choisir une photo', en:'Choose photo' },
+    remove:  { kr:'Retire', fr:'Retirer', en:'Remove' },
+    tagline: { kr:'Fraz kout (slogan)', fr:'Phrase courte (slogan)', en:'Short line (tagline)' },
+    bio:     { kr:'Biyografi / istwa', fr:'Biographie / histoire', en:'Biography / story' },
+    bioHint: { kr:'Kite yon liy vid ant chak paragraf. Ekri nan chak lang ou vle; si yon lang vid, paj la montre yon lòt.', fr:'Laissez une ligne vide entre les paragraphes. Une langue vide affiche une autre langue.', en:'Leave an empty line between paragraphs. An empty language shows another language instead.' },
+    ach:     { kr:'Reyalizasyon (youn pa liy)', fr:'Réalisations (une par ligne)', en:'Achievements (one per line)' },
+    media:   { kr:'Videyo ak lookbook', fr:'Vidéos et lookbook', en:'Videos and lookbook' },
+    videos:  { kr:'Videyo (youn pa liy: lyen | tit)', fr:'Vidéos (une par ligne : lien | titre)', en:'Videos (one per line: link | title)' },
+    vidHint: { kr:'TikTok, YouTube, Facebook, Instagram oswa Vimeo. Egzanp: https://www.tiktok.com/@zeelee/video/123 | Defile Nwèl', fr:'TikTok, YouTube, Facebook, Instagram ou Vimeo. Ex. : https://www.tiktok.com/@zeelee/video/123 | Défilé de Noël', en:'TikTok, YouTube, Facebook, Instagram or Vimeo. E.g. https://www.tiktok.com/@zeelee/video/123 | Christmas show' },
+    gallery: { kr:'Lookbook (jiska 10 foto)', fr:'Lookbook (jusqu’à 10 photos)', en:'Lookbook (up to 10 photos)' },
+    add:     { kr:'+ Ajoute foto', fr:'+ Ajouter des photos', en:'+ Add photos' },
+    contact: { kr:'Kontak ak koulè', fr:'Contact et couleur', en:'Contact and color' },
+    wa:      { kr:'WhatsApp pou kesyon sou tay / kòmand espesyal', fr:'WhatsApp pour les tailles / commandes sur mesure', en:'WhatsApp for sizes / custom orders' },
+    waHint:  { kr:'Si vid, nou itilize telefòn boutik la.', fr:'Vide : le téléphone de la boutique est utilisé.', en:'Empty: the shop phone is used.' },
+    accent:  { kr:'Koulè mak la', fr:'Couleur de la marque', en:'Brand color' },
+    badges:  { kr:'Badj koleksyon yo ("Nouvo koleksyon", "Edisyon limite", "Pyès inik") ak non koleksyon an mete nan Pwodwi → modifye yon pwodwi.', fr:'Les badges (« Nouvelle collection », « Édition limitée », « Pièce unique ») et le nom de collection se règlent dans Produits → modifier un produit.', en:'Collection badges ("New collection", "Limited edition", "One of a kind") and the collection name are set in Products → edit a product.' },
+    save:    { kr:'💾 Anrejistre boutik designer a', fr:'💾 Enregistrer la boutique créateur', en:'💾 Save the designer boutique' },
+    view:    { kr:'👁 Wè boutik la', fr:'👁 Voir la boutique', en:'👁 View the boutique' },
+    qr:      { kr:'📱 QR boutik la', fr:'📱 QR de la boutique', en:'📱 Boutique QR' },
+    saving:  { kr:'N ap anrejistre…', fr:'Enregistrement…', en:'Saving…' },
+    saved:   { kr:'Anrejistre ✓', fr:'Enregistré ✓', en:'Saved ✓' },
+    fail:    { kr:'Pa t ka anrejistre. Eseye ankò.', fr:'Échec de l’enregistrement. Réessayez.', en:'Could not save. Try again.' },
+    tooBig:  { kr:'Foto a twò lou. Eseye yon lòt.', fr:'Photo trop lourde. Essayez une autre.', en:'Photo too large. Try another.' },
+    max10:   { kr:'Maksimòm 10 foto', fr:'10 photos maximum', en:'10 photos maximum' }
+  };
+  function L_(k) { var e = L[k]; return e ? (e[MP.lang()] || e.en) : k; }
+  function langBar() {
+    var bar = document.getElementById('mpLangBar');
+    bar.innerHTML = ['kr', 'fr', 'en', 'es'].map(function (l) {
+      return '<button class="mp-lang' + (MP.lang() === l ? ' active' : '') + '" data-l="' + l + '">' + { kr: '🇭🇹', fr: '🇫🇷', en: '🇬🇧', es: '🇪🇸' }[l] + '</button>';
+    }).join('');
+    bar.querySelectorAll('[data-l]').forEach(function (b) { b.addEventListener('click', function () { localStorage.setItem('pp_lang', b.dataset.l); location.reload(); }); });
+  }
+  var E = MP.esc, D, cover, portrait, gallery;
+  function langTabs(id, kind, obj, max, rows) {
+    return '<div class="dz-tabs" data-tabs="' + id + '">' + ['kr', 'fr', 'en'].map(function (l, i) { return '<button type="button" data-t="' + l + '"' + (i ? '' : ' class="on"') + '>' + l.toUpperCase() + '</button>'; }).join('') + '</div>' +
+      ['kr', 'fr', 'en'].map(function (l, i) {
+        var v = E((obj && obj[l]) || '');
+        return '<div class="dz-l' + (i ? '' : ' on') + '" data-lp="' + id + '-' + l + '">' + (kind === 'ta'
+          ? '<textarea class="mp-textarea" id="' + id + '_' + l + '" maxlength="' + max + '" rows="' + rows + '">' + v + '</textarea>'
+          : '<input class="mp-input" id="' + id + '_' + l + '" maxlength="' + max + '" value="' + v + '">') + '</div>';
+      }).join('');
+  }
+  function ph(src, wide) { return '<div class="dz-ph' + (wide ? ' wide' : '') + '">' + (src ? '<img src="' + E(src) + '" alt="">' : '🖼️') + '</div>'; }
+  function galHTML() { return gallery.map(function (g, i) { return '<div><img src="' + E(g) + '" alt=""><button type="button" data-rm="' + i + '">✕</button></div>'; }).join(''); }
+  function render(s) {
+    document.getElementById('pgTitle').textContent = L_('title');
+    D = s.designer || {}; cover = s.coverImage || ''; portrait = D.portrait || ''; gallery = (D.gallery || []).slice();
+    var on = !!D.enabled, bUrl = '../boutique.html?slug=' + encodeURIComponent(s.slug || '');
+    document.getElementById('mpBody').innerHTML =
+      '<p class="mp-hint" style="margin-bottom:12px">' + L_('intro') + '</p>' +
+      '<div class="mp-toggle-row' + (on ? '' : ' off') + '" id="onRow"><div><div class="mp-toggle-label" id="onLbl">' + L_(on ? 'on' : 'off') + '</div><div class="mp-toggle-sub" id="onSub">' + L_(on ? 'onSub' : 'offSub') + '</div></div>' +
+        '<button class="mp-toggle' + (on ? ' active' : '') + '" id="onT" aria-label="on/off"></button></div>' +
+      '<div class="mp-card"><div class="mp-card-title">' + L_('who') + '</div>' +
+        '<div class="mp-field"><label>' + L_('name') + '</label><input class="mp-input" id="dName" maxlength="80" value="' + E(D.name || '') + '"></div>' +
+        '<div class="mp-field"><label>' + L_('portrait') + '</label><div class="dz-row"><span id="pPrev">' + ph(portrait) + '</span>' +
+          '<button class="mp-btn mp-btn-blue mp-btn-sm" type="button" id="pPick">' + L_('choose') + '</button><button class="mp-btn mp-btn-ghost mp-btn-sm" type="button" id="pClr">' + L_('remove') + '</button>' +
+          '<input type="file" accept="image/*" class="mp-file" id="pFile" style="display:none"></div></div>' +
+        '<div class="mp-field"><label>' + L_('cover') + '</label><div class="dz-row"><span id="cPrev">' + ph(cover, 1) + '</span>' +
+          '<button class="mp-btn mp-btn-blue mp-btn-sm" type="button" id="cPick">' + L_('choose') + '</button><button class="mp-btn mp-btn-ghost mp-btn-sm" type="button" id="cClr">' + L_('remove') + '</button>' +
+          '<input type="file" accept="image/*" class="mp-file" id="cFile" style="display:none"></div></div>' +
+        '<div class="mp-field"><label>' + L_('tagline') + '</label>' + langTabs('tag', 'in', D.tagline, 140) + '</div>' +
+        '<div class="mp-field"><label>' + L_('bio') + '</label>' + langTabs('bio', 'ta', D.bio, 4000, 8) + '<p class="dz-hint">' + L_('bioHint') + '</p></div>' +
+        '<div class="mp-field"><label>' + L_('ach') + '</label><textarea class="mp-textarea" id="dAch" rows="4">' + E((D.achievements || []).join('\n')) + '</textarea></div>' +
+      '</div>' +
+      '<div class="mp-card"><div class="mp-card-title">' + L_('media') + '</div>' +
+        '<div class="mp-field"><label>' + L_('videos') + '</label><textarea class="mp-textarea" id="dVid" rows="4">' + E((D.videos || []).map(function (v) { return v.url + (v.title ? ' | ' + v.title : ''); }).join('\n')) + '</textarea><p class="dz-hint">' + L_('vidHint') + '</p></div>' +
+        '<div class="mp-field"><label>' + L_('gallery') + '</label><div class="dz-gal" id="gal">' + galHTML() + '</div>' +
+          '<button class="mp-btn mp-btn-blue mp-btn-sm" type="button" id="gPick">' + L_('add') + '</button><input type="file" accept="image/*" multiple id="gFile" style="display:none"></div>' +
+      '</div>' +
+      '<div class="mp-card"><div class="mp-card-title">' + L_('contact') + '</div>' +
+        '<div class="mp-field"><label>' + L_('wa') + '</label><input class="mp-input" id="dWa" inputmode="tel" value="' + E(D.whatsapp || '') + '"><p class="dz-hint">' + L_('waHint') + '</p></div>' +
+        '<div class="mp-field"><label>' + L_('accent') + '</label><input type="color" id="dAcc" value="' + E(D.accent || '#C9A227') + '" style="width:64px;height:40px;border:0;background:none"></div>' +
+        '<p class="dz-hint">ℹ️ ' + L_('badges') + '</p>' +
+      '</div>' +
+      '<button class="mp-btn mp-btn-red mp-btn-block dz-gold" id="dSave">' + L_('save') + '</button>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 30px"><a class="mp-btn mp-btn-ghost mp-btn-sm" href="' + bUrl + '" target="_blank" rel="noopener">' + L_('view') + '</a><a class="mp-btn mp-btn-ghost mp-btn-sm" href="qr.html">' + L_('qr') + '</a></div>';
+    wire();
+  }
+  function pickImg(fileId, maxPx, onDone) {
+    var f = document.getElementById(fileId);
+    f.onchange = function () {
+      var files = Array.prototype.slice.call(f.files || []); f.value = '';
+      files.forEach(function (x) { MP.compressImage(x, maxPx, 380000).then(onDone).catch(function () { MP.toast(L_('tooBig'), 'error'); }); });
+    };
+    f.click();
+  }
+  function wire() {
+    document.querySelectorAll('[data-tabs]').forEach(function (bar) {
+      bar.onclick = function (e) { var b = e.target.closest('[data-t]'); if (!b) return; var id = bar.getAttribute('data-tabs');
+        bar.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        ['kr', 'fr', 'en'].forEach(function (l) { document.querySelector('[data-lp="' + id + '-' + l + '"]').classList.toggle('on', l === b.getAttribute('data-t')); }); };
+    });
+    document.getElementById('onT').onclick = function () {
+      var t = this, now = !t.classList.contains('active'); t.disabled = true;
+      MP.saveStore({ designer: collect(now) }).then(function (s) {
+        t.disabled = false; var on = !!(s.designer && s.designer.enabled);
+        t.classList.toggle('active', on); document.getElementById('onRow').classList.toggle('off', !on);
+        document.getElementById('onLbl').textContent = L_(on ? 'on' : 'off'); document.getElementById('onSub').textContent = L_(on ? 'onSub' : 'offSub');
+        MP.toast(L_('saved'), 'success');
+      }).catch(function () { t.disabled = false; MP.toast(L_('fail'), 'error'); });
+    };
+    document.getElementById('pPick').onclick = function () { pickImg('pFile', 900, function (u) { portrait = u; document.getElementById('pPrev').innerHTML = ph(u); }); };
+    document.getElementById('pClr').onclick = function () { portrait = ''; document.getElementById('pPrev').innerHTML = ph(''); };
+    document.getElementById('cPick').onclick = function () { pickImg('cFile', 1200, function (u) { cover = u; document.getElementById('cPrev').innerHTML = ph(u, 1); }); };
+    document.getElementById('cClr').onclick = function () { cover = ''; document.getElementById('cPrev').innerHTML = ph('', 1); };
+    document.getElementById('gPick').onclick = function () {
+      if (gallery.length >= 10) return MP.toast(L_('max10'), 'error');
+      pickImg('gFile', 1000, function (u) { if (gallery.length >= 10) return MP.toast(L_('max10'), 'error'); gallery.push(u); document.getElementById('gal').innerHTML = galHTML(); });
+    };
+    document.getElementById('gal').onclick = function (e) { var b = e.target.closest('[data-rm]'); if (!b) return; gallery.splice(+b.getAttribute('data-rm'), 1); this.innerHTML = galHTML(); };
+    document.getElementById('dSave').onclick = function () {
+      var btn = this; btn.disabled = true; MP.toast(L_('saving'));
+      MP.saveStore({ designer: collect(), coverImage: cover }).then(function (s) { btn.disabled = false; D = s.designer || {}; MP.toast(L_('saved'), 'success'); })
+        .catch(function () { btn.disabled = false; MP.toast(L_('fail'), 'error'); });
+    };
+  }
+  function val(id) { var e = document.getElementById(id); return e ? e.value : ''; }
+  function langs(id) { return { kr: val(id + '_kr'), fr: val(id + '_fr'), en: val(id + '_en') }; }
+  function collect(enabled) {
+    return {
+      enabled: enabled === undefined ? !!(document.getElementById('onT').classList.contains('active')) : enabled,
+      name: val('dName'), portrait: portrait, tagline: langs('tag'), bio: langs('bio'),
+      achievements: val('dAch').split('\n').map(function (x) { return x.trim(); }).filter(Boolean),
+      videos: val('dVid').split('\n').map(function (x) { var p = x.split('|'); return { url: (p[0] || '').trim(), title: p.slice(1).join('|').trim() }; }).filter(function (v) { return v.url; }),
+      gallery: gallery, whatsapp: val('dWa'), accent: val('dAcc')
+    };
+  }
+  langBar();
+  MP.boot('settings', function () { render(MP.store()); });
+})();
+</script>
+</body>
+</html>
