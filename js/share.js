@@ -57,14 +57,29 @@
     return m ? (m.getAttribute('content') || '').trim() : '';
   }
 
+  /* 16 Dec 2026 (Jeffery: a shared store link opened an EMPTY store page): the canonical of store.html, shop.html,
+     category.html... is the bare file name, so every share dropped the ?slug= / ?cat= that says WHICH store or
+     category - the link opened store.html with nothing to show. Now: a page can set window.MPP_SHARE {url,title,text}
+     (store.html does, with the store's own name); otherwise the canonical is used but the page's own query is kept
+     whenever the canonical points at this same page - minus tracking junk and seat-only params (table QR, preview). */
+  var JUNK = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid', 'table', 'preview', 'from'];
+  function custom(k) { var s = window.MPP_SHARE; return s && s[k] ? String(s[k]) : ''; }
   function shareUrl() {
-    /* prefer the canonical/og url - inside the app location.href can
-       carry ?utm / #anchor junk that makes an ugly link to paste */
+    if (custom('url')) return custom('url');
     var c = document.querySelector('link[rel="canonical"]');
-    return meta('og:url') || (c && c.href) || location.href.split('#')[0];
+    var base = meta('og:url') || (c && c.href) || location.href;
+    try {
+      var u = new URL(base, location.href), cur = new URL(location.href);
+      if (u.pathname === cur.pathname && !u.search && cur.search) {
+        var q = new URLSearchParams(cur.search); JUNK.forEach(function (k) { q.delete(k); });
+        var qs = q.toString(); u.search = qs ? '?' + qs : '';
+      }
+      u.hash = ''; return u.href;
+    } catch (e) { return location.href.split('#')[0]; }
   }
-  function shareTitle() { return meta('og:title') || document.title || 'MyPlopPlop'; }
-  function shareText() { return meta('og:description') || meta('description') || ''; }
+  function shareTitle() { return custom('title') || meta('og:title') || document.title || 'MyPlopPlop'; }
+  function shareText() { return custom('text') || meta('og:description') || meta('description') || ''; }
+  window.mppShareUrl = shareUrl; window.mppShareText = shareText;
 
   /* ---------- styles ----------
      These have to go in at mount time, not when the panel is first built:

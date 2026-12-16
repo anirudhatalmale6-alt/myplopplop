@@ -790,7 +790,7 @@
 </footer>
 
 <!-- WhatsApp Share -->
-<a href="#" class="whatsapp-share" id="waShare" title="Share on WhatsApp" onclick="event.preventDefault();window.open('https://wa.me/?text='+encodeURIComponent(document.title+' '+window.location.href),'_blank');">
+<a href="#" class="whatsapp-share" id="waShare" title="Share on WhatsApp" onclick="event.preventDefault();var S=window.MPP_SHARE||{};window.open('https://wa.me/?text='+encodeURIComponent((S.text||document.title)+' '+(S.url||window.location.href)),'_blank');">
     <svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.584-1.167A11.955 11.955 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.243 0-4.344-.665-6.084-1.823l-.43-.288-2.998.763.801-2.928-.319-.472A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
 </a>
 
@@ -1240,8 +1240,28 @@ function renderStorePage() {
         return;
     }
     document.title = store.name + ' — MyPlopPlop';
+    setStoreShare();
     if (!category) category = MOCK.CATEGORIES.find(function(c) { return c.id === store.category; });
     doRenderStorePage();
+}
+/* 16 Dec 2026 (Jeffery): a shared store link must name the store and open it. The share now carries the store's
+   own link + name. Best link = myplopplop.com/m/<slug>/ - a small page made for each store (scripts/build-share-pages.py)
+   whose preview shows the store's NAME and logo in WhatsApp/Facebook, then opens this page. A store too new to have
+   one yet shares store.html?slug=<slug>, which opens the right store too. */
+function setStoreShare() {
+    if (!store || store.custom) return;
+    var L = 'ht'; try { L = localStorage.getItem('pp_lang') || localStorage.getItem('mpp_lang') || 'ht'; } catch (e) {}
+    var TXT = { ht: 'Kòmande nan magazen sa a sou MyPlopPlop. Livrezon rapid an Ayiti.', fr: 'Commandez dans cette boutique sur MyPlopPlop. Livraison rapide en Haïti.',
+                en: 'Order from this store on MyPlopPlop. Fast delivery across Haiti.', es: 'Pide en esta tienda en MyPlopPlop. Entrega rápida en Haití.' };
+    var base = 'https://myplopplop.com/';
+    var direct = store.slug ? base + 'store.html?slug=' + encodeURIComponent(store.slug) : base + 'store.html?id=' + encodeURIComponent(store.id);
+    window.MPP_SHARE = { url: direct, title: store.name + ' — MyPlopPlop', text: store.name + ' — ' + (TXT[L] || TXT.ht) };
+    var c = document.querySelector('link[rel="canonical"]'); if (c) c.setAttribute('href', direct);
+    if (store.slug && window.fetch) {
+        var pretty = base + 'm/' + encodeURIComponent(store.slug) + '/';
+        fetch('/m/' + encodeURIComponent(store.slug) + '/', { method: 'HEAD', cache: 'no-store' })
+            .then(function (r) { if (r.ok && window.MPP_SHARE) window.MPP_SHARE.url = pretty; }).catch(function () {});
+    }
 }
 
 function showStoreNotFound() {
