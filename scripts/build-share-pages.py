@@ -9,7 +9,7 @@ store with the store's own name/logo in the og: tags; a person who taps it is se
 Run by .github/workflows/store-share-pages.yml (every 3 h + by hand). Standard library only.
 Writes ONLY inside m/ and only commits when something changed.
 """
-import base64, html, json, os, re, shutil, sys, urllib.request
+import hashlib, base64, html, json, os, re, shutil, sys, urllib.request
 
 API = 'https://myplopplop-api.onrender.com/api/stores'
 SITE = 'https://myplopplop.com/'
@@ -77,14 +77,17 @@ def main():
         for src in (s.get('logo'), s.get('coverImage')):
             raw, ext = image_file(src)
             if raw:
+                # 21 Dec 2026: the file name carries the image's fingerprint, so a NEW logo is a NEW image address and
+                # WhatsApp/Facebook cannot keep showing the old picture from their cache
+                fn = 'og-%s.%s' % (hashlib.sha1(raw).hexdigest()[:10], ext)
                 for old in os.listdir(d):
-                    if old.startswith('og.') and old != 'og.' + ext: os.remove(os.path.join(d, old))
-                with open(os.path.join(d, 'og.' + ext), 'wb') as f: f.write(raw)
-                img = SITE + 'm/%s/og.%s' % (s['slug'], ext); break
+                    if old.startswith('og') and old != fn and old != 'index.html': os.remove(os.path.join(d, old))
+                with open(os.path.join(d, fn), 'wb') as f: f.write(raw)
+                img = SITE + 'm/%s/%s' % (s['slug'], fn); break
             if ext: img = ext; break
         if img.startswith(SITE + 'm/') is False:
             for old in os.listdir(d):
-                if old.startswith('og.'): os.remove(os.path.join(d, old))
+                if old.startswith('og') and old != 'index.html': os.remove(os.path.join(d, old))
         with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f: f.write(page(s, img))
     for old in os.listdir(OUT):
         p = os.path.join(OUT, old)

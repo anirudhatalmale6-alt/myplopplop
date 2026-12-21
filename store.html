@@ -1258,7 +1258,11 @@ function setStoreShare() {
     window.MPP_SHARE = { url: direct, title: store.name + ' — MyPlopPlop', text: store.name + ' — ' + (TXT[L] || TXT.ht) };
     var c = document.querySelector('link[rel="canonical"]'); if (c) c.setAttribute('href', direct);
     if (store.slug && window.fetch) {
-        var pretty = base + 'm/' + encodeURIComponent(store.slug) + '/';
+        /* 21 Dec 2026 (Jeffery: "It did not display the logo when sharing on WhatsApp"): WhatsApp remembers the preview of
+           a link it has already seen. ?v= changes whenever the logo/cover changes, so a new logo gives a fresh preview. */
+        var pic = String(store.logo || store.coverImage || ''), hv = 5381;
+        for (var hi = 0; hi < pic.length; hi += 7) hv = ((hv * 33) ^ pic.charCodeAt(hi)) >>> 0;
+        var pretty = base + 'm/' + encodeURIComponent(store.slug) + '/' + (pic ? '?v=' + hv.toString(36) : '');
         fetch('/m/' + encodeURIComponent(store.slug) + '/', { method: 'HEAD', cache: 'no-store' })
             .then(function (r) { if (r.ok && window.MPP_SHARE) window.MPP_SHARE.url = pretty; }).catch(function () {});
     }
