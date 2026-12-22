@@ -500,16 +500,16 @@ let apiLoaded = false;
                 });
                 apiLoaded = true;
                 filterStores();
-            }
+            } else { apiLoaded = true; filterStores(); }
         })
-        .catch(function() {});
+        .catch(function() { apiFailed = true; filterStores(); });
 })();
 
 // Build category chips
 (function buildChips() {
     const bar = document.getElementById('chipsBar');
     MOCK.CATEGORIES.forEach(cat => {
-        bar.innerHTML += `<button class="chip" data-cat="${cat.id}" onclick="selectCategory('${cat.id}', this)">${cat.icon} ${cat.name}</button>`;
+        bar.innerHTML += `<button class="chip" data-cat="${cat.id}" onclick="selectCategory('${cat.id}', this)">${cat.icon} ${shCat(cat)}</button>`;
     });
 })();
 
@@ -520,13 +520,22 @@ function selectCategory(catId, el) {
     filterStores();
 }
 
+/* 22 Dec 2026 (Jeffery: "delete every store that's not real"): only REAL MyPlopPlop shops are listed. The page used
+   to show the built-in sample shops (Lakay Kreyòl 4.8★ 142 reviews…) while the server woke up, and always the
+   Royal Pop Shop partner card. Now: a loading line, then the real shops only. */
+var SHOP_TXT = {
+    kr: { verified: '✓ Verifye', open: 'Ouvè', closed: 'Fèmen', dist: 'Livrezon dapre distans', from: 'Livrezon apati {p}', min: '{n} min', none: 'Pa gen magazen ki koresponn', noneTxt: 'Eseye yon lòt mo oswa yon lòt kategori.', all: 'Wè tout magazen yo', loading: 'N ap chaje magazen yo…', fail: 'Magazen yo pa t ka chaje. Tcheke koneksyon an epi eseye ankò.', retry: 'Eseye ankò', isNew: 'Nouvo' },
+    fr: { verified: '✓ Vérifié', open: 'Ouvert', closed: 'Fermé', dist: 'Livraison selon la distance', from: 'Livraison dès {p}', min: '{n} min', none: 'Aucune boutique trouvée', noneTxt: 'Essayez un autre mot ou une autre catégorie.', all: 'Voir toutes les boutiques', loading: 'Chargement des boutiques…', fail: 'Les boutiques n’ont pas pu être chargées. Vérifiez la connexion et réessayez.', retry: 'Réessayer', isNew: 'Nouveau' },
+    en: { verified: '✓ Verified', open: 'Open', closed: 'Closed', dist: 'Delivery priced by distance', from: 'Delivery from {p}', min: '{n} min', none: 'No stores found', noneTxt: 'Try a different word or category.', all: 'Show all stores', loading: 'Loading stores…', fail: 'Stores could not load. Check the connection and try again.', retry: 'Try again', isNew: 'New' },
+    es: { verified: '✓ Verificado', open: 'Abierto', closed: 'Cerrado', dist: 'Entrega según la distancia', from: 'Entrega desde {p}', min: '{n} min', none: 'No se encontraron tiendas', noneTxt: 'Prueba otra palabra u otra categoría.', all: 'Ver todas las tiendas', loading: 'Cargando tiendas…', fail: 'No se pudieron cargar las tiendas. Revisa la conexión e inténtalo de nuevo.', retry: 'Reintentar', isNew: 'Nuevo' },
+    pt: { verified: '✓ Verificado', open: 'Aberto', closed: 'Fechado', dist: 'Entrega conforme a distância', from: 'Entrega a partir de {p}', min: '{n} min', none: 'Nenhuma loja encontrada', noneTxt: 'Tente outra palavra ou categoria.', all: 'Ver todas as lojas', loading: 'Carregando lojas…', fail: 'Não foi possível carregar as lojas. Verifique a conexão e tente de novo.', retry: 'Tentar de novo', isNew: 'Novo' }
+};
+function shL() { var l = (window.MyPlopPlopI18n && MyPlopPlopI18n.getLang()) || (function(){ try { return localStorage.getItem('myplopplop_lang'); } catch (e) { return null; } })() || 'kr'; return l === 'ht' ? 'kr' : l; }
+function sht(k, v) { var d = SHOP_TXT[shL()] || SHOP_TXT.en, x = String(d[k] || SHOP_TXT.en[k]); if (v) Object.keys(v).forEach(function (n) { x = x.split('{' + n + '}').join(v[n]); }); return x; }
+function shCat(c) { var l = shL(); return (l === 'kr' ? c.nameKr : l === 'fr' ? c.nameFr : l === 'es' ? c.nameEs : '') || c.name; }
+var apiFailed = false;
 function getAllStores() {
-    var mockStores = MOCK.STORES.filter(function(s) { return s.customLink; });
-    var combined = mockStores.concat(apiStores);
-    if (!apiLoaded) {
-        combined = MOCK.STORES.slice();
-    }
-    return combined;
+    return apiStores.slice();
 }
 
 function filterStores() {
@@ -568,13 +577,19 @@ function renderStores(stores) {
     const grid = document.getElementById('storeGrid');
     document.getElementById('storeCount').textContent = stores.length;
 
+    if (!apiLoaded) {
+        grid.innerHTML = apiFailed
+            ? `<div class="no-results" style="grid-column: 1 / -1;"><div class="icon">📶</div><p>${sht('fail')}</p><button class="btn btn-red btn-round" onclick="location.reload()">${sht('retry')}</button></div>`
+            : `<div class="no-results" style="grid-column: 1 / -1;"><p>${sht('loading')}</p></div>`;
+        return;
+    }
     if (stores.length === 0) {
         grid.innerHTML = `
             <div class="no-results" style="grid-column: 1 / -1;">
                 <div class="icon">🔍</div>
-                <h3>No stores found</h3>
-                <p>Try a different search term or browse a different category.</p>
-                <button class="btn btn-red btn-round" onclick="document.getElementById('searchInput').value=''; selectCategory('all', document.querySelector('.chip[data-cat=all]'));">Show All Stores</button>
+                <h3>${sht('none')}</h3>
+                <p>${sht('noneTxt')}</p>
+                <button class="btn btn-red btn-round" onclick="document.getElementById('searchInput').value=''; selectCategory('all', document.querySelector('.chip[data-cat=all]'));">${sht('all')}</button>
             </div>
         `;
         return;
@@ -583,7 +598,7 @@ function renderStores(stores) {
     grid.innerHTML = stores.map(store => {
         const cat = MOCK.CATEGORIES.find(c => c.id === store.category);
         const catIcon = cat ? cat.icon : '🏪';
-        const catName = cat ? cat.name : '';
+        const catName = cat ? shCat(cat) : '';
         const catColor = cat ? cat.color : '#00209F';
         return `
             <a href="${store.customLink || (store.slug ? 'store.html?slug=' + store.slug : 'store.html?id=' + store.id)}" class="store-card-grid" style="border-left:4px solid ${catColor}">
@@ -591,21 +606,20 @@ function renderStores(stores) {
                 <div class="store-details">
                     <div class="store-top">
                         <span class="store-name">${escH(store.name)}</span>
-                        ${store.verified ? '<span class="verified-badge">✓ Verified</span>' : ''}
+                        ${store.verified ? '<span class="verified-badge">' + sht('verified') + '</span>' : ''}
                     </div>
                     <div class="flex items-center gap-xs" style="margin-top:2px;">
                         <span class="badge" style="background:${catColor}15;color:${catColor};border:1px solid ${catColor}30;font-weight:600">${catIcon} ${catName}</span>
                         ${store.open
-                            ? '<span class="store-status-open"><span class="dot-live"></span> Open</span>'
-                            : '<span class="store-status-closed">Closed</span>'}
+                            ? '<span class="store-status-open"><span class="dot-live"></span> ' + sht('open') + '</span>'
+                            : '<span class="store-status-closed">' + sht('closed') + '</span>'}
                     </div>
                     <div class="store-desc">${escH(store.description)}</div>
                     <div class="store-meta">
-                        <span>⭐ ${store.rating} (${store.reviews})</span>
+                        ${store.reviews > 0 ? '<span>⭐ ' + store.rating + ' (' + store.reviews + ')</span><span class="dot"></span>' : ''}
+                        <span>🕐 ${sht('min', { n: store.eta })}</span>
                         <span class="dot"></span>
-                        <span>🕐 ${store.eta} min</span>
-                        <span class="dot"></span>
-                        <span>${store.deliveryFee === 0 ? '🎉 Free delivery' : MOCK.formatHTG(store.deliveryFee) + ' delivery'}</span>
+                        <span>🛵 ${store.deliveryFee > 0 ? sht('from', { p: MOCK.formatHTG(store.deliveryFee) }) : sht('dist')}</span>
                     </div>
                 </div>
             </a>
