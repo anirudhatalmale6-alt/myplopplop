@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MyPlopPlop</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#fff;color:#0F172A;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
+.b{max-width:380px;padding:28px 20px}
+img{width:72px;height:72px;border-radius:18px}
+h1{font-size:20px;margin:16px 0 6px}
+p{color:#64748B;margin:0 0 20px;line-height:1.5;font-size:15px}
+a{display:block;padding:14px;border-radius:14px;font-weight:700;text-decoration:none;margin-top:10px}
+.p{background:#00209F;color:#fff}.s{border:1.5px solid #E7EAF0;color:#0F172A}
+</style>
+</head>
+<body>
+<!-- 22 Dec 2026: GitHub Pages shows this page for any address that does not exist. A store link that was cut or
+     mistyped (WhatsApp, copy-paste: /m/gizli-…/) is matched to the store it most likely meant and opened; anything
+     else gets a clear way back instead of GitHub's "404 File not found". -->
+<div class="b" id="b" style="visibility:hidden">
+  <img src="/assets/icon-192.png" alt="MyPlopPlop">
+  <h1 id="t">Paj sa a pa egziste</h1>
+  <p id="d">Lyen an ka koupe oswa li pa bon.</p>
+  <a class="p" href="/" id="h">Ale nan MyPlopPlop</a>
+  <a class="s" href="/shop.html" id="s">Wè tout magazen yo</a>
+</div>
+<script>
+(function () {
+  var T = { fr: ['Cette page n’existe pas', 'Le lien est peut-être coupé ou incorrect.', 'Aller sur MyPlopPlop', 'Voir toutes les boutiques'],
+            en: ['This page does not exist', 'The link may be cut or incorrect.', 'Go to MyPlopPlop', 'See all stores'],
+            es: ['Esta página no existe', 'El enlace puede estar cortado o ser incorrecto.', 'Ir a MyPlopPlop', 'Ver todas las tiendas'],
+            pt: ['Esta página não existe', 'O link pode estar cortado ou incorreto.', 'Ir para o MyPlopPlop', 'Ver todas as lojas'] };
+  var l = 'kr'; try { l = localStorage.getItem('myplopplop_lang') || 'kr'; } catch (e) {}
+  var x = T[l]; if (x) { ['t', 'd', 'h', 's'].forEach(function (id, i) { document.getElementById(id).textContent = x[i]; }); document.documentElement.lang = l; }
+  function show() { document.getElementById('b').style.visibility = 'visible'; }
+  var m = location.pathname.match(/^\/m\/([^\/]*)\/?(?:p\/([^\/]*))?/);
+  if (!m) { show(); return; }
+  var want = decodeURIComponent(m[1] || '').toLowerCase().replace(/[^a-z0-9-]/g, ''), pid = (m[2] || '').replace(/[^a-f0-9]/g, '');
+  if (want.length < 3) { show(); return; }
+  fetch('/m/pages.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (M) {
+    var slugs = Object.keys(M || {}), hit = slugs.filter(function (s) { return s === want; })[0] ||
+      slugs.filter(function (s) { return s.indexOf(want) === 0; })[0] ||
+      slugs.filter(function (s) { return s.split('-').slice(0, -1).join('-') === want.split('-').slice(0, -1).join('-') && want.split('-').length > 1; })[0];
+    if (!hit) { show(); return; }
+    var e = M[hit], p = pid.length === 24 && e.p && e.p[pid] ? pid : '';
+    location.replace(p ? '/store.html?slug=' + hit + '&p=' + p : '/store.html?slug=' + hit);
+  }).catch(show);
+})();
+</script>
+</body>
+</html>

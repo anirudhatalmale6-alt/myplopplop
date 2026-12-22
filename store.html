@@ -1466,6 +1466,8 @@ if (isPreview) {
 
 // Try API store by slug
 var storeSlug = params.get('slug');
+/* 22 Dec 2026: store.html opened with no store (a cut link, an old bookmark) showed an empty page - go to the store list */
+if (!storeSlug && !storeId && !isPreview && !store) { location.replace('shop.html'); }
 var apiStoreLoading = false;
 
 function buildStoreFromAPI(s, products) {
