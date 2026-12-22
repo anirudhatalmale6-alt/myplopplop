@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<!-- 22 Dec 2026: the page may show its share address (/m/<store>/…) in the address bar; links keep pointing at the site root -->
+<base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta property="og:image" content="https://myplopplop.com/assets/og-myplopplop.jpg?v=2">
 <meta property="og:image:width" content="1200">
@@ -967,6 +969,9 @@ function sfToggleFav(id) {
     return i < 0;
 }
 function sfProductUrl(p) {
+    /* 22 Dec 2026: the product's own share page (photo, name, price, store in the preview) when it exists */
+    var e = window._sfPageEntry;
+    if (store.slug && e && e.p && e.p[p.id]) return 'https://myplopplop.com/m/' + encodeURIComponent(store.slug) + '/p/' + encodeURIComponent(p.id) + '/?v=' + e.p[p.id];
     var base = 'https://myplopplop.com/store.html?' + (store.slug ? 'slug=' + encodeURIComponent(store.slug) : 'id=' + encodeURIComponent(store.id));
     return base + '&p=' + encodeURIComponent(p.id);
 }
@@ -1628,15 +1633,30 @@ function setStoreShare() {
     var direct = store.slug ? base + 'store.html?slug=' + encodeURIComponent(store.slug) : base + 'store.html?id=' + encodeURIComponent(store.id);
     window.MPP_SHARE = { url: direct, title: store.name + ' — MyPlopPlop', text: store.name + ' — ' + (TXT[L] || TXT.ht) };
     var c = document.querySelector('link[rel="canonical"]'); if (c) c.setAttribute('href', direct);
-    if (store.slug && window.fetch) {
-        /* 21 Dec 2026 (Jeffery: "It did not display the logo when sharing on WhatsApp"): WhatsApp remembers the preview of
-           a link it has already seen. ?v= changes whenever the logo/cover changes, so a new logo gives a fresh preview. */
-        var pic = String(store.logo || store.cover || ''), hv = 5381;
-        for (var hi = 0; hi < pic.length; hi += 7) hv = ((hv * 33) ^ pic.charCodeAt(hi)) >>> 0;
-        var pretty = base + 'm/' + encodeURIComponent(store.slug) + '/' + (pic ? '?v=' + hv.toString(36) : '');
-        fetch('/m/' + encodeURIComponent(store.slug) + '/', { method: 'HEAD', cache: 'no-store' })
-            .then(function (r) { if (r.ok && window.MPP_SHARE) window.MPP_SHARE.url = pretty; }).catch(function () {});
-    }
+    /* 22 Dec 2026 (Jeffery: a shared store still showed "Store — MyPlopPlop"): WhatsApp/Facebook/Messenger read the
+       page WITHOUT running JavaScript, so store.html can never name the store. Every store (and every product) has its
+       own share page, listed in /m/pages.json (scripts/build-share-pages.py). As soon as we know it, the ADDRESS BAR
+       shows that share page: whatever way the customer shares (our button, the browser's Share, copy-paste), the link
+       is the personalised one. ?v= changes when the picture changes, so WhatsApp never reuses an old preview. */
+    if (store.slug) sfPages().then(function (M) {
+        var e = M && M[store.slug]; if (!e) return;
+        window._sfStorePath = '/m/' + encodeURIComponent(store.slug) + '/?v=' + e.v;
+        window._sfPageEntry = e;
+        window.MPP_SHARE.url = base.replace(/\/$/, '') + window._sfStorePath;
+        if (c) c.setAttribute('href', base + 'm/' + encodeURIComponent(store.slug) + '/');
+        sfShowAddress();
+    });
+}
+function sfPages() {
+    if (!window._sfPagesP) window._sfPagesP = (window.fetch ? fetch('/m/pages.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }) : Promise.resolve({})).catch(function () { return {}; });
+    return window._sfPagesP;
+}
+/* the address bar = the share page of what the customer is looking at (the store, or the open product) */
+function sfShowAddress() {
+    if (!window._sfStorePath || !window.history || !history.replaceState) return;
+    var p = window.modalProductRef && window.modalProductRef(), e = window._sfPageEntry || {}, path = window._sfStorePath;
+    if (p && e.p && e.p[p.id]) path = '/m/' + encodeURIComponent(store.slug) + '/p/' + encodeURIComponent(p.id) + '/?v=' + e.p[p.id];
+    try { if (location.pathname + location.search !== path) history.replaceState(history.state, '', path); } catch (x) {}
 }
 
 function showStoreNotFound() {
@@ -2050,6 +2070,7 @@ function openProductModal(productId) {
     renderModalContent();
     document.getElementById('productModal').classList.add('show');
     document.body.classList.add('sf-modal');   /* 21 Dec 2026: the chat buttons never cover the product window */
+    if (window.sfShowAddress) sfShowAddress();   /* 22 Dec 2026: address bar = this product's share page */
 }
 
 function closeProductModal() {
@@ -2057,6 +2078,7 @@ function closeProductModal() {
     document.body.classList.remove('sf-modal');
     modalProduct = null;
     modalQty = 1;
+    if (window.sfShowAddress) sfShowAddress();
 }
 
 function renderModalContent() {
