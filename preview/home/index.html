@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>MyPlopPlop — Preview</title>
+<link rel="icon" href="../../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#00209F;--red:#D21034;--ink:#0F172A;--mut:#64748B;--line:#E7EAF0;--soft:#F5F7FB;--h:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--b:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--safe:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#fff;color:var(--ink);font-family:var(--b);font-size:15px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+img{display:block;max-width:100%}
+.wrap{max-width:1100px;margin:0 auto}
+.pv{background:#0F172A;color:#fff;font-size:11.5px;text-align:center;padding:5px 8px;letter-spacing:.02em}
+.pv b{color:#93C5FD}
+/* header */
+.hd{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:8px;padding:8px 14px;height:56px}
+.back{font-size:12.5px;font-weight:600;color:var(--blue);background:#EEF2FF;border-radius:99px;padding:6px 10px;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:7px;min-width:0;flex:0 0 auto}.brand img{width:34px;height:34px;border-radius:9px}.brand span{font:700 18px var(--h);letter-spacing:-.01em}.brand b{color:var(--blue);font-weight:700}.brand i{color:var(--red);font-style:normal}
+@media(max-width:360px){.brand span{display:none}}
+.sp{flex:1}
+.hd .wrap{gap:6px}
+.lang{max-width:104px;text-overflow:ellipsis}
+@media(max-width:420px){.hd .wrap{padding:8px 10px}.back{padding:6px 8px}.brand span{font-size:16px}.hd.frommsw .brand span{display:none}.hd.frommsw .brand img{width:38px;height:38px}.ib{width:36px}}
+.lang{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2364748B' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 8px center;border-radius:10px;padding:7px 24px 7px 10px;font:600 12.5px var(--b);color:var(--ink)}
+.ib{position:relative;width:40px;height:40px;display:grid;place-items:center;border-radius:12px}
+.ib svg{width:22px;height:22px}
+.ib .n{position:absolute;top:4px;right:3px;min-width:17px;height:17px;border-radius:99px;background:var(--red);color:#fff;font:700 10.5px/17px var(--b);text-align:center;padding:0 4px}
+.ib .n:empty{display:none}
+main{padding-bottom:calc(84px + var(--safe))}
+/* the two choices */
+.hello{font:700 20px/1.25 var(--h);margin:16px 16px 12px}
+.hello span{display:block;font:500 13.5px var(--b);color:var(--mut);margin-top:3px}
+.two{display:grid;gap:12px;padding:0 16px}
+@media(min-width:720px){.two{grid-template-columns:1fr 1fr}}
+.choice{position:relative;border-radius:20px;overflow:hidden;min-height:176px;display:flex;align-items:flex-end;color:#fff;box-shadow:0 10px 24px -14px rgba(15,23,42,.45)}
+.choice img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.choice:before{content:"";position:absolute;inset:0;z-index:1}
+.choice.buy:before{background:linear-gradient(90deg,rgba(0,32,159,.92) 0%,rgba(0,32,159,.72) 48%,rgba(0,32,159,.05) 100%)}
+.choice.sell:before{background:linear-gradient(90deg,rgba(176,10,40,.93) 0%,rgba(210,16,52,.72) 48%,rgba(210,16,52,.05) 100%)}
+.choice .tx{position:relative;z-index:2;padding:16px;max-width:72%}
+.choice h2{font:700 19px/1.15 var(--h);margin:0 0 5px;letter-spacing:.01em}
+.choice p{margin:0 0 12px;font-size:13px;line-height:1.4;opacity:.95}
+.cta{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--ink);font-weight:700;font-size:13.5px;border-radius:99px;padding:9px 14px;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.choice.buy .cta{color:var(--blue)} .choice.sell .cta{color:var(--red)}
+@media(max-height:640px){.hello{margin:10px 16px 8px;font-size:17px}.hello span{display:none}.choice{min-height:150px}.choice p{margin-bottom:9px;font-size:12.5px}.choice .tx{padding:13px 14px}.two{gap:10px}}
+.manage{display:inline-block;margin-left:10px;font-size:12.5px;font-weight:600;color:#fff;text-decoration:underline;text-underline-offset:3px;opacity:.95}
+/* search */
+.search{margin:16px 16px 4px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:14px;padding:4px 4px 4px 12px;background:#fff;box-shadow:0 2px 10px -6px rgba(15,23,42,.25)}
+.search svg{width:20px;height:20px;flex:0 0 20px;color:var(--mut)}
+.search input{flex:1;border:0;outline:0;font:15px var(--b);padding:9px 0;min-width:0;background:transparent}
+.mic{width:42px;height:42px;border-radius:11px;background:var(--blue);display:grid;place-items:center;flex:0 0 42px}
+.mic svg{width:20px;height:20px;color:#fff}
+.mic.on{background:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(210,16,52,.18)}}
+.vhint{font-size:12px;color:var(--mut);margin:6px 18px 0;min-height:16px}
+/* sections */
+.sec{margin-top:22px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;padding:0 16px;margin-bottom:10px}
+.sh h3{font:700 17px var(--h);margin:0}
+.sh a{font-size:13px;font-weight:600;color:var(--blue)}
+.row{display:flex;gap:12px;overflow-x:auto;padding:0 16px 4px;scroll-padding:0 16px;scroll-snap-type:x proximity;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.cat{flex:0 0 96px;scroll-snap-align:start;text-align:center}
+.cat .ph{width:96px;height:96px;border-radius:18px;overflow:hidden;background:var(--soft);box-shadow:0 2px 10px -6px rgba(15,23,42,.35)}
+.cat .ph img{width:100%;height:100%;object-fit:cover}
+.cat b{display:block;font-size:12.5px;font-weight:600;margin-top:6px}
+.store{flex:0 0 132px;scroll-snap-align:start;border:1px solid var(--line);border-radius:16px;padding:12px 10px;text-align:center;background:#fff;box-shadow:0 2px 10px -8px rgba(15,23,42,.3)}
+.store .lg{width:58px;height:58px;border-radius:16px;margin:0 auto 8px;overflow:hidden;background:var(--soft);display:grid;place-items:center;font:700 22px var(--h);color:var(--blue)}
+.store .lg img{width:100%;height:100%;object-fit:cover}
+.store b{display:block;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.store small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px}
+.vf{display:inline-flex;align-items:center;gap:3px;color:#0B5ED7;font-size:11px;font-weight:600;margin-top:5px}
+.vf svg{width:13px;height:13px}
+.prod{flex:0 0 150px;scroll-snap-align:start}
+.prod .ph{position:relative;width:150px;height:150px;border-radius:16px;overflow:hidden;background:var(--soft)}
+.prod .ph img{width:100%;height:100%;object-fit:cover}
+.prod b{display:block;font-size:13.5px;font-weight:600;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prod .pr{font-weight:700;font-size:14px;color:var(--ink)}
+.prod small{display:block;color:var(--mut);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{position:absolute;top:8px;left:8px;background:var(--red);color:#fff;font-size:10.5px;font-weight:700;border-radius:7px;padding:3px 7px}
+.note{margin:0 16px;border:1.5px dashed #CBD5E1;border-radius:16px;padding:14px;font-size:13px;color:var(--mut);line-height:1.45;background:#FAFBFD}
+.note b{color:var(--ink)}
+/* bottom nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:6px 0 calc(6px + var(--safe))}
+.nav .wrap{display:flex}
+.nav a{flex:1;text-align:center;font-size:11px;font-weight:600;color:var(--mut);position:relative}
+.nav a svg{width:23px;height:23px;display:block;margin:0 auto 2px}
+.nav a.on{color:var(--red)}
+.nav .n{position:absolute;top:-2px;left:calc(50% + 4px);min-width:16px;height:16px;border-radius:99px;background:var(--red);color:#fff;font:700 10px/16px var(--b);padding:0 4px}
+.nav .n:empty{display:none}
+.foot{margin:26px 16px 0;font-size:11.5px;color:var(--mut);text-align:center;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="pv"><b>PREVIEW</b> · <span id="pvTxt"></span></div>
+<header class="hd"><div class="wrap">
+  <a class="back" id="back" href="https://msouwout.com/">‹ MsouWout</a>
+  <a href="#" class="brand" aria-label="MyPlopPlop"><img src="img/icon-192.png" alt="" width="34" height="34"><span><b>My</b><i>PlopPlop</i></span></a>
+  <span class="sp"></span>
+  <select class="lang" id="lang" aria-label="Language"></select>
+  <a class="ib" href="https://myplopplop.com/cart.html" aria-label="cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2L20 8H6.3"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><span class="n" id="cartN"></span></a>
+  <a class="ib" href="https://myplopplop.com/login.html" aria-label="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+</div></header>
+<main class="wrap">
+  <div class="hello" id="hello"></div>
+  <section class="two">
+    <div class="choice buy"><img src="img/h_buy.webp" alt="" width="720" height="400"><div class="tx"><h2 id="bT"></h2><p id="bP"></p><a class="cta" href="https://myplopplop.com/shop.html" id="bB"></a></div></div>
+    <div class="choice sell"><img src="img/h_sell.webp" alt="" width="720" height="400" style="object-position:50% 20%"><div class="tx"><h2 id="sT"></h2><p id="sP"></p><a class="cta" href="https://myplopplop.com/merchant/register.html" id="sB"></a><a class="manage" href="https://myplopplop.com/merchant/dashboard.html" id="mB"></a></div></div>
+  </section>
+  <form class="search" id="sf" action="https://myplopplop.com/shop.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input name="q" id="q" autocomplete="off">
+    <button type="button" class="mic" id="mic" aria-label="voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+  </form>
+  <div class="vhint" id="vh"></div>
+  <section class="sec"><div class="sh"><h3 id="hCat"></h3></div><div class="row" id="cats"></div></section>
+  <section class="sec"><div class="sh"><h3 id="hSt"></h3><a href="https://myplopplop.com/shop.html" id="all1"></a></div><div class="row" id="stores"></div></section>
+  <section class="sec"><div class="sh"><h3 id="hBest"></h3></div><div class="row" id="best"></div></section>
+  <section class="sec"><div class="sh"><h3 id="hOff"></h3></div><div id="offers"></div></section>
+  <section class="sec"><div class="sh"><h3 id="hNew"></h3></div><div class="row" id="news"></div></section>
+  <div class="foot" id="foot"></div>
+</main>
+<nav class="nav"><div class="wrap" id="nav"></div></nav>
+<script>
+var DATA={"stores": [{"name": "Gizli", "slug": "gizli-mx99ssjq", "logo": "img/L_gizli-mx99ssjq.webp", "n": 14}, {"name": "ZEELEE", "slug": "zeelee-mx6ih5jn", "logo": "img/L_zeelee-mx6ih5j.webp", "n": 4}, {"name": "ArteMüze", "slug": "artemse-mxex4sg2", "logo": "img/L_artemse-mxex4s.webp", "n": 10}, {"name": "LAURENT PIERCINGS", "slug": "laurent-piercings-mskv6q7o", "logo": "img/L_laurent-pierci.webp", "n": 15}, {"name": "AfroNectar", "slug": "afronectar-mpv9rmu3", "logo": "", "n": 3}, {"name": "L'art Création", "slug": "lart-cration-msslotws", "logo": "", "n": 3}, {"name": "ATÈ PLAT Store & More", "slug": "at-plat-store-more-mvebqfug", "logo": "img/L_at-plat-store-.webp", "n": 2}], "picks": [{"name": "Griot de porc", "price": 2970, "cmp": 0, "store": "Gizli", "slug": "gizli-mx99ssjq", "id": "6b202214a724f42daba25855", "img": "img/P_2daba25855.webp"}, {"name": "Robe", "price": 10800, "cmp": 0, "store": "ZEELEE", "slug": "zeelee-mx6ih5jn", "id": "6b274633a724f42daba7dbf0", "img": "img/P_2daba7dbf0.webp"}, {"name": "Sac à main", "price": 4000, "cmp": 0, "store": "ArteMüze", "slug": "artemse-mxex4sg2", "id": "6b1da88aa724f42daba06d77", "img": "img/P_2daba06d77.webp"}, {"name": "Lobe", "price": 2000, "cmp": 0, "store": "LAURENT PIERCINGS", "slug": "laurent-piercings-mskv6q7o", "id": "6a779bd4e3a195e3b926896b", "img": "img/P_e3b926896b.webp"}, {"name": "Tassot de Bœuf", "price": 2970, "cmp": 0, "store": "Gizli", "slug": "gizli-mx99ssjq", "id": "6b20226aa724f42daba258a4", "img": "img/P_2daba258a4.webp"}, {"name": "Robe", "price": 20250, "cmp": 0, "store": "ZEELEE", "slug": "zeelee-mx6ih5jn", "id": "6b2746b9a724f42daba7dc5b", "img": "img/P_2daba7dc5b.webp"}, {"name": "Portrait personalisé", "price": 5000, "cmp": 0, "store": "ArteMüze", "slug": "artemse-mxex4sg2", "id": "6b1da90ba724f42daba06dde", "img": "img/P_2daba06dde.webp"}, {"name": "Helix", "price": 2000, "cmp": 0, "store": "LAURENT PIERCINGS", "slug": "laurent-piercings-mskv6q7o", "id": "6a779bd4e3a195e3b926896d", "img": "img/P_e3b926896d.webp"}, {"name": "Homard Grillé", "price": 4455, "cmp": 0, "store": "Gizli", "slug": "gizli-mx99ssjq", "id": "6b207026a724f42daba294ff", "img": "img/P_2daba294ff.webp"}, {"name": "Complet", "price": 20920, "cmp": 0, "store": "ZEELEE", "slug": "zeelee-mx6ih5jn", "id": "6b274720a724f42daba7dcb0", "img": "img/P_2daba7dcb0.webp"}], "recent": [{"name": "Robe", "price": 9400, "cmp": 0, "store": "ZEELEE", "slug": "zeelee-mx6ih5jn", "id": "6b2748f7a724f42daba7de21", "img": "img/P_2daba7de21.webp"}, {"name": "Complet", "price": 20920, "cmp": 0, "store": "ZEELEE", "slug": "zeelee-mx6ih5jn", "id": "6b274720a724f42daba7dcb0", "img": "img/P_2daba7dcb0.webp"}, {"name": "Robe", "price": 20250, "cmp": 0, "store": "ZEELEE", "slug": "zeelee-mx6ih5jn", "id": "6b2746b9a724f42daba7dc5b", "img": "img/P_2daba7dc5b.webp"}, {"name": "Robe", "price": 10800, "cmp": 0, "store": "ZEELEE", "slug": "zeelee-mx6ih5jn", "id": "6b274633a724f42daba7dbf0", "img": "img/P_2daba7dbf0.webp"}, {"name": "Wings BBQ", "price": 2525, "cmp": 0, "store": "Gizli", "slug": "gizli-mx99ssjq", "id": "6b21e3cba724f42daba3b52d", "img": "img/P_2daba3b52d.webp"}, {"name": "Crevettes au beurre d’ail", "price": 3850, "cmp": 0, "store": "Gizli", "slug": "gizli-mx99ssjq", "id": "6b20a682a724f42daba2bf59", "img": "img/P_2daba2bf59.webp"}, {"name": "Gizli wings", "price": 2250, "cmp": 0, "store": "Gizli", "slug": "gizli-mx99ssjq", "id": "6b20a5e1a724f42daba2bee0", "img": "img/P_2daba2bee0.webp"}, {"name": "Poisson grillé aux échalotes", "price": 7425, "cmp": 0, "store": "Gizli", "slug": "gizli-mx99ssjq", "id": "6b207c91a724f42daba29ee9", "img": "img/P_2daba29ee9.webp"}, {"name": "Ceviche de lambi", "price": 2250, "cmp": 0, "store": "Gizli", "slug": "gizli-mx99ssjq", "id": "6b207ba5a724f42daba29e2a", "img": "img/P_2daba29e2a.webp"}, {"name": "Crevette aux noix de coco", "price": 4500, "cmp": 0, "store": "Gizli", "slug": "gizli-mx99ssjq", "id": "6b207adba724f42daba29d8b", "img": "img/P_2daba29d8b.webp"}], "offers": []};
+var LANGS={kr:'Kreyòl',fr:'Français',en:'English',es:'Español',pt:'Português'};
+var T={
+kr:{pv:'Paj tès, anyen poko chanje sou sit la',hello:'Bonjou! 👋',helloS:'Achte toupre w, oswa louvri magazen pa w.',bT:'MWEN VLE ACHTE',bP:'Dekouvri pwodwi, restoran ak magazen toupre w. Fè kòmand ou epi resevwa l lakay ou.',bB:'Kòmanse Achte →',sT:'MWEN VLE VANN',sP:'Kreye magazen ou gratis, vann pwodwi ou epi resevwa peman sou entènèt.',sB:'Kreye Magazen Mwen →',mB:'Jere Magazen Mwen',q:'Chèche pwodwi, restoran, magazen…',vOn:'M ap koute… pale kounye a',vNo:'Rechèch vokal pa disponib sou navigatè sa a',hCat:'Kategori popilè',hSt:'Magazen ak restoran',all:'Wè tout',hBest:'Seleksyon nou',hOff:'Pwomosyon',offNote:'<b>Poko gen pwomosyon.</b> Yo parèt la otomatikman lè yon machann mete yon pri rabè sou yon pwodwi.',hNew:'Fèk rive',vf:'Verifye',prods:'{n} pwodwi',foot:'Livrezon pa MsouWout · MonCash, NatCash, kat',nav:['Akèy','Chèche','Panye','Kòmand','Kont'],cats:{resto:'Restoran',mode:'Mòd',super:'Sipèmache',art:'Atizana & Atis',beauty:'Bote & Pyèsin'}},
+fr:{pv:'Page de test, rien n’a encore changé sur le site',hello:'Bonjour ! 👋',helloS:'Achetez près de chez vous, ou ouvrez votre boutique.',bT:'JE VEUX ACHETER',bP:'Découvrez produits, restaurants et boutiques près de chez vous. Commandez et faites-vous livrer.',bB:'Commencer mes achats →',sT:'JE VEUX VENDRE',sP:'Créez votre boutique gratuitement, vendez vos produits et recevez vos paiements en ligne.',sB:'Créer ma boutique →',mB:'Gérer ma boutique',q:'Chercher un produit, un restaurant, une boutique…',vOn:'Je vous écoute… parlez maintenant',vNo:'La recherche vocale n’est pas disponible sur ce navigateur',hCat:'Catégories populaires',hSt:'Boutiques et restaurants',all:'Tout voir',hBest:'Notre sélection',hOff:'Promotions',offNote:'<b>Pas encore de promotions.</b> Elles apparaissent ici dès qu’un commerçant met un prix réduit sur un produit.',hNew:'Nouveautés',vf:'Vérifié',prods:'{n} produits',foot:'Livraison par MsouWout · MonCash, NatCash, carte',nav:['Accueil','Recherche','Panier','Commandes','Compte'],cats:{resto:'Restaurants',mode:'Mode',super:'Supermarché',art:'Art & Artisanat',beauty:'Beauté & Piercing'}},
+en:{pv:'Test page, nothing has changed on the site yet',hello:'Hello! 👋',helloS:'Shop near you, or open your own store.',bT:'I WANT TO BUY',bP:'Discover products, restaurants and stores near you. Order and get it delivered.',bB:'Start shopping →',sT:'I WANT TO SELL',sP:'Create your store for free, sell your products and get paid online.',sB:'Create my store →',mB:'Manage my store',q:'Search products, restaurants, stores…',vOn:'Listening… speak now',vNo:'Voice search is not available in this browser',hCat:'Popular categories',hSt:'Stores and restaurants',all:'See all',hBest:'Our picks',hOff:'Offers',offNote:'<b>No offers yet.</b> They appear here as soon as a merchant sets a discounted price on a product.',hNew:'Just added',vf:'Verified',prods:'{n} products',foot:'Delivery by MsouWout · MonCash, NatCash, card',nav:['Home','Search','Cart','Orders','Account'],cats:{resto:'Restaurants',mode:'Fashion',super:'Supermarket',art:'Art & Crafts',beauty:'Beauty & Piercing'}},
+es:{pv:'Página de prueba, nada ha cambiado aún en el sitio',hello:'¡Hola! 👋',helloS:'Compra cerca de ti, o abre tu propia tienda.',bT:'QUIERO COMPRAR',bP:'Descubre productos, restaurantes y tiendas cerca de ti. Haz tu pedido y recíbelo en casa.',bB:'Empezar a comprar →',sT:'QUIERO VENDER',sP:'Crea tu tienda gratis, vende tus productos y recibe pagos en línea.',sB:'Crear mi tienda →',mB:'Gestionar mi tienda',q:'Buscar productos, restaurantes, tiendas…',vOn:'Escuchando… habla ahora',vNo:'La búsqueda por voz no está disponible en este navegador',hCat:'Categorías populares',hSt:'Tiendas y restaurantes',all:'Ver todo',hBest:'Nuestra selección',hOff:'Ofertas',offNote:'<b>Aún no hay ofertas.</b> Aparecen aquí cuando un comerciante pone un precio rebajado.',hNew:'Recién llegados',vf:'Verificado',prods:'{n} productos',foot:'Entrega por MsouWout · MonCash, NatCash, tarjeta',nav:['Inicio','Buscar','Carrito','Pedidos','Cuenta'],cats:{resto:'Restaurantes',mode:'Moda',super:'Supermercado',art:'Arte y artesanía',beauty:'Belleza y piercing'}},
+pt:{pv:'Página de teste, nada mudou ainda no site',hello:'Olá! 👋',helloS:'Compre perto de você, ou abra sua própria loja.',bT:'QUERO COMPRAR',bP:'Descubra produtos, restaurantes e lojas perto de você. Peça e receba em casa.',bB:'Começar a comprar →',sT:'QUERO VENDER',sP:'Crie sua loja grátis, venda seus produtos e receba pagamentos online.',sB:'Criar minha loja →',mB:'Gerenciar minha loja',q:'Buscar produtos, restaurantes, lojas…',vOn:'Ouvindo… fale agora',vNo:'A busca por voz não está disponível neste navegador',hCat:'Categorias populares',hSt:'Lojas e restaurantes',all:'Ver tudo',hBest:'Nossa seleção',hOff:'Promoções',offNote:'<b>Ainda não há promoções.</b> Elas aparecem aqui quando um comerciante define um preço com desconto.',hNew:'Novidades',vf:'Verificado',prods:'{n} produtos',foot:'Entrega pela MsouWout · MonCash, NatCash, cartão',nav:['Início','Buscar','Carrinho','Pedidos','Conta'],cats:{resto:'Restaurantes',mode:'Moda',super:'Supermercado',art:'Arte e artesanato',beauty:'Beleza e piercing'}}
+};
+var Q=new URLSearchParams(location.search);
+var L=Q.get('l')||(function(){try{return localStorage.getItem('myplopplop_lang')}catch(e){return null}})()||'kr'; if(L==='ht')L='kr'; if(!T[L])L='kr';
+function t(k){return T[L][k]}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmt(n){return Number(n).toLocaleString('en-US')+' HTG'}
+var CHECK='<svg viewBox="0 0 24 24"><path fill="#0B5ED7" d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3 3.2.1Z"/><path d="M7.8 12.2l2.7 2.7 5.7-5.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var CATS=[['resto','img/k_resto.webp','restaurants'],['mode','img/k_mode.webp','retail'],['super','img/k_super.webp','supermarkets'],['art','img/P_2daba07ae7.webp','retail'],['beauty','img/P_e3b926896d.webp','retail']];
+var NAV=[['https://myplopplop.com/','<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9Z"/>'],['https://myplopplop.com/shop.html','<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'],['https://myplopplop.com/cart.html','<path d="M3 4h2l2.4 11h10.2L20 8H6.3"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>'],['https://myplopplop.com/orders.html','<path d="M7 3h7l4 4v14H7z"/><path d="M10 12h5M10 16h5"/>'],['https://myplopplop.com/login.html','<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>']];
+function prodCard(p,tag){return '<a class="prod" href="https://myplopplop.com/store.html?slug='+encodeURIComponent(p.slug)+'&p='+encodeURIComponent(p.id)+'"><div class="ph"><img loading="lazy" src="'+p.img+'" alt="'+esc(p.name)+'" width="150" height="150">'+(tag?'<span class="tag">'+tag+'</span>':'')+'</div><b>'+esc(p.name)+'</b><div class="pr">'+fmt(p.price)+'</div><small>'+esc(p.store)+'</small></a>'}
+function render(){
+  document.documentElement.lang=L==='kr'?'ht':L;
+  document.getElementById('pvTxt').textContent=t('pv');
+  document.getElementById('hello').innerHTML=esc(t('hello'))+'<span>'+esc(t('helloS'))+'</span>';
+  ['bT','bP','bB','sT','sP','sB','mB','hCat','hSt','hBest','hOff','hNew','foot'].forEach(function(k){document.getElementById(k).textContent=t(k)});
+  document.getElementById('all1').textContent=t('all');
+  document.getElementById('q').placeholder=t('q');
+  document.getElementById('lang').innerHTML=Object.keys(LANGS).map(function(k){return '<option value="'+k+'"'+(k===L?' selected':'')+'>'+LANGS[k]+'</option>'}).join('');
+  document.getElementById('cats').innerHTML=CATS.map(function(c){return '<a class="cat" href="https://myplopplop.com/shop.html?category='+c[2]+'"><div class="ph"><img loading="lazy" src="'+c[1]+'" alt="" width="96" height="96"></div><b>'+esc(T[L].cats[c[0]])+'</b></a>'}).join('');
+  document.getElementById('stores').innerHTML=DATA.stores.map(function(s){return '<a class="store" href="https://myplopplop.com/store.html?slug='+encodeURIComponent(s.slug)+'"><div class="lg">'+(s.logo?'<img loading="lazy" src="'+s.logo+'" alt="" width="58" height="58">':esc(s.name.charAt(0)))+'</div><b>'+esc(s.name)+'</b><small>'+esc(t('prods').replace('{n}',s.n))+'</small><span class="vf">'+CHECK+esc(t('vf'))+'</span></a>'}).join('');
+  /* "Our picks" until there are real sales: then the same row sorts by sales and is titled "Best sellers" */
+  document.getElementById('best').innerHTML=DATA.picks.map(function(p){return prodCard(p)}).join('');
+  document.getElementById('offers').innerHTML=DATA.offers.length?'<div class="row">'+DATA.offers.map(function(p){return prodCard(p,'-'+Math.round(100-100*p.price/p.cmp)+'%')}).join('')+'</div>':'<div class="note">'+t('offNote')+'</div>';
+  document.getElementById('news').innerHTML=DATA.recent.map(function(p){return prodCard(p)}).join('');
+  document.getElementById('nav').innerHTML=NAV.map(function(n,i){return '<a href="'+n[0]+'"'+(i===0?' class="on"':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+n[1]+'</svg>'+esc(T[L].nav[i])+(i===2?'<span class="n" id="navN"></span>':'')+'</a>'}).join('');
+  var n=0;try{(JSON.parse(localStorage.getItem('myplopplop_cart'))||[]).forEach(function(i){n+=i.qty||0})}catch(e){}
+  document.getElementById('cartN').textContent=n||''; document.getElementById('navN').textContent=n||'';
+}
+document.getElementById('lang').onchange=function(){L=this.value;try{localStorage.setItem('myplopplop_lang',L)}catch(e){}render()};
+/* the discreet way back to MsouWout shows only to people who came from MsouWout */
+if(Q.get('from')!=='msouwout'&&!/msouwout\.com/.test(document.referrer))document.getElementById('back').style.display='none';
+else document.querySelector('.hd').classList.add('frommsw');
+/* voice search: the phone's own speech recognition (free, no AI cost); Kreyòl is heard through French */
+(function(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition,b=document.getElementById('mic'),vh=document.getElementById('vh');
+  b.onclick=function(){if(!SR){vh.textContent=t('vNo');return}
+    var r=new SR();r.lang={kr:'fr-FR',fr:'fr-FR',en:'en-US',es:'es-ES',pt:'pt-BR'}[L];r.interimResults=true;b.classList.add('on');vh.textContent=t('vOn');
+    r.onresult=function(e){var s='';for(var i=0;i<e.results.length;i++)s+=e.results[i][0].transcript;document.getElementById('q').value=s;if(e.results[e.results.length-1].isFinal){vh.textContent='';document.getElementById('sf').submit()}};
+    r.onend=function(){b.classList.remove('on');if(vh.textContent===t('vOn'))vh.textContent=''};r.onerror=function(){b.classList.remove('on');vh.textContent=''};r.start()}})();
+render();
+</script>
+</body>
+</html>
