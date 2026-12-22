@@ -1,666 +1,237 @@
 <!DOCTYPE html>
 <html lang="ht">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MyPlopPlop — Premye Makètples Ayiti 🇭🇹</title>
-<meta name="description" content="Kreye biznis, fè lajan, deplase an sekirite. Platfòm #1 nan Ayiti.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>MyPlopPlop — Premye Makètples Ayiti</title>
+<meta name="description" content="Achte nan magazen ak restoran toupre w, oswa kreye magazen ou gratis. Livrezon pa MsouWout, peman MonCash, NatCash ak kat.">
 <meta property="og:title" content="MyPlopPlop — Premye Makètples Ayiti">
-<meta property="og:description" content="Kreye Biznis • Fè Lajan • Deplase An Sekirite. Platfòm #1 nan Ayiti.">
+<meta property="og:description" content="Achte toupre w, oswa kreye magazen ou gratis. Livrezon pa MsouWout.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://myplopplop.com/assets/img/og-preview.jpg">
+<meta property="og:image" content="assets/img/og-preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="MyPlopPlop - Premye Makètples Ayiti">
 <meta property="og:url" content="https://myplopplop.com">
 <meta property="og:site_name" content="MyPlopPlop">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MyPlopPlop — Premye Makètples Ayiti">
-<meta name="twitter:description" content="Kreye Biznis • Fè Lajan • Deplase An Sekirite.">
-<meta name="twitter:image" content="https://myplopplop.com/assets/img/og-preview.jpg">
+<meta name="twitter:image" content="assets/img/og-preview.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<link rel="shortcut icon" href="favicon.ico">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#00209F">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=DM+Sans:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/variables.css">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
 <style>
-/* ══════════════════════════════════════════
-   MyPlopPlop Homepage v5.1 — "Onboarding Hub"
-   Gradient action cards · premium CTA · scan in 3s
-   ══════════════════════════════════════════ */
-:root{
-  --navy:#0A0E27;
-  --blue:#00209F; --blue-2:#2E5BEA; --blue-dk:#001A7A;
-  --red:#D21034;  --red-2:#F0264C;  --red-dk:#A50D29;
-  --green:#0E8F43;--green-2:#22C55E;--green-dk:#0A6E33;
-  --orange:#F97316;--orange-2:#FB9A3E;--orange-dk:#DD5F08;
-  --ink:#141726; --sub:#5B6070; --line:#E9ECF3;
-  --bg:#F4F6FB; --card:#FFFFFF;
-  --h:'Poppins',system-ui,sans-serif;
-  --b:'Inter',system-ui,sans-serif;
-  --a:'DM Sans',system-ui,sans-serif;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body.mp-home{font-family:var(--b);background:var(--bg);color:var(--ink);padding-bottom:76px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-a{text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
-img{max-width:100%;display:block}
-
-/* ═══ LANGUAGE BAR ═══ */
-.mp-lang{background:var(--navy);display:flex;align-items:center;justify-content:center;height:32px;gap:2px}
-.mp-lang a{color:rgba(255,255,255,.55);font-size:.68rem;font-weight:600;padding:5px 11px;border-radius:100px;cursor:pointer;transition:.2s;font-family:var(--a);letter-spacing:.02em}
-.mp-lang a:hover{color:#fff;background:rgba(255,255,255,.08)}
-.mp-lang a.active{color:#fff;background:var(--red);font-weight:700}
-
-/* ═══ NAV ═══ */
-.mp-nav{position:sticky;top:0;z-index:100;background:var(--navy);padding:0 16px;height:56px;display:flex;align-items:center;justify-content:space-between}
-.mp-nav-left{display:flex;align-items:center;gap:10px;min-width:0}
-.mp-back{display:inline-flex;align-items:center;gap:5px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:100px;padding:6px 12px;font-size:.72rem;font-weight:800;flex-shrink:0}
-.mp-back .ar{font-size:.95rem;line-height:1}
-.mp-back:hover{background:rgba(255,255,255,.22)}
-@media(max-width:480px){.mp-back{padding:6px;width:32px;justify-content:center}.mp-back .lbl{display:none}}
-.mp-nav-logo{display:flex;align-items:center;gap:10px}
-.mp-nav-logo img{height:34px;width:34px;border-radius:9px}
-.mp-nav-logo .nm{font-family:var(--h);font-weight:800;font-size:1.12rem;color:#fff;line-height:1}
-.mp-nav-logo .sm{font-family:var(--a);font-size:.6rem;font-weight:600;color:rgba(255,255,255,.5);letter-spacing:.08em;text-transform:uppercase}
-.mp-nav-right{display:flex;align-items:center;gap:6px}
-.mp-nav-cart,.mp-menu-btn{width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(255,255,255,.08);border:none;border-radius:11px;cursor:pointer;position:relative}
-.mp-nav-cart svg,.mp-menu-btn svg{width:21px;height:21px}
-.mp-cart-badge{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:.6rem;font-weight:700;min-width:16px;height:16px;border-radius:100px;display:flex;align-items:center;justify-content:center;padding:0 4px;font-family:var(--a)}
-
-/* ═══ MOBILE MENU ═══ */
-.mp-mobile-menu{position:fixed;inset:0;z-index:300;background:rgba(10,14,39,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.25s}
-.mp-mobile-menu.open{opacity:1;pointer-events:auto}
-.mp-menu-panel{position:absolute;top:0;right:0;bottom:0;width:82%;max-width:320px;background:#fff;padding:20px 14px;transform:translateX(100%);transition:.28s cubic-bezier(.2,.8,.2,1);overflow-y:auto}
-.mp-mobile-menu.open .mp-menu-panel{transform:none}
-.mp-menu-close{width:40px;height:40px;border:none;background:var(--bg);border-radius:11px;display:flex;align-items:center;justify-content:center;margin-left:auto;cursor:pointer;color:var(--ink)}
-.mp-menu-panel a{display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:12px;font-weight:600;font-size:.95rem;color:var(--ink);transition:.15s}
-.mp-menu-panel a:hover{background:var(--bg)}
-.mp-menu-panel a .mi{font-size:1.2rem;width:26px;text-align:center}
-
-/* ═══ HERO ═══ */
-.mp-hero{background:radial-gradient(1200px 300px at 15% -20%,rgba(0,32,159,.10),transparent),radial-gradient(900px 260px at 100% 0%,rgba(210,16,52,.08),transparent),var(--bg);padding:26px 16px 6px;text-align:center}
-.mp-brand{display:flex;flex-direction:column;align-items:center;gap:10px}
-.mp-brand img{width:60px;height:60px;border-radius:16px;box-shadow:0 8px 22px rgba(0,32,159,.18)}
-.mp-brand .bt{font-family:var(--h);font-weight:800;font-size:1.55rem;letter-spacing:-.02em;line-height:1}
-.mp-brand .bt b{color:var(--red)}
-.mp-tagline{font-family:var(--a);font-weight:600;font-size:.86rem;color:var(--blue);margin-top:2px;letter-spacing:.01em}
-.mp-search{margin:18px auto 4px;max-width:520px}
-.mp-search-bar{display:flex;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:100px;padding:5px 5px 5px 16px;box-shadow:0 6px 20px rgba(20,23,38,.06);transition:.2s}
-.mp-search-bar:focus-within{border-color:var(--blue);box-shadow:0 6px 22px rgba(0,32,159,.14)}
-.mp-search-bar svg{width:20px;height:20px;color:var(--sub);flex-shrink:0}
-.mp-search-bar input{flex:1;border:none;outline:none;font-family:var(--b);font-size:.92rem;padding:11px 12px;background:none;color:var(--ink);min-width:0}
-.mp-search-bar input::placeholder{color:#9AA0B0}
-.mp-search-btn{background:var(--blue);color:#fff;border:none;font-family:var(--h);font-weight:700;font-size:.85rem;padding:11px 20px;border-radius:100px;cursor:pointer;flex-shrink:0;transition:.2s}
-.mp-search-btn:hover{background:var(--blue-2)}
-
-/* ═══ SECTION SHELL ═══ */
-.mp-wrap{max-width:640px;margin:0 auto}
-.mp-sec{padding:20px 16px 4px}
-.mp-sec-head{font-family:var(--h);font-weight:800;font-size:1.12rem;letter-spacing:-.01em;margin:0 2px 14px}
-
-/* ═══ PRIMARY GRADIENT CARDS ═══ */
-.mp-cards{display:flex;flex-direction:column;gap:14px}
-.mp-card{position:relative;display:flex;align-items:center;gap:15px;border-radius:22px;padding:18px 16px;color:#fff;overflow:hidden;transition:transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .16s}
-.mp-card:active{transform:scale(.978)}
-.mp-ic{width:58px;height:58px;border-radius:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.85rem;background:rgba(255,255,255,.20)}
-.mp-tx{flex:1;min-width:0}
-.mp-tx .tt,.mp-tx .st,.mp-tx .mt{display:block}
-.mp-tx .tt{font-family:var(--h);font-weight:800;font-size:1.16rem;line-height:1.15;letter-spacing:-.01em}
-.mp-tx .st{font-family:var(--b);font-weight:700;font-size:.92rem;margin-top:3px;color:rgba(255,255,255,.96)}
-.mp-tx .mt{font-family:var(--a);font-weight:600;font-size:.73rem;margin-top:5px;color:rgba(255,255,255,.82);letter-spacing:.01em}
-.mp-badge{display:inline-block;vertical-align:middle;margin-left:8px;font-family:var(--a);font-weight:800;font-size:.6rem;letter-spacing:.06em;background:#fff;color:var(--green);padding:3px 9px;border-radius:100px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
-/* circular themed CTA */
-.mp-go{width:46px;height:46px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;border:2px solid rgba(255,255,255,.9);box-shadow:0 6px 16px rgba(0,0,0,.22);transition:transform .15s}
-.mp-go svg{width:20px;height:20px}
-.mp-card:active .mp-go{transform:scale(.86)}
-
-/* gradient variants */
-.c-vann{background:linear-gradient(135deg,var(--red) 0%,var(--red-2) 100%);box-shadow:0 14px 32px rgba(210,16,52,.32)}
-.c-vann .mp-go{background:var(--red-dk)}
-.c-paren{background:linear-gradient(135deg,var(--green) 0%,var(--green-2) 100%);box-shadow:0 12px 28px rgba(14,143,67,.28)}
-.c-paren .mp-go{background:var(--green-dk)}
-.c-msw{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-2) 100%);box-shadow:0 12px 28px rgba(0,32,159,.30)}
-.c-msw .mp-go{background:var(--blue-dk)}
-.msw-dual{flex-direction:column;align-items:stretch;gap:13px}
-.msw-dual:active{transform:none}
-.msw-head{display:flex;align-items:center;gap:15px}
-.msw-actions{display:flex;gap:10px}
-.msw-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:13px 8px;border-radius:14px;font-family:var(--b);font-weight:800;font-size:.94rem;text-decoration:none;position:relative;overflow:hidden;transition:transform .15s}
-.msw-btn .be{font-size:1.05rem}
-.msw-btn.primary{background:#fff;color:var(--blue)}
-.msw-btn.ghost{background:rgba(255,255,255,.15);color:#fff;border:1.6px solid rgba(255,255,255,.6)}
-.msw-btn:active{transform:scale(.955)}
-.c-achte{background:linear-gradient(135deg,var(--orange) 0%,var(--orange-2) 100%);box-shadow:0 12px 28px rgba(249,115,22,.30)}
-.c-achte .mp-go{background:var(--orange-dk)}
-/* VANN = largest / most attractive */
-.c-vann{padding:22px 18px}
-.c-vann .mp-ic{width:66px;height:66px;font-size:2.1rem}
-.c-vann .tt{font-size:1.32rem}
-.c-vann .st{font-size:.98rem}
-
-/* ═══ INTERNATIONAL BANNER (navy) ═══ */
-.mp-intl{position:relative;margin:16px 16px 4px;border-radius:22px;padding:22px 20px;background:linear-gradient(135deg,#0A0E27 0%,#12235C 60%,#0E2E7A 100%);color:#fff;overflow:hidden;box-shadow:0 14px 32px rgba(10,14,39,.30)}
-.mp-intl::before{content:"🌍";position:absolute;right:-18px;bottom:-30px;font-size:9rem;opacity:.10;line-height:1;transform:rotate(-8deg)}
-.mp-intl::after{content:"";position:absolute;inset:0;background:radial-gradient(120px 120px at 85% 20%,rgba(46,91,234,.35),transparent);pointer-events:none}
-.mp-intl-in{position:relative}
-.mp-intl-flags{font-size:1.25rem;letter-spacing:4px;margin-bottom:8px}
-.mp-intl h3{font-family:var(--h);font-weight:800;font-size:1.2rem;letter-spacing:-.01em}
-.mp-intl p{font-family:var(--b);font-weight:500;font-size:.82rem;color:rgba(255,255,255,.82);margin:7px 0 15px;line-height:1.5;max-width:460px}
-.mp-intl-cta{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--navy);font-family:var(--h);font-weight:700;font-size:.9rem;padding:12px 22px;border-radius:100px;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .15s;position:relative;overflow:hidden}
-.mp-intl-cta:active{transform:scale(.95)}
-.mp-ship{position:absolute;top:16px;right:18px;font-size:1.3rem;opacity:.5}
-
-/* ═══ SECONDARY SERVICES ═══ */
-.mp-scroll{display:flex;gap:11px;overflow-x:auto;padding:2px 16px 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.mp-scroll::-webkit-scrollbar{display:none}
-.mp-chip{scroll-snap-align:start;flex:0 0 auto;width:100px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 9px 12px;text-align:center;transition:.18s;position:relative;overflow:hidden}
-.mp-chip:active{transform:scale(.96)}
-.mp-chip .ce{font-size:1.55rem;line-height:1}
-.mp-chip .cn{font-family:var(--h);font-weight:700;font-size:.74rem;margin-top:8px;line-height:1.2;color:var(--sub)}
-.mp-soon{position:absolute;top:6px;right:6px;font-family:var(--a);font-weight:700;font-size:.5rem;letter-spacing:.05em;text-transform:uppercase;background:var(--blue-2);color:#fff;padding:2px 6px;border-radius:100px}
-
-/* ═══ REASSURANCE STRIP ═══ */
-.mp-trust{display:flex;gap:9px;padding:14px 16px 4px;max-width:640px;margin:0 auto;flex-wrap:wrap}
-.mp-trust .ti{flex:1;min-width:120px;display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:11px 13px}
-.mp-trust .ti .e{font-size:1.15rem}
-.mp-trust .ti .l{font-family:var(--a);font-weight:600;font-size:.76rem;color:var(--ink);line-height:1.2}
-
-/* ═══ FOOTER ═══ */
-.mp-footer{text-align:center;padding:24px 16px 20px;color:var(--sub);font-size:.72rem;font-family:var(--a);font-weight:500}
-.mp-footer b{color:var(--ink)}
-
-/* ═══ WHATSAPP FAB ═══ */
-.mp-wa-overlay{position:fixed;inset:0;z-index:190;background:rgba(10,14,39,.4);opacity:0;pointer-events:none;transition:.2s}
-.mp-wa-overlay.open{opacity:1;pointer-events:auto}
-.mp-wa-container{position:fixed;right:16px;bottom:88px;z-index:200}
-.mp-wa-popup{position:absolute;right:0;bottom:64px;width:250px;background:#fff;border-radius:16px;box-shadow:0 16px 44px rgba(20,23,38,.22);padding:8px;opacity:0;transform:translateY(10px) scale(.96);pointer-events:none;transition:.2s}
-.mp-wa-popup.open{opacity:1;transform:none;pointer-events:auto}
-.mp-wa-popup-head{font-family:var(--h);font-weight:700;font-size:.82rem;padding:8px 10px 6px;color:var(--ink)}
-.mp-wa-popup-option{display:block;padding:11px 10px;border-radius:11px;font-size:.85rem;font-weight:600;color:var(--ink);transition:.15s}
-.mp-wa-popup-option:hover{background:var(--bg)}
-.mp-whatsapp{width:56px;height:56px;border-radius:100px;border:none;background:#25D366;box-shadow:0 8px 24px rgba(37,211,102,.45);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
-.mp-whatsapp:hover{transform:scale(1.06)}
-.mp-whatsapp svg{width:30px;height:30px;fill:#fff}
-
-/* ═══ BOTTOM NAV ═══ */
-.mp-bottom{position:fixed;left:0;right:0;bottom:0;z-index:150;height:64px;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
-.mp-bottom a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--sub);font-family:var(--a);font-weight:600;font-size:.64rem}
-.mp-bottom a svg{width:22px;height:22px}
-.mp-bottom a.active{color:var(--blue)}
-
-/* ═══ RIPPLE + ENTRANCE ═══ */
-.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.4);transform:scale(0);animation:rip .6s ease-out;pointer-events:none;z-index:2}
-@keyframes rip{to{transform:scale(2.4);opacity:0}}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.mp-stagger{opacity:0;animation:rise .5s cubic-bezier(.2,.8,.2,1) forwards}
-.mp-stagger:nth-child(1){animation-delay:.04s}
-.mp-stagger:nth-child(2){animation-delay:.12s}
-.mp-stagger:nth-child(3){animation-delay:.20s}
-.mp-stagger:nth-child(4){animation-delay:.28s}
-.mp-reveal{opacity:0;transform:translateY(16px);transition:.55s cubic-bezier(.2,.8,.2,1)}
-.mp-reveal.visible{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.mp-stagger,.mp-reveal{animation:none!important;opacity:1!important;transform:none!important}}
-
-@media(min-width:560px){
-  .mp-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .c-vann{grid-column:1 / -1}
-}
-
-/* ---------- install bar ---------- */
-#installBar{display:flex;align-items:center;gap:10px;padding:11px 14px;
-  background:linear-gradient(90deg,#E63946,#ff5560);color:#fff;font-weight:700;
-  font-size:.92rem;position:sticky;top:0;z-index:900}
-#installBar #installText{flex:1;min-width:0;line-height:1.3}
-#installBar #installGo{flex:0 0 auto;background:#fff;color:#E63946;border:0;
-  border-radius:999px;padding:9px 18px;font-weight:800;font-size:.9rem;cursor:pointer}
-#installBar #installX{flex:0 0 auto;background:none;border:0;color:#fff;
-  font-size:1.4rem;line-height:1;cursor:pointer;padding:0 2px}
-#installHelp{display:none;position:fixed;inset:0;background:rgba(8,12,22,.55);
-  z-index:1200;align-items:flex-end;justify-content:center}
-#installHelp.open{display:flex}
-#installHelp .ih-box{background:#fff;width:100%;max-width:560px;
-  border-radius:18px 18px 0 0;padding:22px 20px 26px}
-#installHelp h3{margin:0 0 10px;font-size:1.15rem}
-#installHelp p{margin:0 0 18px;line-height:1.6;color:#374151;font-size:.95rem}
-#installHelp .ih-close{width:100%;padding:14px;border:0;border-radius:14px;
-  background:#0D1117;color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
-
+:root{--blue:#00209F;--red:#D21034;--ink:#0F172A;--mut:#64748B;--line:#E7EAF0;--soft:#F5F7FB;--h:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--b:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--safe:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#fff;color:var(--ink);font-family:var(--b);font-size:15px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+img{display:block;max-width:100%}
+.wrap{max-width:1100px;margin:0 auto}
+.pv{background:#0F172A;color:#fff;font-size:11.5px;text-align:center;padding:5px 8px;letter-spacing:.02em}
+.pv b{color:#93C5FD}
+/* header */
+.hd{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:8px;padding:8px 14px;height:56px}
+.back{font-size:12.5px;font-weight:600;color:var(--blue);background:#EEF2FF;border-radius:99px;padding:6px 10px;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:7px;min-width:0;flex:0 0 auto}.brand img{width:34px;height:34px;border-radius:9px}.brand span{font:700 18px var(--h);letter-spacing:-.01em}.brand b{color:var(--blue);font-weight:700}.brand i{color:var(--red);font-style:normal}
+@media(max-width:360px){.brand span{display:none}}
+.sp{flex:1}
+.hd .wrap{gap:6px}
+.lang{max-width:104px;text-overflow:ellipsis}
+@media(max-width:420px){.hd .wrap{padding:8px 10px}.back{padding:6px 8px}.brand span{font-size:16px}.hd.frommsw .brand span{display:none}.hd.frommsw .brand img{width:38px;height:38px}.ib{width:36px}}
+.lang{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2364748B' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 8px center;border-radius:10px;padding:7px 24px 7px 10px;font:600 12.5px var(--b);color:var(--ink)}
+.ib{position:relative;width:40px;height:40px;display:grid;place-items:center;border-radius:12px}
+.ib svg{width:22px;height:22px}
+.ib .n{position:absolute;top:4px;right:3px;min-width:17px;height:17px;border-radius:99px;background:var(--red);color:#fff;font:700 10.5px/17px var(--b);text-align:center;padding:0 4px}
+.ib .n:empty{display:none}
+main{padding-bottom:calc(84px + var(--safe))}
+/* the two choices */
+.hello{font:700 20px/1.25 var(--h);margin:16px 16px 12px}
+.hello span{display:block;font:500 13.5px var(--b);color:var(--mut);margin-top:3px}
+.two{display:grid;gap:12px;padding:0 16px}
+@media(min-width:720px){.two{grid-template-columns:1fr 1fr}}
+.choice{position:relative;border-radius:20px;overflow:hidden;min-height:176px;display:flex;align-items:flex-end;color:#fff;box-shadow:0 10px 24px -14px rgba(15,23,42,.45)}
+.choice img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.choice:before{content:"";position:absolute;inset:0;z-index:1}
+.choice.buy:before{background:linear-gradient(90deg,rgba(0,32,159,.92) 0%,rgba(0,32,159,.72) 48%,rgba(0,32,159,.05) 100%)}
+.choice.sell:before{background:linear-gradient(90deg,rgba(176,10,40,.93) 0%,rgba(210,16,52,.72) 48%,rgba(210,16,52,.05) 100%)}
+.choice .tx{position:relative;z-index:2;padding:16px;max-width:72%}
+.choice h2{font:700 19px/1.15 var(--h);margin:0 0 5px;letter-spacing:.01em}
+.choice p{margin:0 0 12px;font-size:13px;line-height:1.4;opacity:.95}
+.cta{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--ink);font-weight:700;font-size:13.5px;border-radius:99px;padding:9px 14px;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.choice.buy .cta{color:var(--blue)} .choice.sell .cta{color:var(--red)}
+@media(max-height:640px){.hello{margin:10px 16px 8px;font-size:17px}.hello span{display:none}.choice{min-height:150px}.choice p{margin-bottom:9px;font-size:12.5px}.choice .tx{padding:13px 14px}.two{gap:10px}}
+.manage{display:inline-block;margin-left:10px;font-size:12.5px;font-weight:600;color:#fff;text-decoration:underline;text-underline-offset:3px;opacity:.95}
+/* search */
+.search{margin:16px 16px 4px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:14px;padding:4px 4px 4px 12px;background:#fff;box-shadow:0 2px 10px -6px rgba(15,23,42,.25)}
+.search svg{width:20px;height:20px;flex:0 0 20px;color:var(--mut)}
+.search input{flex:1;border:0;outline:0;font:15px var(--b);padding:9px 0;min-width:0;background:transparent}
+.mic{width:42px;height:42px;border-radius:11px;background:var(--blue);display:grid;place-items:center;flex:0 0 42px}
+.mic svg{width:20px;height:20px;color:#fff}
+.mic.on{background:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(210,16,52,.18)}}
+.vhint{font-size:12px;color:var(--mut);margin:6px 18px 0;min-height:16px}
+/* sections */
+.sec{margin-top:22px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;padding:0 16px;margin-bottom:10px}
+.sh h3{font:700 17px var(--h);margin:0}
+.sh a{font-size:13px;font-weight:600;color:var(--blue)}
+.row{display:flex;gap:12px;overflow-x:auto;padding:0 16px 4px;scroll-padding:0 16px;scroll-snap-type:x proximity;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.cat{flex:0 0 96px;scroll-snap-align:start;text-align:center}
+.cat .ph{width:96px;height:96px;border-radius:18px;overflow:hidden;background:var(--soft);box-shadow:0 2px 10px -6px rgba(15,23,42,.35)}
+.cat .ph img{width:100%;height:100%;object-fit:cover}
+.cat b{display:block;font-size:12.5px;font-weight:600;margin-top:6px}
+.store{flex:0 0 132px;scroll-snap-align:start;border:1px solid var(--line);border-radius:16px;padding:12px 10px;text-align:center;background:#fff;box-shadow:0 2px 10px -8px rgba(15,23,42,.3)}
+.store .lg{width:58px;height:58px;border-radius:16px;margin:0 auto 8px;overflow:hidden;background:var(--soft);display:grid;place-items:center;font:700 22px var(--h);color:var(--blue)}
+.store .lg img{width:100%;height:100%;object-fit:cover}
+.store b{display:block;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.store small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px}
+.vf{display:inline-flex;align-items:center;gap:3px;color:#0B5ED7;font-size:11px;font-weight:600;margin-top:5px}
+.vf svg{width:13px;height:13px}
+.prod{flex:0 0 150px;scroll-snap-align:start}
+.prod .ph{position:relative;width:150px;height:150px;border-radius:16px;overflow:hidden;background:var(--soft)}
+.prod .ph img{width:100%;height:100%;object-fit:cover}
+.prod b{display:block;font-size:13.5px;font-weight:600;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prod .pr{font-weight:700;font-size:14px;color:var(--ink)}
+.prod small{display:block;color:var(--mut);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{position:absolute;top:8px;left:8px;background:var(--red);color:#fff;font-size:10.5px;font-weight:700;border-radius:7px;padding:3px 7px}
+.note{margin:0 16px;border:1.5px dashed #CBD5E1;border-radius:16px;padding:14px;font-size:13px;color:var(--mut);line-height:1.45;background:#FAFBFD}
+.note b{color:var(--ink)}
+/* bottom nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:6px 0 calc(6px + var(--safe))}
+.nav .wrap{display:flex}
+.nav a{flex:1;text-align:center;font-size:11px;font-weight:600;color:var(--mut);position:relative}
+.nav a svg{width:23px;height:23px;display:block;margin:0 auto 2px}
+.nav a.on{color:var(--red)}
+.nav .n{position:absolute;top:-2px;left:calc(50% + 4px);min-width:16px;height:16px;border-radius:99px;background:var(--red);color:#fff;font:700 10px/16px var(--b);padding:0 4px}
+.nav .n:empty{display:none}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 16px}
+@media(min-width:720px){.more{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mo span{min-width:0;overflow-wrap:break-word}
+@media(max-width:374px){.more{grid-template-columns:1fr}}
+.mo{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;box-shadow:0 2px 10px -8px rgba(15,23,42,.3);font-size:13px;font-weight:600;line-height:1.25}
+.mo i{flex:0 0 36px;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#EEF2FF;color:var(--blue)}
+.mo i.r{background:#FDECEF;color:var(--red)}
+.mo svg{width:19px;height:19px}
+.inst{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:18px 16px 0;border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:linear-gradient(90deg,#F5F7FF,#fff);text-align:left}
+.inst img{border-radius:10px}
+.inst b{display:block;font-size:14px}.inst small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.ih{position:fixed;inset:0;z-index:60;background:rgba(8,12,22,.55);display:none;align-items:flex-end;justify-content:center}
+.ih.open{display:flex}
+.ih div{background:#fff;width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:22px 20px calc(20px + var(--safe))}
+.ih h3{margin:0 0 10px;font:700 18px var(--h)}.ih p{margin:0 0 16px;line-height:1.6;color:#374151}
+.ih button{width:100%;padding:14px;border-radius:14px;background:var(--blue);color:#fff;font-weight:700}
+.foot{margin:26px 16px 0;font-size:11.5px;color:var(--mut);text-align:center;line-height:1.5}
 </style>
 </head>
-<body class="mp-home">
-
-<!-- ============ INSTALL THE APP ============
-     Shown to everyone until the app is actually installed. Chrome's own
-     beforeinstallprompt does NOT reliably fire on the phones these users
-     have - that was proven on the HaitiBiznis POS - so the bar never waits
-     for it. If the native prompt exists we use it, otherwise we show the
-     manual steps for that device. It is a full-width BAR, never a button in
-     a flex header row: a variable-width button there overflowed narrow
-     phones on the POS and cut off the left edge of the page. -->
-<div id="installBar" style="display:none">
-  <span id="installText">Mete MyPlopPlop sou telefòn ou</span>
-  <button id="installGo" onclick="mpInstall()">Enstale</button>
-  <button id="installX" onclick="mpHideBar()" aria-label="X">&times;</button>
-</div>
-<div id="installHelp" onclick="if(event.target===this)mpCloseHelp()">
-  <div class="ih-box">
-    <h3 id="ihTitle">Enstale MyPlopPlop</h3>
-    <p id="ihSteps"></p>
-    <button class="ih-close" onclick="mpCloseHelp()" id="ihClose">Fèmen</button>
-  </div>
-</div>
-
-
-<!-- ═══ LANGUAGE BAR ═══ -->
-<div class="mp-lang">
-  <a class="active" onclick="setLang('ht')">🇭🇹 Kreyòl</a>
-  <a onclick="setLang('en')">🇺🇸 English</a>
-  <a onclick="setLang('fr')">🇫🇷 Français</a>
-  <a onclick="setLang('es')">🇪🇸 Español</a>
-  <a onclick="setLang('pt')">🇧🇷 Português</a>
-</div>
-
-<!-- ═══ NAV ═══ -->
-<nav class="mp-nav">
-  <div class="mp-nav-left">
-    <a href="https://haitibiznis.com" class="mp-back" title="HaitiBiznis"><span class="ar">←</span><span class="lbl">HaitiBiznis</span></a>
-    <a href="/" class="mp-nav-logo">
-      <img src="assets/icon-192.png" alt="MyPlopPlop">
-      <span style="display:flex;flex-direction:column;gap:1px">
-        <span class="nm">MyPlopPlop</span>
-        <span class="sm">HaitiBiznis</span>
-      </span>
-    </a>
-  </div>
-  <div class="mp-nav-right">
-    <a href="cart.html" class="mp-nav-cart">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-      <span class="mp-cart-badge" style="display:none">0</span>
-    </a>
-    <button class="mp-menu-btn" onclick="document.getElementById('mobileMenu').classList.add('open')" aria-label="Menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
-  </div>
-</nav>
-
-<!-- Mobile Menu -->
-<div id="mobileMenu" class="mp-mobile-menu" onclick="if(event.target===this)this.classList.remove('open')">
-  <div class="mp-menu-panel">
-    <button class="mp-menu-close" onclick="document.getElementById('mobileMenu').classList.remove('open')" aria-label="Fèmen">
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    </button>
-    <a href="store-designer.html"><span class="mi">🏪</span> <span data-i18n="menu_sell">Vann sou MyPlopPlop</span></a>
-    <a href="https://haitibiznis.com/koutye.html"><span class="mi">💰</span> <span data-i18n="menu_earn">Parenaj Biznis</span></a>
-    <a href="driver-onboarding.html"><span class="mi">🛵</span> <span data-i18n="menu_driver">Vin Chofè MsouWout</span></a>
-    <!-- Deliberately a separate line from "Chofè MsouWout" above: carrying
-         parcels for MyPlopPlop and carrying passengers for MsouWout are two
-         different jobs, in two different systems, with two different
-         approvals. There was no way into this one at all. -->
-    <a href="delivery-driver-register.html"><span class="mi">📦</span> <span data-i18n="menu_livre">Vin Livrè MyPlopPlop</span></a>
-    <!-- "Where is the Sol he cant find it." It was nowhere. sol.html has been
-         live and its backend answers (/api/sol returns a real list), but not one
-         link on this site pointed at it - the only way in was to already know
-         the address. -->
-    <a href="sol.html"><span class="mi">🤝</span> <span data-i18n="menu_sol">Sòl — Epay Ansanm</span></a>
-    <a href="shop.html"><span class="mi">🛒</span> <span data-i18n="menu_shop">Achte nan Magazen</span></a>
-    <a href="international.html"><span class="mi">🌍</span> <span data-i18n="menu_intl">Achte Entènasyonal</span></a>
-    <a href="diaspora.html"><span class="mi">❤️</span> <span data-i18n="menu_support">Sipòte Fanmi</span></a>
-    <a href="orders.html"><span class="mi">📦</span> <span data-i18n="menu_orders">Kòmand Mwen</span></a>
-    <a href="login.html"><span class="mi">👤</span> <span data-i18n="menu_account">Kont Mwen</span></a>
-    <a href="help.html"><span class="mi">💬</span> <span data-i18n="menu_help">Èd</span></a>
-  </div>
-</div>
-
-<!-- ═══ HERO ═══ -->
-<section class="mp-hero">
-  <div class="mp-brand">
-    <img src="assets/icon-192.png" alt="MyPlopPlop">
-    <div class="bt">My<b>PlopPlop</b></div>
-  </div>
-  <p class="mp-tagline" data-i18n="tagline">Kreye Biznis • Fè Lajan • Deplase An Sekirite</p>
-  <div class="mp-search">
-    <div class="mp-search-bar">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="text" data-i18n-placeholder="search_placeholder" placeholder="Kisa w ap chèche jodi a?" onkeydown="if(event.key==='Enter')handleSearch(this.value)">
-      <button class="mp-search-btn" data-i18n="search_btn" onclick="handleSearch(this.previousElementSibling.value)">Chèche</button>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ PRIMARY CARDS ═══ -->
-<section class="mp-sec mp-wrap">
-  <h2 class="mp-sec-head" data-i18n="primary_head">Kisa ou vle fè?</h2>
-  <div class="mp-cards">
-
-    <!-- 1. VANN — Red gradient — Primary CTA -->
-    <a href="store-designer.html" class="mp-card c-vann mp-stagger mp-rip">
-      <span class="mp-ic">🏪</span>
-      <span class="mp-tx">
-        <span class="tt"><span data-i18n="vann_t">Vann</span><i class="mp-badge" data-i18n="vann_badge">🟢 GRATIS</i></span>
-        <span class="st" data-i18n="vann_s">Kreye magazen GRATIS</span>
-        <span class="mt" data-i18n="vann_m">Aksepte MonCash • NatCash • Kat Kredi</span>
-      </span>
-      <span class="mp-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-    </a>
-
-    <!-- 2. PARENAJ BIZNIS — Green gradient -->
-    <a href="https://haitibiznis.com/koutye.html" class="mp-card c-paren mp-stagger mp-rip">
-      <span class="mp-ic">💰</span>
-      <span class="mp-tx">
-        <span class="tt" data-i18n="paren_t">Parenaj Biznis</span>
-        <span class="st" data-i18n="paren_s">Fè Lajan Chak Jou</span>
-        <span class="mt" data-i18n="paren_m">Enskri Biznis • Enskri Chofè • Touche Komisyon</span>
-      </span>
-      <span class="mp-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-    </a>
-
-    <!-- 3. MSOUWOUT — Blue gradient, dual action (ride + drive) -->
-    <div class="mp-card c-msw msw-dual mp-stagger">
-      <div class="msw-head">
-        <span class="mp-ic">🛵</span>
-        <span class="mp-tx">
-          <span class="tt" data-i18n="msw_t">MsouWout</span>
-          <span class="st" data-i18n="msw_s">Rele yon kous oswa vin chofè</span>
-          <span class="mt" data-i18n="msw_m">Moto • Machin • Dash Pwoteksyon</span>
-        </span>
-      </div>
-      <div class="msw-actions">
-        <a href="https://msouwout.com" class="msw-btn primary mp-rip"><span class="be">🚗</span> <span data-i18n="msw_ride">Rele yon Kous</span></a>
-        <a href="driver-onboarding.html" class="msw-btn ghost mp-rip"><span class="be">🧑‍✈️</span> <span data-i18n="msw_drive">Vin Chofè</span></a>
-      </div>
-    </div>
-
-    <!-- 4. ACHTE — Orange gradient -->
-    <a href="shop.html" class="mp-card c-achte mp-stagger mp-rip">
-      <span class="mp-ic">🛒</span>
-      <span class="mp-tx">
-        <span class="tt" data-i18n="achte_t">Achte</span>
-        <span class="st" data-i18n="achte_s">Achte nan magazen lokal yo</span>
-        <span class="mt" data-i18n="achte_m">Restoran • Makèt • Famasi</span>
-      </span>
-      <span class="mp-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-    </a>
-
-  </div>
-</section>
-
-<!-- ═══ INTERNATIONAL FEATURED BANNER ═══ -->
-<section class="mp-reveal">
-  <div class="mp-intl">
-    <span class="mp-ship">✈️</span>
-    <div class="mp-intl-in">
-      <div class="mp-intl-flags">🇺🇸 🇨🇳 🇵🇦 🇩🇴</div>
-      <h3 data-i18n="intl_t">🌍 Achte Entènasyonal</h3>
-      <p data-i18n="intl_p">Achte nan USA, Lachin, Panama ak Repiblik Dominikèn. Nou jere acha, transpò ak livrezon jiska lakay ou.</p>
-      <a href="international.html" class="mp-intl-cta mp-rip"><span>🛒</span> <span data-i18n="intl_cta">Kòmanse Achte</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ SECONDARY SERVICES ═══ -->
-<section class="mp-sec mp-reveal" style="padding-bottom:6px">
-  <h2 class="mp-sec-head mp-wrap" data-i18n="more_head" style="padding:0 16px">Plis sèvis</h2>
-</section>
-<div class="mp-scroll mp-reveal">
-  <!-- First chip, not last: it is a finished product with a working dashboard
-       behind it, and it was the one thing nobody could find. No "Byento" badge -
-       this one is actually open. -->
-  <a href="sol.html" class="mp-chip mp-rip"><div class="ce">🤝</div><div class="cn" data-i18n="s_sol">Sòl</div></a>
-  <a href="partners/48hoursready.html" class="mp-chip mp-rip"><div class="ce">⚡</div><div class="cn" data-i18n="s_48">48HoursReady</div></a>
-  <a href="https://wa.me/50946859702?text=%F0%9F%8E%9F%EF%B8%8F%20Mwen%20enterese%20nan%20Tik%C3%A8%20sou%20MyPlopPlop" class="mp-chip mp-rip"><span class="mp-soon" data-i18n="soon">Byento</span><div class="ce">🎟️</div><div class="cn" data-i18n="s_ticket">Tikè</div></a>
-  <a href="https://msouwout.com" class="mp-chip mp-rip"><div class="ce">📦</div><div class="cn" data-i18n="s_deliv">Livrezon</div></a>
-  <a href="https://wa.me/50946859702?text=%F0%9F%8F%A0%20Mwen%20enterese%20nan%20Imobilye%20sou%20MyPlopPlop" class="mp-chip mp-rip"><span class="mp-soon" data-i18n="soon">Byento</span><div class="ce">🏠</div><div class="cn" data-i18n="s_realestate">Imobilye</div></a>
-  <a href="https://wa.me/50946859702?text=%F0%9F%91%B7%20Mwen%20enterese%20nan%20Travay%20sou%20MyPlopPlop" class="mp-chip mp-rip"><span class="mp-soon" data-i18n="soon">Byento</span><div class="ce">👷</div><div class="cn" data-i18n="s_jobs">Travay</div></a>
-  <a href="help.html" class="mp-chip mp-rip"><div class="ce">📞</div><div class="cn" data-i18n="s_other">Lòt sèvis</div></a>
-</div>
-
-<!-- ═══ REASSURANCE STRIP ═══ -->
-<div class="mp-trust mp-reveal">
-  <div class="ti"><span class="e">🔒</span><span class="l" data-i18n="t_pay">Peman Sekirize</span></div>
-  <div class="ti"><span class="e">✅</span><span class="l" data-i18n="t_verify">Biznis &amp; Chofè Verifye</span></div>
-  <div class="ti"><span class="e">💬</span><span class="l" data-i18n="t_wa">Sipò WhatsApp</span></div>
-</div>
-
-<!-- ═══ FOOTER ═══ -->
-<div class="mp-footer">
-  <span data-i18n="footer_powered">Yon platfòm HaitiBiznis</span> · <b>myplopplop.com</b>
-</div>
-
-<!-- ═══ WHATSAPP FAB + POPUP ═══ -->
-<div class="mp-wa-overlay" id="waOverlay" onclick="closeWaPopup()"></div>
-<div class="mp-wa-container">
-  <div class="mp-wa-popup" id="waPopup">
-    <div class="mp-wa-popup-head" data-i18n="wa_popup_head">Ki sa ou bezwen?</div>
-    <a href="https://wa.me/50946859702?text=%F0%9F%92%B0%20Mwen%20vle%20k%C3%B2manse%20f%C3%A8%20lajan" target="_blank" class="mp-wa-popup-option" data-i18n="wa_opt_earn">💰 Mwen vle kòmanse fè lajan</a>
-    <a href="https://wa.me/50946859702?text=%F0%9F%9B%B5%20Mwen%20vle%20vin%20chof%C3%A8" target="_blank" class="mp-wa-popup-option" data-i18n="wa_opt_drive">🛵 Mwen vle vin chofè</a>
-    <a href="https://wa.me/50946859702?text=%F0%9F%8F%AA%20Mwen%20gen%20biznis" target="_blank" class="mp-wa-popup-option" data-i18n="wa_opt_biz">🏪 Mwen gen biznis</a>
-  </div>
-  <button class="mp-whatsapp" onclick="toggleWaPopup()" aria-label="WhatsApp">
-    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-  </button>
-</div>
-
-<!-- ═══ BOTTOM NAV ═══ -->
-<nav class="mp-bottom">
-  <a href="/" class="active">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-    <span data-i18n="nav_home">Akèy</span>
-  </a>
-  <a href="shop.html">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    <span data-i18n="nav_search">Chèche</span>
-  </a>
-  <a href="cart.html">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-    <span data-i18n="nav_cart">Panye</span>
-  </a>
-  <a href="orders.html">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-    <span data-i18n="nav_orders">Kòmand</span>
-  </a>
-  <a href="login.html">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-    <span data-i18n="nav_account">Kont</span>
-  </a>
-</nav>
-
+<body>
+<header class="hd"><div class="wrap">
+  <a class="back" id="back" href="https://msouwout.com/">‹ MsouWout</a>
+  <a href="#" class="brand" aria-label="MyPlopPlop"><img src="assets/icon-192.png" alt="" width="34" height="34"><span><b>My</b><i>PlopPlop</i></span></a>
+  <span class="sp"></span>
+  <select class="lang" id="lang" aria-label="Language"></select>
+  <a class="ib" href="cart.html" aria-label="cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2L20 8H6.3"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><span class="n" id="cartN"></span></a>
+  <a class="ib" href="login.html" aria-label="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+</div></header>
+<main class="wrap">
+  <div class="hello" id="hello"></div>
+  <section class="two">
+    <div class="choice buy"><img src="assets/home/h_buy.webp" alt="" width="720" height="400"><div class="tx"><h2 id="bT"></h2><p id="bP"></p><a class="cta" href="shop.html" id="bB"></a></div></div>
+    <div class="choice sell"><img src="assets/home/h_sell.webp" alt="" width="720" height="400" style="object-position:50% 20%"><div class="tx"><h2 id="sT"></h2><p id="sP"></p><a class="cta" href="merchant/register.html" id="sB"></a><a class="manage" href="merchant/dashboard.html" id="mB"></a></div></div>
+  </section>
+  <form class="search" id="sf" action="shop.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input name="q" id="q" autocomplete="off">
+    <button type="button" class="mic" id="mic" aria-label="voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+  </form>
+  <div class="vhint" id="vh"></div>
+  <section class="sec"><div class="sh"><h3 id="hCat"></h3></div><div class="row" id="cats"></div></section>
+  <section class="sec" id="secSt"><div class="sh"><h3 id="hSt"></h3><a href="shop.html" id="all1"></a></div><div class="row" id="stores"></div></section>
+  <section class="sec" id="secBest"><div class="sh"><h3 id="hBest"></h3></div><div class="row" id="best"></div></section>
+  <section class="sec" id="secOff" style="display:none"><div class="sh"><h3 id="hOff"></h3></div><div id="offers"></div></section>
+  <section class="sec" id="secNew"><div class="sh"><h3 id="hNew"></h3></div><div class="row" id="news"></div></section>
+  <section class="sec"><div class="sh"><h3 id="hMore"></h3></div><div class="more" id="more"></div></section>
+  <button type="button" class="inst" id="inst" hidden><img src="assets/icon-192.png" alt="" width="40" height="40"><span><b id="instT"></b><small id="instB"></small></span></button>
+  <div class="foot" id="foot"></div>
+</main>
+<div class="ih" id="ih"><div><h3 id="ihT"></h3><p id="ihP"></p><button type="button" id="ihX"></button></div></div>
+<nav class="nav"><div class="wrap" id="nav"></div></nav>
 <script>
-/* ══════════ i18n — v5.1 ══════════ */
-const T = {
-  ht: {
-    tagline:'Kreye Biznis • Fè Lajan • Deplase An Sekirite',
-    search_placeholder:'Kisa w ap chèche jodi a?', search_btn:'Chèche',
-    primary_head:'Kisa ou vle fè?',
-    vann_t:'Vann', vann_badge:'🟢 GRATIS', vann_s:'Kreye magazen GRATIS', vann_m:'Aksepte MonCash • NatCash • Kat Kredi',
-    paren_t:'Parenaj Biznis', paren_s:'Fè Lajan Chak Jou', paren_m:'Enskri Biznis • Enskri Chofè • Touche Komisyon',
-    msw_t:'MsouWout', msw_s:'Rele yon kous oswa vin chofè', msw_m:'Moto • Machin • Dash Pwoteksyon', msw_ride:'Rele yon Kous', msw_drive:'Vin Chofè',
-    achte_t:'Achte', achte_s:'Achte nan magazen lokal yo', achte_m:'Restoran • Makèt • Famasi',
-    intl_t:'🌍 Achte Entènasyonal', intl_p:'Achte nan USA, Lachin, Panama ak Repiblik Dominikèn. Nou jere acha, transpò ak livrezon jiska lakay ou.', intl_cta:'Kòmanse Achte',
-    more_head:'Plis sèvis',
-    s_sol:'Sòl', s_48:'48HoursReady', s_ticket:'Tikè', s_deliv:'Livrezon', s_realestate:'Imobilye', s_jobs:'Travay', s_other:'Lòt sèvis', soon:'Byento',
-    t_pay:'Peman Sekirize', t_verify:'Biznis & Chofè Verifye', t_wa:'Sipò WhatsApp',
-    footer_powered:'Yon platfòm HaitiBiznis',
-    wa_popup_head:'Ki sa ou bezwen?', wa_opt_earn:'💰 Mwen vle kòmanse fè lajan', wa_opt_drive:'🛵 Mwen vle vin chofè', wa_opt_biz:'🏪 Mwen gen biznis',
-    nav_home:'Akèy', nav_search:'Chèche', nav_cart:'Panye', nav_orders:'Kòmand', nav_account:'Kont',
-    menu_sell:'Vann sou MyPlopPlop', menu_earn:'Parenaj Biznis', menu_driver:'Vin Chofè MsouWout', menu_sol:'Sòl — Epay Ansanm', menu_shop:'Achte nan Magazen', menu_intl:'Achte Entènasyonal', menu_support:'Sipòte Fanmi', menu_orders:'Kòmand Mwen', menu_account:'Kont Mwen', menu_help:'Èd',
-    inst_bar:'Mete MyPlopPlop sou telefòn ou', inst_btn:'Enstale', inst_t:'Enstale MyPlopPlop', inst_and:'Peze meni an (⋮ oswa ≡) anwo nan Chrome, epi chwazi \u00ab Enstale app \u00bb oswa \u00ab Ajoute sou ekran akèy \u00bb.', inst_ios:'Peze bouton Pataje a (anba, kare ak flèch), epi chwazi \u00ab Add to Home Screen \u00bb.', inst_close:'Fèmen', inst_done:'Byen! W ap jwenn ikòn nan sou ekran akèy ou.'
-  },
-  en: {
-    tagline:'Build a Business • Earn Money • Move Safely',
-    search_placeholder:'What are you looking for today?', search_btn:'Search',
-    primary_head:'What do you want to do?',
-    vann_t:'Sell', vann_badge:'🟢 FREE', vann_s:'Create your store FREE', vann_m:'Accept MonCash • NatCash • Credit Card',
-    paren_t:'Business Partner', paren_s:'Earn Money Every Day', paren_m:'Sign up businesses • drivers • earn commission',
-    msw_t:'MsouWout', msw_s:'Order a ride or become a driver', msw_m:'Moto • Car • Dash Protection', msw_ride:'Order a Ride', msw_drive:'Become a Driver',
-    achte_t:'Buy', achte_s:'Shop from local stores', achte_m:'Restaurants • Markets • Pharmacies',
-    intl_t:'🌍 Shop International', intl_p:'Shop from USA, China, Panama and the Dominican Republic. We handle purchase, shipping and delivery to your door.', intl_cta:'Start Shopping',
-    more_head:'More services',
-    s_sol:'Sòl', s_48:'48HoursReady', s_ticket:'Tickets', s_deliv:'Delivery', s_realestate:'Real Estate', s_jobs:'Jobs', s_other:'Other services', soon:'Soon',
-    t_pay:'Secure Payment', t_verify:'Verified Businesses & Drivers', t_wa:'WhatsApp Support',
-    footer_powered:'A HaitiBiznis platform',
-    wa_popup_head:'What do you need?', wa_opt_earn:'💰 I want to start earning', wa_opt_drive:'🛵 I want to become a driver', wa_opt_biz:'🏪 I have a business',
-    nav_home:'Home', nav_search:'Search', nav_cart:'Cart', nav_orders:'Orders', nav_account:'Account',
-    menu_sell:'Sell on MyPlopPlop', menu_earn:'Business Partner', menu_driver:'Become a Driver', menu_sol:'Sòl — Save Together', menu_shop:'Shop Stores', menu_intl:'Shop International', menu_support:'Support Family', menu_orders:'My Orders', menu_account:'My Account', menu_help:'Help',
-    inst_bar:'Put MyPlopPlop on your phone', inst_btn:'Install', inst_t:'Install MyPlopPlop', inst_and:'Open the menu (⋮ or ≡) at the top of Chrome, then choose \u201cInstall app\u201d or \u201cAdd to Home screen\u201d.', inst_ios:'Tap the Share button (the square with an arrow), then choose \u201cAdd to Home Screen\u201d.', inst_close:'Close', inst_done:'Done. The icon is now on your home screen.'
-  },
-  fr: {
-    tagline:'Créez un Business • Gagnez de l’Argent • Déplacez-vous en Sécurité',
-    search_placeholder:'Que cherchez-vous aujourd’hui ?', search_btn:'Rechercher',
-    primary_head:'Que voulez-vous faire ?',
-    vann_t:'Vendre', vann_badge:'🟢 GRATUIT', vann_s:'Créez votre boutique GRATUITE', vann_m:'Acceptez MonCash • NatCash • Carte de crédit',
-    paren_t:'Partenaire Business', paren_s:'Gagnez de l’argent chaque jour', paren_m:'Inscrivez commerces • chauffeurs • commissions',
-    msw_t:'MsouWout', msw_s:'Commandez une course ou devenez chauffeur', msw_m:'Moto • Voiture • Protection Dash', msw_ride:'Commander une course', msw_drive:'Devenir chauffeur',
-    achte_t:'Acheter', achte_s:'Achetez dans les boutiques locales', achte_m:'Restaurants • Marchés • Pharmacies',
-    intl_t:'🌍 Achat International', intl_p:'Achetez aux USA, en Chine, au Panama et en République Dominicaine. Nous gérons l’achat, le transport et la livraison chez vous.', intl_cta:'Commencer les achats',
-    more_head:'Plus de services',
-    s_sol:'Sòl', s_48:'48HoursReady', s_ticket:'Billets', s_deliv:'Livraison', s_realestate:'Immobilier', s_jobs:'Emplois', s_other:'Autres services', soon:'Bientôt',
-    t_pay:'Paiement Sécurisé', t_verify:'Commerces & Chauffeurs Vérifiés', t_wa:'Support WhatsApp',
-    footer_powered:'Une plateforme HaitiBiznis',
-    wa_popup_head:'De quoi avez-vous besoin ?', wa_opt_earn:'💰 Je veux commencer à gagner', wa_opt_drive:'🛵 Je veux devenir chauffeur', wa_opt_biz:'🏪 J’ai un commerce',
-    nav_home:'Accueil', nav_search:'Chercher', nav_cart:'Panier', nav_orders:'Commandes', nav_account:'Compte',
-    menu_sell:'Vendre sur MyPlopPlop', menu_earn:'Partenaire Business', menu_driver:'Devenir Chauffeur', menu_sol:'Sòl — Épargner Ensemble', menu_shop:'Boutiques', menu_intl:'Achat International', menu_support:'Soutenir la Famille', menu_orders:'Mes Commandes', menu_account:'Mon Compte', menu_help:'Aide',
-    inst_bar:'Mettez MyPlopPlop sur votre téléphone', inst_btn:'Installer', inst_t:'Installer MyPlopPlop', inst_and:'Ouvrez le menu (⋮ ou ≡) en haut de Chrome, puis choisissez \u00ab Installer l\u2019application \u00bb ou \u00ab Ajouter à l\u2019écran d\u2019accueil \u00bb.', inst_ios:'Touchez le bouton Partager (le carré avec une flèche), puis \u00ab Sur l\u2019écran d\u2019accueil \u00bb.', inst_close:'Fermer', inst_done:'C\u2019est fait. L\u2019icône est sur votre écran d\u2019accueil.'
-  },
-  pt: {
-    tagline:'Monte um negócio • Ganhe dinheiro • Ande com segurança',
-    search_placeholder:'O que você procura hoje?', search_btn:'Buscar',
-    primary_head:'O que você quer fazer?',
-    vann_t:'Vender', vann_badge:'🟢 GRÁTIS', vann_s:'Crie sua loja GRÁTIS', vann_m:'Aceite MonCash • NatCash • Cartão de crédito',
-    paren_t:'Parceiro de negócios', paren_s:'Ganhe dinheiro todo dia', paren_m:'Cadastre lojas • motoristas • ganhe comissão',
-    msw_t:'MsouWout', msw_s:'Peça uma corrida ou seja motorista', msw_m:'Moto • Carro • Dash Protection', msw_ride:'Pedir uma corrida', msw_drive:'Quero ser motorista',
-    achte_t:'Comprar', achte_s:'Compre nas lojas locais', achte_m:'Restaurantes • Mercados • Farmácias',
-    intl_t:'🌍 Comprar do exterior', intl_p:'Compre dos EUA, da China, do Panamá e da República Dominicana. Cuidamos da compra, do envio e da entrega na sua porta.', intl_cta:'Começar a comprar',
-    more_head:'Mais serviços',
-    s_sol:'Sòl', s_48:'48HoursReady', s_ticket:'Ingressos', s_deliv:'Entrega', s_realestate:'Imóveis', s_jobs:'Vagas', s_other:'Outros serviços', soon:'Em breve',
-    t_pay:'Pagamento seguro', t_verify:'Lojas e motoristas verificados', t_wa:'Atendimento no WhatsApp',
-    footer_powered:'Uma plataforma HaitiBiznis',
-    wa_popup_head:'Do que você precisa?', wa_opt_earn:'💰 Quero começar a ganhar', wa_opt_drive:'🛵 Quero ser motorista', wa_opt_biz:'🏪 Tenho um negócio',
-    nav_home:'Início', nav_search:'Buscar', nav_cart:'Carrinho', nav_orders:'Pedidos', nav_account:'Conta',
-    menu_sell:'Vender no MyPlopPlop', menu_earn:'Parceiro de negócios', menu_driver:'Quero ser motorista', menu_sol:'Sòl — Poupar Juntos', menu_shop:'Ver lojas', menu_intl:'Comprar do exterior', menu_support:'Ajudar a família', menu_orders:'Meus pedidos', menu_account:'Minha conta', menu_help:'Ajuda',
-    inst_bar:'Coloque o MyPlopPlop no seu celular', inst_btn:'Instalar', inst_t:'Instalar o MyPlopPlop', inst_and:'Abra o menu (⋮ ou ≡) no topo do Chrome e escolha \u201cInstalar app\u201d ou \u201cAdicionar à tela inicial\u201d.', inst_ios:'Toque no botão Compartilhar (o quadrado com a seta) e escolha \u201cAdicionar à Tela de Início\u201d.', inst_close:'Fechar', inst_done:'Pronto. O ícone está na sua tela inicial.'
-  },
-  es: {
-    tagline:'Crea un Negocio • Gana Dinero • Muévete Seguro',
-    search_placeholder:'¿Qué buscas hoy?', search_btn:'Buscar',
-    primary_head:'¿Qué quieres hacer?',
-    vann_t:'Vender', vann_badge:'🟢 GRATIS', vann_s:'Crea tu tienda GRATIS', vann_m:'Acepta MonCash • NatCash • Tarjeta de crédito',
-    paren_t:'Socio de Negocios', paren_s:'Gana Dinero Cada Día', paren_m:'Registra negocios • conductores • comisiones',
-    msw_t:'MsouWout', msw_s:'Pide un viaje o conviértete en conductor', msw_m:'Moto • Auto • Protección Dash', msw_ride:'Pedir un viaje', msw_drive:'Ser conductor',
-    achte_t:'Comprar', achte_s:'Compra en tiendas locales', achte_m:'Restaurantes • Mercados • Farmacias',
-    intl_t:'🌍 Compras Internacionales', intl_p:'Compra desde USA, China, Panamá y República Dominicana. Gestionamos la compra, el transporte y la entrega hasta tu casa.', intl_cta:'Empezar a Comprar',
-    more_head:'Más servicios',
-    s_sol:'Sòl', s_48:'48HoursReady', s_ticket:'Boletos', s_deliv:'Entrega', s_realestate:'Inmobiliaria', s_jobs:'Empleos', s_other:'Otros servicios', soon:'Pronto',
-    t_pay:'Pago Seguro', t_verify:'Negocios y Conductores Verificados', t_wa:'Soporte WhatsApp',
-    footer_powered:'Una plataforma HaitiBiznis',
-    wa_popup_head:'¿Qué necesitas?', wa_opt_earn:'💰 Quiero empezar a ganar', wa_opt_drive:'🛵 Quiero ser conductor', wa_opt_biz:'🏪 Tengo un negocio',
-    nav_home:'Inicio', nav_search:'Buscar', nav_cart:'Carrito', nav_orders:'Pedidos', nav_account:'Cuenta',
-    menu_sell:'Vender en MyPlopPlop', menu_earn:'Socio de Negocios', menu_driver:'Ser Conductor', menu_sol:'Sòl — Ahorrar Juntos', menu_shop:'Tiendas', menu_intl:'Compras Internacionales', menu_support:'Apoyar Familia', menu_orders:'Mis Pedidos', menu_account:'Mi Cuenta', menu_help:'Ayuda',
-    inst_bar:'Pon MyPlopPlop en tu teléfono', inst_btn:'Instalar', inst_t:'Instalar MyPlopPlop', inst_and:'Abre el menú (⋮ o ≡) arriba en Chrome y elige \u201cInstalar aplicación\u201d o \u201cAñadir a pantalla de inicio\u201d.', inst_ios:'Toca el botón Compartir (el cuadro con la flecha) y elige \u201cAñadir a pantalla de inicio\u201d.', inst_close:'Cerrar', inst_done:'Listo. El icono ya está en tu pantalla de inicio.'
-  }
+var DATA={stores:[],best:[],offers:[],recent:[],hasSales:false};
+var LANGS={kr:'Kreyòl',fr:'Français',en:'English',es:'Español',pt:'Português'};
+var T={
+kr:{hBestS:'Pi vann',hMore:'Plis sèvis',instT:'Mete MyPlopPlop sou telefòn ou',instB:'Ouvri l tankou yon aplikasyon, san Play Store',ihT:'Enstale MyPlopPlop',ihAnd:'Nan Chrome, peze ⋮ anlè adwat, epi "Ajoute sou ekran an" oswa "Enstale aplikasyon".',ihIos:'Nan Safari, peze bouton Pataje a (kare ak flèch), epi "Sou ekran dakèy".',ihX:'Fèmen',more:['Parenaj Biznis · Fè lajan','MsouWout · Rele yon kous','Achte Entènasyonal','Sipòte Fanmi (dyaspora)','Sòl · Epay ansanm','Vin livrè MyPlopPlop','48HoursReady','Èd ak sipò'],hello:'Bonjou! 👋',helloS:'Achte toupre w, oswa louvri magazen pa w.',bT:'MWEN VLE ACHTE',bP:'Dekouvri pwodwi, restoran ak magazen toupre w. Fè kòmand ou epi resevwa l lakay ou.',bB:'Kòmanse Achte →',sT:'MWEN VLE VANN',sP:'Kreye magazen ou gratis, vann pwodwi ou epi resevwa peman sou entènèt.',sB:'Kreye Magazen Mwen →',mB:'Jere Magazen Mwen',q:'Chèche pwodwi, restoran, magazen…',vOn:'M ap koute… pale kounye a',vNo:'Rechèch vokal pa disponib sou navigatè sa a',hCat:'Kategori popilè',hSt:'Magazen ak restoran',all:'Wè tout',hBest:'Seleksyon nou',hOff:'Pwomosyon',offNoteX:'<b>Poko gen pwomosyon.</b> Yo parèt la otomatikman lè yon machann mete yon pri rabè sou yon pwodwi.',hNew:'Fèk rive',vf:'Verifye',prods:'{n} pwodwi',foot:'Livrezon pa MsouWout · MonCash, NatCash, kat',nav:['Akèy','Chèche','Panye','Kòmand','Kont'],cats:{resto:'Restoran',mode:'Mòd',super:'Sipèmache',art:'Atizana & Atis',beauty:'Bote & Pyèsin'}},
+fr:{hBestS:'Meilleures ventes',hMore:'Plus de services',instT:'Installez MyPlopPlop sur votre téléphone',instB:'Ouvrez-le comme une application, sans Play Store',ihT:'Installer MyPlopPlop',ihAnd:'Dans Chrome, touchez ⋮ en haut à droite, puis « Ajouter à l’écran d’accueil » ou « Installer l’application ».',ihIos:'Dans Safari, touchez Partager (carré avec flèche), puis « Sur l’écran d’accueil ».',ihX:'Fermer',more:['Parrainage · Gagner de l’argent','MsouWout · Commander une course','Achats internationaux','Soutenir la famille (diaspora)','Sòl · Épargne en groupe','Devenir livreur MyPlopPlop','48HoursReady','Aide et support'],hello:'Bonjour ! 👋',helloS:'Achetez près de chez vous, ou ouvrez votre boutique.',bT:'JE VEUX ACHETER',bP:'Découvrez produits, restaurants et boutiques près de chez vous. Commandez et faites-vous livrer.',bB:'Commencer mes achats →',sT:'JE VEUX VENDRE',sP:'Créez votre boutique gratuitement, vendez vos produits et recevez vos paiements en ligne.',sB:'Créer ma boutique →',mB:'Gérer ma boutique',q:'Chercher un produit, un restaurant, une boutique…',vOn:'Je vous écoute… parlez maintenant',vNo:'La recherche vocale n’est pas disponible sur ce navigateur',hCat:'Catégories populaires',hSt:'Boutiques et restaurants',all:'Tout voir',hBest:'Notre sélection',hOff:'Promotions',offNoteX:'<b>Pas encore de promotions.</b> Elles apparaissent ici dès qu’un commerçant met un prix réduit sur un produit.',hNew:'Nouveautés',vf:'Vérifié',prods:'{n} produits',foot:'Livraison par MsouWout · MonCash, NatCash, carte',nav:['Accueil','Recherche','Panier','Commandes','Compte'],cats:{resto:'Restaurants',mode:'Mode',super:'Supermarché',art:'Art & Artisanat',beauty:'Beauté & Piercing'}},
+en:{hBestS:'Best sellers',hMore:'More services',instT:'Put MyPlopPlop on your phone',instB:'Open it like an app, no Play Store needed',ihT:'Install MyPlopPlop',ihAnd:'In Chrome, tap ⋮ at the top right, then "Add to Home screen" or "Install app".',ihIos:'In Safari, tap Share (square with arrow), then "Add to Home Screen".',ihX:'Close',more:['Referrals · Earn money','MsouWout · Get a ride','International shopping','Support family (diaspora)','Sòl · Group savings','Become a MyPlopPlop courier','48HoursReady','Help & support'],hello:'Hello! 👋',helloS:'Shop near you, or open your own store.',bT:'I WANT TO BUY',bP:'Discover products, restaurants and stores near you. Order and get it delivered.',bB:'Start shopping →',sT:'I WANT TO SELL',sP:'Create your store for free, sell your products and get paid online.',sB:'Create my store →',mB:'Manage my store',q:'Search products, restaurants, stores…',vOn:'Listening… speak now',vNo:'Voice search is not available in this browser',hCat:'Popular categories',hSt:'Stores and restaurants',all:'See all',hBest:'Our picks',hOff:'Offers',offNoteX:'<b>No offers yet.</b> They appear here as soon as a merchant sets a discounted price on a product.',hNew:'Just added',vf:'Verified',prods:'{n} products',foot:'Delivery by MsouWout · MonCash, NatCash, card',nav:['Home','Search','Cart','Orders','Account'],cats:{resto:'Restaurants',mode:'Fashion',super:'Supermarket',art:'Art & Crafts',beauty:'Beauty & Piercing'}},
+es:{hBestS:'Más vendidos',hMore:'Más servicios',instT:'Pon MyPlopPlop en tu teléfono',instB:'Ábrelo como una app, sin Play Store',ihT:'Instalar MyPlopPlop',ihAnd:'En Chrome, toca ⋮ arriba a la derecha y luego "Añadir a pantalla de inicio" o "Instalar app".',ihIos:'En Safari, toca Compartir (cuadro con flecha) y luego "Añadir a inicio".',ihX:'Cerrar',more:['Referidos · Gana dinero','MsouWout · Pide un viaje','Compras internacionales','Apoya a la familia (diáspora)','Sòl · Ahorro en grupo','Hazte repartidor MyPlopPlop','48HoursReady','Ayuda y soporte'],hello:'¡Hola! 👋',helloS:'Compra cerca de ti, o abre tu propia tienda.',bT:'QUIERO COMPRAR',bP:'Descubre productos, restaurantes y tiendas cerca de ti. Haz tu pedido y recíbelo en casa.',bB:'Empezar a comprar →',sT:'QUIERO VENDER',sP:'Crea tu tienda gratis, vende tus productos y recibe pagos en línea.',sB:'Crear mi tienda →',mB:'Gestionar mi tienda',q:'Buscar productos, restaurantes, tiendas…',vOn:'Escuchando… habla ahora',vNo:'La búsqueda por voz no está disponible en este navegador',hCat:'Categorías populares',hSt:'Tiendas y restaurantes',all:'Ver todo',hBest:'Nuestra selección',hOff:'Ofertas',offNoteX:'<b>Aún no hay ofertas.</b> Aparecen aquí cuando un comerciante pone un precio rebajado.',hNew:'Recién llegados',vf:'Verificado',prods:'{n} productos',foot:'Entrega por MsouWout · MonCash, NatCash, tarjeta',nav:['Inicio','Buscar','Carrito','Pedidos','Cuenta'],cats:{resto:'Restaurantes',mode:'Moda',super:'Supermercado',art:'Arte y artesanía',beauty:'Belleza y piercing'}},
+pt:{hBestS:'Mais vendidos',hMore:'Mais serviços',instT:'Coloque o MyPlopPlop no seu celular',instB:'Abra como um app, sem Play Store',ihT:'Instalar MyPlopPlop',ihAnd:'No Chrome, toque ⋮ no canto superior direito e depois "Adicionar à tela inicial" ou "Instalar app".',ihIos:'No Safari, toque Compartilhar (quadrado com seta) e depois "Adicionar à Tela de Início".',ihX:'Fechar',more:['Indicações · Ganhe dinheiro','MsouWout · Peça uma corrida','Compras internacionais','Apoie a família (diáspora)','Sòl · Poupança em grupo','Seja entregador MyPlopPlop','48HoursReady','Ajuda e suporte'],hello:'Olá! 👋',helloS:'Compre perto de você, ou abra sua própria loja.',bT:'QUERO COMPRAR',bP:'Descubra produtos, restaurantes e lojas perto de você. Peça e receba em casa.',bB:'Começar a comprar →',sT:'QUERO VENDER',sP:'Crie sua loja grátis, venda seus produtos e receba pagamentos online.',sB:'Criar minha loja →',mB:'Gerenciar minha loja',q:'Buscar produtos, restaurantes, lojas…',vOn:'Ouvindo… fale agora',vNo:'A busca por voz não está disponível neste navegador',hCat:'Categorias populares',hSt:'Lojas e restaurantes',all:'Ver tudo',hBest:'Nossa seleção',hOff:'Promoções',offNoteX:'<b>Ainda não há promoções.</b> Elas aparecem aqui quando um comerciante define um preço com desconto.',hNew:'Novidades',vf:'Verificado',prods:'{n} produtos',foot:'Entrega pela MsouWout · MonCash, NatCash, cartão',nav:['Início','Buscar','Carrinho','Pedidos','Conta'],cats:{resto:'Restaurantes',mode:'Moda',super:'Supermercado',art:'Arte e artesanato',beauty:'Beleza e piercing'}}
 };
-
-let currentLang = localStorage.getItem('mp-lang') || 'ht';
-function setLang(lang){
-  currentLang = lang;
-  localStorage.setItem('mp-lang', lang);
-  document.documentElement.lang = lang;
-  document.querySelectorAll('.mp-lang a').forEach(a => a.classList.remove('active'));
-  var active = document.querySelector('.mp-lang a[onclick*="'+lang+'"]');
-  if(active) active.classList.add('active');
-  const t = T[lang] || T.ht;
-  document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if(t[k]) el.textContent = t[k]; });
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { const k = el.getAttribute('data-i18n-placeholder'); if(t[k]) el.placeholder = t[k]; });
-  var _it=document.getElementById('installText'), _ig=document.getElementById('installGo');
-  if(_it&&t.inst_bar)_it.textContent=t.inst_bar;
-  if(_ig&&t.inst_btn)_ig.textContent=t.inst_btn;
+/* every link of the previous home page stays one tap away */
+var MORE=[['https://haitibiznis.com/koutye.html','<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',1],['https://msouwout.com/','<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h4l3-7h4l1 7M9 10h4"/>',0],['international.html','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',0],['diaspora.html','<path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7.1 4.5c2 0 3.4 1.1 4.9 2.9 1.5-1.8 2.9-2.9 4.9-2.9 3.5 0 5.7 3.5 4.4 6.8-1.8 4.6-9.3 9.2-9.3 9.2Z"/>',1],['sol.html','<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.8-3.5 3.2-5.5 6-5.5s5.2 2 6 5.5M15 14.6c2.6.2 4.6 2 5.2 5.4"/>',0],['delivery-driver-register.html','<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',1],['partners/48hoursready.html','<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>',0],['help.html','<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/>',1]];
+var Q=new URLSearchParams(location.search);
+var L=Q.get('l')||(function(){try{return localStorage.getItem('myplopplop_lang')}catch(e){return null}})()||'kr'; if(L==='ht')L='kr'; if(!T[L])L='kr';
+function t(k){return T[L][k]}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmt(n){return Number(n).toLocaleString('en-US')+' HTG'}
+var CHECK='<svg viewBox="0 0 24 24"><path fill="#0B5ED7" d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3 3.2.1Z"/><path d="M7.8 12.2l2.7 2.7 5.7-5.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var CATS=[['resto','assets/home/k_resto.webp','restaurants'],['mode','assets/home/k_mode.webp','retail'],['super','assets/home/k_super.webp','supermarkets'],['art','assets/home/k_art.webp','retail'],['beauty','assets/home/k_beauty.webp','retail']];
+var NAV=[['./','<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9Z"/>'],['shop.html','<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'],['cart.html','<path d="M3 4h2l2.4 11h10.2L20 8H6.3"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>'],['orders.html','<path d="M7 3h7l4 4v14H7z"/><path d="M10 12h5M10 16h5"/>'],['login.html','<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>']];
+function prodCard(p,tag){return '<a class="prod" href="store.html?slug='+encodeURIComponent(p.slug)+'&p='+encodeURIComponent(p.id)+'"><div class="ph"><img loading="lazy" src="'+p.img+'" alt="'+esc(p.name)+'" width="150" height="150">'+(tag?'<span class="tag">'+tag+'</span>':'')+'</div><b>'+esc(p.name)+'</b><div class="pr">'+fmt(p.price)+'</div><small>'+esc(p.store)+'</small></a>'}
+function render(){
+  document.documentElement.lang=L==='kr'?'ht':L;
+  document.getElementById('hello').innerHTML=esc(t('hello'))+'<span>'+esc(t('helloS'))+'</span>';
+  ['bT','bP','bB','sT','sP','sB','mB','hCat','hSt','hOff','hNew','foot','hMore','instT','instB'].forEach(function(k){document.getElementById(k).textContent=t(k)});
+  document.getElementById('all1').textContent=t('all');
+  document.getElementById('q').placeholder=t('q');
+  document.getElementById('lang').innerHTML=Object.keys(LANGS).map(function(k){return '<option value="'+k+'"'+(k===L?' selected':'')+'>'+LANGS[k]+'</option>'}).join('');
+  document.getElementById('cats').innerHTML=CATS.map(function(c){return '<a class="cat" href="shop.html?category='+c[2]+'"><div class="ph"><img loading="lazy" src="'+c[1]+'" alt="" width="96" height="96"></div><b>'+esc(T[L].cats[c[0]])+'</b></a>'}).join('');
+  document.getElementById('stores').innerHTML=DATA.stores.map(function(s){return '<a class="store" href="store.html?slug='+encodeURIComponent(s.slug)+'"><div class="lg">'+(s.logo?'<img loading="lazy" src="'+s.logo+'" alt="" width="58" height="58">':esc(s.name.charAt(0)))+'</div><b>'+esc(s.name)+'</b><small>'+esc(t('prods').replace('{n}',s.n))+'</small>'+(s.verified===false?'':'<span class="vf">'+CHECK+esc(t('vf'))+'</span>')+'</a>'}).join('');
+  /* "Our picks" until there are real sales: then the same row sorts by sales and is titled "Best sellers" */
+  document.getElementById('hBest').textContent=DATA.hasSales?t('hBestS'):t('hBest');
+  document.getElementById('best').innerHTML=DATA.best.map(function(p){return prodCard(p)}).join('');
+  document.getElementById('secBest').style.display=DATA.best.length?'':'none';
+  document.getElementById('secNew').style.display=DATA.recent.length?'':'none';
+  document.getElementById('secSt').style.display=DATA.stores.length?'':'none';
+  /* promotions show by themselves once a merchant sets a before-price (comparePrice) on a product */
+  document.getElementById('offers').innerHTML=DATA.offers.length?'<div class="row">'+DATA.offers.map(function(p){return prodCard(p,'-'+Math.round(100-100*p.price/p.cmp)+'%')}).join('')+'</div>':'';
+  document.getElementById('secOff').style.display=DATA.offers.length?'':'none';
+  document.getElementById('news').innerHTML=DATA.recent.map(function(p){return prodCard(p)}).join('');
+  document.getElementById('more').innerHTML=MORE.map(function(m,i){return '<a class="mo" href="'+m[0]+'"><i'+(m[2]?' class="r"':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+m[1]+'</svg></i><span>'+esc(T[L].more[i])+'</span></a>'}).join('');
+  document.getElementById('ihT').textContent=t('ihT');document.getElementById('ihX').textContent=t('ihX');
+  document.getElementById('nav').innerHTML=NAV.map(function(n,i){return '<a href="'+n[0]+'"'+(i===0?' class="on"':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+n[1]+'</svg>'+esc(T[L].nav[i])+(i===2?'<span class="n" id="navN"></span>':'')+'</a>'}).join('');
+  var n=0;try{(JSON.parse(localStorage.getItem('myplopplop_cart'))||[]).forEach(function(i){n+=i.qty||0})}catch(e){}
+  document.getElementById('cartN').textContent=n||''; document.getElementById('navN').textContent=n||'';
 }
-function handleSearch(val){ if(val && val.trim().length > 1){ window.location.href = 'shop.html?q=' + encodeURIComponent(val.trim()); } }
-function toggleWaPopup(){ var p=document.getElementById('waPopup'), o=document.getElementById('waOverlay'); if(p.classList.contains('open')){p.classList.remove('open');o.classList.remove('open');} else {p.classList.add('open');o.classList.add('open');} }
-function closeWaPopup(){ document.getElementById('waPopup').classList.remove('open'); document.getElementById('waOverlay').classList.remove('open'); }
-
-/* ripple on tap (premium press feedback) */
-function ripple(e){
-  var t = e.currentTarget;
-  var rect = t.getBoundingClientRect();
-  var size = Math.max(rect.width, rect.height);
-  var x = (e.clientX || rect.left+rect.width/2) - rect.left - size/2;
-  var y = (e.clientY || rect.top+rect.height/2) - rect.top - size/2;
-  var s = document.createElement('span');
-  s.className = 'ripple';
-  s.style.width = s.style.height = size+'px';
-  s.style.left = x+'px'; s.style.top = y+'px';
-  t.appendChild(s);
-  setTimeout(function(){ s.remove(); }, 600);
-}
-document.querySelectorAll('.mp-rip').forEach(function(el){ el.addEventListener('pointerdown', ripple); });
-
-/* scroll reveal */
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); } });
-}, { threshold: 0.12 });
-document.querySelectorAll('.mp-reveal').forEach(el => observer.observe(el));
-
-setLang(currentLang);
-
-/* ================= INSTALL / SERVICE WORKER =================
-   The home page never registered the service worker - only the inner pages
-   did. Chrome will not offer to install a site whose landing page has no
-   service worker, and the landing page is exactly where people arrive from
-   a Google search. That was the reason nobody could install the app. */
-if('serviceWorker' in navigator){
-  window.addEventListener('load',function(){
-    navigator.serviceWorker.register('/sw.js').catch(function(){});
-  });
-}
-var mpPrompt=null;
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();mpPrompt=e;});
-function mpInstalled(){
-  return window.matchMedia('(display-mode: standalone)').matches
-      || window.navigator.standalone===true;
-}
-function mpIsIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent);}
-function mpShowBar(){
-  if(mpInstalled())return;
-  try{if(sessionStorage.getItem('mp-inst-hide'))return;}catch(e){}
-  var b=document.getElementById('installBar'); if(b)b.style.display='flex';
-}
-function mpHideBar(){
-  var b=document.getElementById('installBar'); if(b)b.style.display='none';
-  try{sessionStorage.setItem('mp-inst-hide','1');}catch(e){}   /* this visit only */
-}
-function mpInstall(){
-  if(mpPrompt){
-    mpPrompt.prompt();
-    mpPrompt.userChoice.then(function(c){
-      if(c && c.outcome==='accepted') mpHideBar();
-      mpPrompt=null;
-    });
-    return;
-  }
-  mpOpenHelp();
-}
-function mpOpenHelp(){
-  var t=T[currentLang]||T.ht;
-  document.getElementById('ihTitle').textContent=t.inst_t;
-  document.getElementById('ihSteps').textContent=mpIsIOS()?t.inst_ios:t.inst_and;
-  document.getElementById('ihClose').textContent=t.inst_close;
-  document.getElementById('installHelp').classList.add('open');
-}
-function mpCloseHelp(){document.getElementById('installHelp').classList.remove('open');}
-window.addEventListener('appinstalled',function(){mpHideBar();});
-mpShowBar();
-
+document.getElementById('lang').onchange=function(){L=this.value;try{localStorage.setItem('myplopplop_lang',L)}catch(e){}render()};
+/* the discreet way back to MsouWout shows only to people who came from MsouWout */
+if(Q.get('from')!=='msouwout'&&!/msouwout\.com/.test(document.referrer))document.getElementById('back').style.display='none';
+else document.querySelector('.hd').classList.add('frommsw');
+/* voice search: the phone's own speech recognition (free, no AI cost); Kreyòl is heard through French */
+(function(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition,b=document.getElementById('mic'),vh=document.getElementById('vh');
+  b.onclick=function(){if(!SR){vh.textContent=t('vNo');return}
+    var r=new SR();r.lang={kr:'fr-FR',fr:'fr-FR',en:'en-US',es:'es-ES',pt:'pt-BR'}[L];r.interimResults=true;b.classList.add('on');vh.textContent=t('vOn');
+    r.onresult=function(e){var s='';for(var i=0;i<e.results.length;i++)s+=e.results[i][0].transcript;document.getElementById('q').value=s;if(e.results[e.results.length-1].isFinal){vh.textContent='';document.getElementById('sf').submit()}};
+    r.onend=function(){b.classList.remove('on');if(vh.textContent===t('vOn'))vh.textContent=''};r.onerror=function(){b.classList.remove('on');vh.textContent=''};r.start()}})();
+render();
+/* the live shops and products (assets/feed/home.json, rebuilt every 3 hours by scripts/build-home-feed.py) */
+fetch('assets/feed/home.json?h='+Math.floor(Date.now()/3600000)).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.stores){DATA=d;render()}}).catch(function(){});
+/* install as an app (same behaviour as the previous home page) + the service worker that makes it installable */
+if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
+var mpPrompt=null,instB=document.getElementById('inst'),ih=document.getElementById('ih');
+function mpInstalled(){return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}
+if(!mpInstalled())instB.hidden=false;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();mpPrompt=e});
+window.addEventListener('appinstalled',function(){instB.hidden=true});
+instB.onclick=function(){if(mpPrompt){mpPrompt.prompt();mpPrompt.userChoice.then(function(c){if(c&&c.outcome==='accepted')instB.hidden=true;mpPrompt=null});return}
+  document.getElementById('ihP').textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)?t('ihIos'):t('ihAnd');ih.classList.add('open')};
+document.getElementById('ihX').onclick=function(){ih.classList.remove('open')};ih.onclick=function(e){if(e.target===ih)ih.classList.remove('open')};
 </script>
-<script src="js/assistant.js" defer></script>
-  <script src="js/share.js" defer></script>
 <script src="js/referral.js"></script>
-<script src="js/msw-return.js" defer></script>
 </body>
 </html>
