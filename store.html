@@ -754,42 +754,33 @@
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
 
-<!-- FOOTER -->
-<footer class="footer">
-    <div class="container">
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <img src="assets/icon-192.png" alt="MyPlopPlop" style="height:50px;margin-bottom:8px;">
-                <p>Haiti's First Marketplace. From restaurants to hardware stores, we connect you with the best merchants across Haiti.</p>
-            </div>
-            <div class="footer-col">
-                <h5>Shop</h5>
-                <a href="shop.html">All Stores</a>
-                <a href="category.html?cat=restaurants">Restaurants</a>
-                <a href="category.html?cat=supermarkets">Supermarkets</a>
-                <a href="category.html?cat=pharmacies">Pharmacies</a>
-            </div>
-            <div class="footer-col">
-                <h5>Account</h5>
-                <a href="orders.html">My Orders</a>
-                <a href="wallet.html">San Cash</a>
-                <a href="recipients.html">Recipients</a>
-                <a href="help.html">Help Center</a>
-            </div>
-            <div class="footer-col">
-                <h5>Partners</h5>
-                <a href="merchant/dashboard.html">Merchants</a>
-                <a href="rider/dashboard.html">Riders</a>
-                <a href="#">About Us</a>
-                <a href="contact.html">Contact</a>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <span>&copy; 2026 MyPlopPlop. All rights reserved.</span>
-            <span>Powered by <a href="https://48hoursready.com" style="color:var(--white);font-weight:600;">48HoursReady.com</a></span>
-        </div>
-    </div>
+<!-- FOOTER (23 Dec 2026: compact, collapsible, in the visitor's language, every link checked) -->
+<footer class="sf-foot" id="sfFoot">
+  <div class="sf-fwrap">
+    <div class="sf-fbrand"><img src="assets/icon-192.png" alt="MyPlopPlop" width="36" height="36"><div><b>MyPlopPlop</b><small data-sff="tag">Premye makètples Ayiti</small></div></div>
+    <details><summary data-sff="shop">Achte</summary><a href="shop.html" data-sff="all">Tout magazen yo</a><a href="category.html?cat=restaurants" data-sff="resto">Restoran</a><a href="category.html?cat=supermarkets" data-sff="super">Sipèmache</a><a href="category.html?cat=pharmacies" data-sff="pharma">Famasi</a></details>
+    <details><summary data-sff="acct">Kont mwen</summary><a href="orders.html" data-sff="orders">Kòmand mwen yo</a><a href="wallet.html">San Cash</a><a href="recipients.html" data-sff="recip">Benefisyè</a><a href="help.html" data-sff="help">Èd</a></details>
+    <details><summary data-sff="part">Patnè</summary><a href="merchant/register.html" data-sff="sell">Vann sou MyPlopPlop</a><a href="merchant/dashboard.html" data-sff="manage">Jere magazen mwen</a><a href="delivery-driver-register.html" data-sff="rider">Vin livrè</a><a href="https://wa.me/50946859702" target="_blank" rel="noopener" data-sff="contact">Kontakte nou (WhatsApp)</a></details>
+    <div class="sf-fbot"><span>&copy; 2026 MyPlopPlop</span><span><span data-sff="by">Yon platfòm</span> <a href="https://48hoursready.com" target="_blank" rel="noopener">48HoursReady</a></span></div>
+  </div>
 </footer>
+<style>
+.sf-foot{background:#0F172A;color:#CBD5E1;font:13.5px/1.45 var(--font-body,'Inter',system-ui,sans-serif);padding:22px 0 calc(90px + env(safe-area-inset-bottom,0px));margin-top:8px}
+.sf-fwrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.sf-fbrand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sf-fbrand img{border-radius:9px;background:#fff}
+.sf-fbrand b{display:block;color:#fff;font-size:15px}.sf-fbrand small{display:block;color:#94A3B8;font-size:12px}
+.sf-foot details{border-top:1px solid rgba(255,255,255,.1)}
+.sf-foot summary{list-style:none;cursor:pointer;padding:13px 2px;color:#fff;font-weight:600;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.sf-foot summary::-webkit-details-marker{display:none}
+.sf-foot summary::after{content:"+";font-size:18px;color:#94A3B8;line-height:1}
+.sf-foot details[open] summary::after{content:"\2212"}
+.sf-foot details a{display:block;color:#CBD5E1;text-decoration:none;padding:8px 2px 8px 10px;font-size:13.5px}
+.sf-foot details a:last-child{margin-bottom:8px}
+.sf-fbot{border-top:1px solid rgba(255,255,255,.1);margin-top:2px;padding-top:14px;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;font-size:12px;color:#94A3B8}
+.sf-fbot a{color:#fff;font-weight:600;text-decoration:none}
+@media(min-width:900px){.sf-fwrap{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:24px}.sf-foot details{border:0}.sf-foot summary{pointer-events:none}.sf-foot summary::after{display:none}.sf-fbot{grid-column:1/-1}}
+</style>
 
 <!-- WhatsApp Share -->
 <a href="#" class="whatsapp-share" id="waShare" title="Share on WhatsApp" onclick="event.preventDefault();var S=window.MPP_SHARE||{};window.open('https://wa.me/?text='+encodeURIComponent((S.text||document.title)+' '+(S.url||window.location.href)),'_blank');">
@@ -826,6 +817,20 @@
    the business category. Restaurants/bakeries = menu layout (cover, logo, popular dishes, category bar, big photos);
    every other shop = 2-column catalogue with large pictures. Same products, cart, payments and MsouWout delivery. ═══ */
 body.sf header.header { top: 0 !important; }
+/* 23 Dec 2026 (Jeffery): the Products/Info/Reviews bar scrolls with the page; only the category bar stays, flush at the very top */
+body.sf .store-tabs { position: static !important; top: auto !important; box-shadow: none; border-bottom: 1px solid #EAECF0; }
+body.sf .sf-chips { top: 0 !important; box-shadow: 0 6px 12px -10px rgba(16,24,40,.35); }
+/* the WhatsApp share circle duplicated the share button of the header: gone on store pages; MsouWout return sits in the header */
+body.sf .whatsapp-share, body.sf #mswReturn { display: none !important; }
+body.sf .ppa-bubble { width: 46px !important; height: 46px !important; }
+body.sf-atfoot .ppa-bubble { transform: translateY(24px) scale(.6) !important; opacity: 0 !important; pointer-events: none !important; }
+body.sf main.main { padding-bottom: 24px; }
+.sf-msw { display: inline-flex; align-items: center; gap: 4px; height: 38px; padding: 0 12px; border-radius: 99px; background: #fff; color: #00209F; font: 700 13px var(--font-body, 'Inter', sans-serif); text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+.sf-head.flat .sf-msw { box-shadow: none; background: #EEF2FF; }
+/* cover = a real wide photo, or the logo shown whole on a matching background */
+.sf-cover.logo { background-size: contain !important; background-repeat: no-repeat; background-position: center; }
+.sf-cover.logo::after { display: none; }
+.sf-logo img { object-fit: contain !important; }
 body.sf main.main { margin-top: 0 !important; }
 body.sf .store-banner.sf-banner { padding: 0 !important; background: #fff !important; color: var(--gray-900, #101828); min-height: 0 !important; }
 .sf-cover { position: relative; height: 112px; background-size: cover; background-position: center; }
@@ -842,12 +847,13 @@ body.sf .store-banner.sf-banner { padding: 0 !important; background: #fff !impor
 .sf-vb { display: inline-flex; align-items: center; gap: 4px; font: 600 12px var(--font-body, 'Inter', sans-serif); color: #0B5ED7; background: #EAF2FF; border-radius: 99px; padding: 3px 9px 3px 5px; white-space: nowrap; border: 0; cursor: pointer; }
 .sf-vb svg { width: 16px; height: 16px; }
 .sf-desc { color: #667085; font-size: 13.5px; margin: 0 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sf-meta { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
+.sf-meta { display: flex; gap: 6px; flex-wrap: wrap; }
 .sf-meta::-webkit-scrollbar { display: none; }
-.sf-pill { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; background: #F2F4F7; color: #101828; border-radius: 99px; padding: 6px 10px; font: 600 12.5px var(--font-body, 'Inter', sans-serif); white-space: nowrap; }
+.sf-pill { flex: 0 1 auto; max-width: 100%; white-space: normal !important; line-height: 1.3; border-radius: 16px !important; display: inline-flex; align-items: center; gap: 5px; background: #F2F4F7; color: #101828; border-radius: 99px; padding: 5px 9px; font: 600 12px var(--font-body, 'Inter', sans-serif); white-space: nowrap; }
 .sf-pill.open { color: #067647; background: #ECFDF3; }
 .sf-pill.closed { color: #B42318; background: #FEF3F2; }
 .sf-head .book-btn { margin-top: 10px; }
+.sf-addr { color: #667085; font-size: 12.5px; margin-top: 7px; line-height: 1.35; }
 .sf-head.flat { padding-top: 12px; }
 .sf-top { display: flex; align-items: center; gap: 10px; }
 .sf-top .sf-logo { margin-top: 0; width: 56px; height: 56px; border-radius: 14px; border-width: 2px; font-size: 28px; flex: 0 0 56px; }
@@ -934,6 +940,19 @@ body.sf-away .whatsapp-share, body.sf-away .ppa-bubble { transform: translateY(2
 </style>
 <script>
 /* ═══ 21 Dec 2026: storefront by business category (see the style block above) ═══ */
+var SFF = {
+    kr: { tag: 'Premye makètples Ayiti', shop: 'Achte', all: 'Tout magazen yo', resto: 'Restoran', super: 'Sipèmache', pharma: 'Famasi', acct: 'Kont mwen', orders: 'Kòmand mwen yo', recip: 'Benefisyè', help: 'Èd', part: 'Patnè', sell: 'Vann sou MyPlopPlop', manage: 'Jere magazen mwen', rider: 'Vin livrè', contact: 'Kontakte nou (WhatsApp)', by: 'Yon platfòm' },
+    fr: { tag: 'La première place de marché d’Haïti', shop: 'Acheter', all: 'Toutes les boutiques', resto: 'Restaurants', super: 'Supermarchés', pharma: 'Pharmacies', acct: 'Mon compte', orders: 'Mes commandes', recip: 'Bénéficiaires', help: 'Aide', part: 'Partenaires', sell: 'Vendre sur MyPlopPlop', manage: 'Gérer ma boutique', rider: 'Devenir livreur', contact: 'Nous contacter (WhatsApp)', by: 'Une plateforme' },
+    en: { tag: 'Haiti’s first marketplace', shop: 'Shop', all: 'All stores', resto: 'Restaurants', super: 'Supermarkets', pharma: 'Pharmacies', acct: 'My account', orders: 'My orders', recip: 'Recipients', help: 'Help', part: 'Partners', sell: 'Sell on MyPlopPlop', manage: 'Manage my store', rider: 'Become a courier', contact: 'Contact us (WhatsApp)', by: 'A platform by' },
+    es: { tag: 'El primer mercado de Haití', shop: 'Comprar', all: 'Todas las tiendas', resto: 'Restaurantes', super: 'Supermercados', pharma: 'Farmacias', acct: 'Mi cuenta', orders: 'Mis pedidos', recip: 'Beneficiarios', help: 'Ayuda', part: 'Socios', sell: 'Vender en MyPlopPlop', manage: 'Gestionar mi tienda', rider: 'Ser repartidor', contact: 'Contáctanos (WhatsApp)', by: 'Una plataforma de' },
+    pt: { tag: 'O primeiro marketplace do Haiti', shop: 'Comprar', all: 'Todas as lojas', resto: 'Restaurantes', super: 'Supermercados', pharma: 'Farmácias', acct: 'Minha conta', orders: 'Meus pedidos', recip: 'Beneficiários', help: 'Ajuda', part: 'Parceiros', sell: 'Vender no MyPlopPlop', manage: 'Gerenciar minha loja', rider: 'Ser entregador', contact: 'Fale conosco (WhatsApp)', by: 'Uma plataforma' }
+};
+function sfFooter() {
+    var d = SFF[sfLang()] || SFF.en;
+    document.querySelectorAll('[data-sff]').forEach(function (e) { var k = e.getAttribute('data-sff'); if (d[k]) e.textContent = d[k]; });
+    /* wide screens: the three columns are simply open */
+    if (window.matchMedia && matchMedia('(min-width: 900px)').matches) document.querySelectorAll('#sfFoot details').forEach(function (x) { x.open = true; });
+}
 var SF_TXT = {
     kr: { menuH: 'Meni', productsH: 'Pwodwi', all: 'Tout', popular: 'Pi popilè', favs: 'Favori', favOn: 'Ajoute nan favori', favOff: 'Retire nan favori', favEmpty: 'Ou poko gen favori. Peze ❤ sou yon pwodwi.', share: 'Pataje', shared: 'Lyen pwodwi a kopye', zoom: 'Peze pou grandi', zoomCap: 'Peze 2 fwa pou grandi · Glise pou deplase', photos: '{n} foto', noProducts: 'Poko gen pwodwi', noProductsTxt: 'Magazen sa a ap prepare. Pwodwi yo ap parèt la byento.', aboutH: 'Sou {name}', details: 'Detay', hours: 'Lè ouvèti', today: 'Jodi a', open: 'Ouvè', closedDay: 'Fèmen', pay: 'Peman', payV: 'MonCash, NatCash, kat', noReviews: 'Poko gen kòmantè pou magazen sa a.', reviewsCount: '{n} avi', loading: 'N ap chaje magazen an…', waking: 'Sèvè a ap leve, tann yon ti moman', notFound: 'Magazen pa jwenn', notFoundTxt: 'Magazen sa a poko pare oswa lyen an pa bon.', browse: 'Gade magazen yo', other: 'Lòt', days: ['Lendi', 'Madi', 'Mèkredi', 'Jedi', 'Vandredi', 'Samdi', 'Dimanch'] },
     fr: { menuH: 'Menu', productsH: 'Produits', all: 'Tout', popular: 'Les plus populaires', favs: 'Favoris', favOn: 'Ajouté aux favoris', favOff: 'Retiré des favoris', favEmpty: 'Pas encore de favoris. Touchez ❤ sur un produit.', share: 'Partager', shared: 'Lien du produit copié', zoom: 'Touchez pour agrandir', zoomCap: 'Double-touchez pour zoomer · Glissez pour déplacer', photos: '{n} photos', noProducts: 'Pas encore de produits', noProductsTxt: 'Cette boutique se prépare. Les produits arrivent bientôt.', aboutH: 'À propos de {name}', details: 'Détails', hours: 'Horaires', today: 'Aujourd’hui', open: 'Ouvert', closedDay: 'Fermé', pay: 'Paiement', payV: 'MonCash, NatCash, carte', noReviews: 'Pas encore d’avis pour cette boutique.', reviewsCount: '{n} avis', loading: 'Chargement de la boutique…', waking: 'Le serveur démarre, un instant', notFound: 'Boutique introuvable', notFoundTxt: 'Cette boutique n’est pas encore prête ou le lien est incorrect.', browse: 'Voir les boutiques', other: 'Autres', days: ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'] },
@@ -990,6 +1009,26 @@ function sfVerified() {
     var note = store.trust ? tl(store.trust.kind === 'green' ? 'gNote' : 'yNote', store.trust) : sl('verifiedMerchant');
     return '<button type="button" class="sf-vb" onclick="sfGoInfo()" title="' + sfEsc(note) + '">' + SF_ICON.check + sfEsc(sl('verifiedMerchant')) + '</button>';
 }
+/* 23 Dec 2026 (Jeffery: "the logo is still enlarged and severely cropped"): a cover that is not a wide photo (a logo,
+   a square picture, or the logo itself) is shown WHOLE and centred, on the colour of its own edges */
+function sfFitCover() {
+    var el = document.getElementById('sfCover'); if (!el || !store.cover) return;
+    var im = new Image();
+    im.onload = function () {
+        var r = im.naturalWidth / Math.max(1, im.naturalHeight);
+        if (r >= 1.6 && store.cover !== store.logo) return;          /* a real wide photo: fill the band */
+        var bg = '#F2F4F7';
+        try {
+            var c = document.createElement('canvas'), w = 24, h = Math.max(1, Math.round(24 / r)); c.width = w; c.height = h;
+            var g = c.getContext('2d'); g.drawImage(im, 0, 0, w, h);
+            var d = g.getImageData(0, 0, w, h).data, R = 0, G = 0, B = 0, n = 0;
+            for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) if (x === 0 || y === 0 || x === w - 1 || y === h - 1) { var i = (y * w + x) * 4; R += d[i]; G += d[i + 1]; B += d[i + 2]; n++; }
+            bg = 'rgb(' + Math.round(R / n) + ',' + Math.round(G / n) + ',' + Math.round(B / n) + ')';
+        } catch (x) {}
+        el.classList.add('logo'); el.style.backgroundColor = bg;
+    };
+    im.src = store.cover;
+}
 function sfGoInfo() { var t = document.querySelector('.store-tabs .tab[data-tab="about"]'); if (t) { t.click(); var b = document.getElementById('aboutContainer'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
 /* the compact header: cover photo (or the shop's colours), logo, name, verified badge, one line of facts */
 function sfHeader(theme) {
@@ -997,26 +1036,31 @@ function sfHeader(theme) {
     b.className = 'store-banner sf-banner'; b.removeAttribute('style');
     var cover = store.cover ? 'background-image:url("' + String(store.cover).replace(/["\\\n\r]/g, '') + '")' : 'background:' + theme.gradient;
     var backB = '<a href="shop.html" class="sf-cbtn" aria-label="' + sfEsc(sl('back')) + '" title="' + sfEsc(sl('back')) + '">' + SF_ICON.back + '</a>';
+    /* someone who came from MsouWout gets the way back HERE, not as a floating button over the products */
+    var msw = false; try { msw = /[?&]from=msouwout(&|$)/.test(location.search) || sessionStorage.getItem('msw_return') === '1'; if (msw) sessionStorage.setItem('msw_return', '1'); } catch (x) {}
+    if (msw) backB += '<a href="https://msouwout.com/" class="sf-msw">‹ MsouWout</a>';
     var shareB = '<button type="button" class="sf-cbtn" onclick="sfShareStore()" aria-label="' + sfEsc(sft('share')) + '">' + SF_ICON.share + '</button>';
     var logoB = '<div class="sf-logo" style="background:' + (store.logo ? '#fff' : theme.iconBg) + '">' + (store.logo ? '<img src="' + sfEsc(store.logo) + '" alt="">' : (category ? category.icon : '🏪')) + '</div>';
     var titleB = '<div class="sf-title"><h1 class="store-banner-name">' + sfEsc(store.name) + '</h1>' + sfVerified() + '</div>' + (store.description ? '<div class="sf-desc">' + sfEsc(store.description) + '</div>' : '');
     var h;
     if (store.cover) {
-        h = '<div class="sf-cover photo" style="' + sfEsc(cover) + '"><div class="sf-cbtns">' + backB + '<span class="sp"></span>' + shareB + '</div></div><div class="sf-head">' + logoB + titleB;
+        h = '<div class="sf-cover photo" id="sfCover" style="' + sfEsc(cover) + '"><div class="sf-cbtns">' + backB + '<span class="sp"></span>' + shareB + '</div></div><div class="sf-head">' + logoB + titleB;
     } else {
         /* no cover photo: one compact row, the shop's colour on a thin line */
         h = '<div style="height:5px;' + sfEsc('background:' + theme.gradient) + '"></div><div class="sf-head flat"><div class="sf-top">' + backB + logoB + '<div class="sf-tb">' + titleB + '</div>' + shareB + '</div>';
     }
-    h += '<div class="sf-meta">' + (store.open ? '<span class="sf-pill open">● ' + sfEsc(sl('open')) + '</span>' : '<span class="sf-pill closed">● ' + sfEsc(sl('closed')) + '</span>');
+    h += '<div class="sf-meta">' + (store.open ? '<span class="sf-pill open">● ' + sfEsc(sft('open')) + '</span>' : '<span class="sf-pill closed">● ' + sfEsc(sl('closed')) + '</span>');
     if (store.reviews > 0) h += '<span class="sf-pill">⭐ ' + store.rating + ' (' + store.reviews + ')</span>';
     if (!store.service) h += '<span class="sf-pill">🕐 ' + sfEsc(sl('minutes', { n: store.eta })) + '</span><span class="sf-pill">🛵 ' + sfEsc(deliveryLabel(store.deliveryFee)) + '</span>';
     else h += '<span class="sf-pill">' + sfEsc(sl('byAppt')) + '</span>';
-    if (category) h += '<span class="sf-pill">' + category.icon + ' ' + sfEsc(catName(category)) + '</span>';
-    if (store.address) h += '<span class="sf-pill">📍 ' + sfEsc(store.address) + '</span>';
     h += '</div>';
+    /* 23 Dec 2026: the address as a quiet line of its own (a long address never cuts a badge) */
+    if (store.address) h += '<div class="sf-addr">📍 ' + sfEsc(store.address) + '</div>';
     if (store.service) h += '<button type="button" class="book-btn" id="bookTop" onclick="openBooking()">' + sl('book') + '</button>';
     b.innerHTML = h + '</div>';
     document.body.classList.add('sf');
+    sfFooter();
+    sfFitCover();
 }
 var sfFilter = 'all';
 function sfSoldTag(p) {
@@ -1181,6 +1225,8 @@ function sfHoursHtml() {
         var y = window.scrollY;
         if (y > lastY + 6) document.body.classList.add('sf-away'); else if (y < lastY - 6) document.body.classList.remove('sf-away');
         lastY = y; clearTimeout(t); t = setTimeout(function () { document.body.classList.remove('sf-away'); }, 1200);
+        var f = document.getElementById('sfFoot');
+        if (f) document.body.classList.toggle('sf-atfoot', f.getBoundingClientRect().top < window.innerHeight - 40);
     }, { passive: true });
 })();
 </script>
