@@ -1060,6 +1060,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
 /* 16 Oct 2026: delivery code, cancel and refund wording */
 var T2 = {
     ht: {
+        ready_by: 'Machann nan di l ap pare vè {t}', ready_by_sub: 'Apeprè {m} minit. Chofè a ap vin pran l lè l pare.',
         code_label: 'Kòd livrezon ou', code_label_pickup: 'Kòd pou ranmase kòmand lan',
         code_help: 'Bay chofè a kòd sa a SÈLMAN lè ou gen kòmand lan nan men w.',
         code_help_pickup: 'Montre kòd sa a nan magazen an lè w ap ranmase kòmand lan.', code_label_dine: 'Kòd ou · Tab {t}', code_help_dine: 'Restoran an ap sèvi w nan tab ou. Bay kòd sa a lè yo pote manje a.',
@@ -1071,6 +1072,7 @@ var T2 = {
         os_platform_fee: 'Frè sèvis'
     },
     fr: {
+        ready_by: 'Le commerçant indique : prête vers {t}', ready_by_sub: 'Environ {m} minutes. Le livreur la récupère dès qu’elle est prête.',
         code_label: 'Votre code de livraison', code_label_pickup: 'Code de retrait',
         code_help: 'Donnez ce code au livreur UNIQUEMENT quand vous avez la commande en main.',
         code_help_pickup: 'Montrez ce code au magasin quand vous récupérez la commande.', code_label_dine: 'Votre code · Table {t}', code_help_dine: 'Le restaurant vous sert à votre table. Donnez ce code quand on vous apporte le repas.',
@@ -1082,6 +1084,7 @@ var T2 = {
         os_platform_fee: 'Frais de service'
     },
     en: {
+        ready_by: 'The shop says it will be ready around {t}', ready_by_sub: 'About {m} minutes. The driver picks it up as soon as it is ready.',
         code_label: 'Your delivery code', code_label_pickup: 'Your pickup code',
         code_help: 'Give this code to the driver ONLY when the order is in your hands.',
         code_help_pickup: 'Show this code at the shop when you collect your order.', code_label_dine: 'Your code · Table {t}', code_help_dine: 'The restaurant serves you at your table. Give this code when your food arrives.',
@@ -1093,6 +1096,7 @@ var T2 = {
         os_platform_fee: 'Service fee'
     },
     es: {
+        ready_by: 'La tienda indica: listo hacia las {t}', ready_by_sub: 'Unos {m} minutos. El repartidor lo recoge en cuanto esté listo.',
         code_label: 'Tu código de entrega', code_label_pickup: 'Tu código de retiro',
         code_help: 'Da este código al repartidor SOLO cuando tengas el pedido en la mano.',
         code_help_pickup: 'Muestra este código en la tienda al recoger tu pedido.', code_label_dine: 'Tu código · Mesa {t}', code_help_dine: 'El restaurante te sirve en tu mesa. Da este código cuando llegue tu comida.',
@@ -1104,6 +1108,7 @@ var T2 = {
         os_platform_fee: 'Tarifa de servicio'
     },
     pt: {
+        ready_by: 'A loja informa: pronto por volta das {t}', ready_by_sub: 'Cerca de {m} minutos. O entregador busca assim que estiver pronto.',
         code_label: 'Seu código de entrega', code_label_pickup: 'Seu código de retirada',
         code_help: 'Dê este código ao entregador SÓ quando o pedido estiver na sua mão.',
         code_help_pickup: 'Mostre este código na loja ao retirar o pedido.', code_label_dine: 'Seu código · Mesa {t}', code_help_dine: 'O restaurante serve você na mesa. Informe este código quando a comida chegar.',
@@ -1289,6 +1294,12 @@ function renderOrder(order) {
         html += '<br><strong>' + t('os_escrow_auto') + '</strong> ' + formatDate(order.autoReleaseAt) + ' ' + formatTime(order.autoReleaseAt);
     }
     html += '</div></div></div>';
+
+    /* 23 Dec 2026: the time the shop gave when it accepted ("ready in 20 min") */
+    if (order.readyBy && (order.ppStatus === 'confirmed' || order.ppStatus === 'preparing')) {
+        var rbt = new Date(order.readyBy).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        html += '<div class="os-escrow" style="display:flex;gap:10px;align-items:center"><span style="font-size:22px">⏱</span><div><b>' + esc(t('ready_by').replace('{t}', rbt)) + '</b><br><small>' + esc(t('ready_by_sub').replace('{m}', order.prepMinutes)) + '</small></div></div>';
+    }
 
     // Driver Card
     if (order.driver && order.driver.name) {
@@ -1481,6 +1492,7 @@ function mapPPOrderToDisplay(order) {
         serviceFee: order.serviceFee,
         wasPaid: order.paymentStatus === 'paid' || order.paymentStatus === 'refunded' || !!order.refund,
         driver: order.rider ? { name: order.rider.name, phone: order.rider.phone } : null,
+        readyBy: order.readyBy || null, prepMinutes: order.prepMinutes || 0, ppStatus: order.status,
         statusHistory: [],
         autoReleaseAt: order.payoutAvailableAt
     };

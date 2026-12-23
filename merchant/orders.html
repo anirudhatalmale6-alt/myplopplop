@@ -77,6 +77,9 @@
     st_delivered: { kr:'Livre', fr:'Livrée', en:'Delivered', es:'Entregado' },
     st_cancelled: { kr:'Anile', fr:'Annulée', en:'Cancelled', es:'Cancelado' },
     title:   { kr:'Kòmand', fr:'Commandes', en:'Orders', es:'Pedidos' },
+    /* 23 Dec 2026: the time the shop needs, given when it accepts */
+    prepIn:  { kr:'Pare nan', fr:'Prête dans', en:'Ready in', es:'Lista en' },
+    readyAt: { kr:'Pare vè {t}', fr:'Prête vers {t}', en:'Ready around {t}', es:'Lista hacia las {t}' },
     all:     { kr:'Tout', fr:'Toutes', en:'All', es:'Todos' },
     news:    { kr:'Nouvo', fr:'Nouvelles', en:'New', es:'Nuevos' },
     active:  { kr:'An kou', fr:'En cours', en:'In progress', es:'En curso' },
@@ -126,7 +129,7 @@
     });
   }
 
-  var storeId = null, orders = [], tab = 'new';
+  var storeId = null, orders = [], tab = 'new', shopCat = '';
   var TABS = [
     ['new',    'news',   ['pending']],
     ['active', 'active', ['confirmed', 'preparing', 'ready', 'picked_up', 'delivering']],
@@ -226,6 +229,18 @@
     var actions = '', notes = '';
     if (!paid && o.status === 'pending') notes += '<div class="mp-wait">' + L_('waitPay') + '</div>';
     var noDrv = o.deliveryType === 'pickup' || o.deliveryType === 'dine_in';
+    if (next && next.to === 'confirmed') {
+      /* restaurants usually need less than a boutique: a sensible first choice, the shop can change it */
+      var food = /restaurant|bakery/.test(String(shopCat || ''));
+      var opts = [10, 15, 20, 30, 45, 60, 90, 120, 180].map(function (m) {
+        return '<option value="' + m + '"' + (m === (food ? 20 : 30) ? ' selected' : '') + '>' + (m < 60 ? m + ' min' : (m / 60 | 0) + ' h' + (m % 60 ? ' ' + (m % 60) : '')) + '</option>';
+      }).join('');
+      actions += '<label class="mp-prep" style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;width:100%;">' + L_('prepIn') +
+        ' <select id="pm_' + o._id + '" style="flex:1;max-width:140px;padding:8px;border-radius:10px;border:1.5px solid #E5E7EB;font:600 14px inherit;background:#fff;">' + opts + '</select></label>';
+    }
+    if (o.readyBy && (o.status === 'confirmed' || o.status === 'preparing')) {
+      notes += '<div class="mp-info">⏱ ' + MP.esc(L_('readyAt').replace('{t}', new Date(o.readyBy).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }))) + '</div>';
+    }
     if (next) {
       var lbl = (next.label === 'ready' && noDrv) ? (o.deliveryType === 'dine_in' ? 'readyServe' : 'readyNoDrv') : next.label;
       actions += '<button class="mp-btn ' + next.cls + '" style="flex:1;" data-adv="' + o._id + '" data-to="' + next.to + '">' + L_(lbl) + '</button>';
@@ -299,12 +314,15 @@
   function advance(id, to, btn) {
     // an accepted order leaves "New": follow it to "In progress"
     if (to === 'confirmed' && tab === 'new') tab = 'active';
-    return act('/api/orders/' + id + '/status', 'PUT', { status: to }, btn);
+    var body = { status: to }, sel = document.getElementById('pm_' + id);
+    if (to === 'confirmed' && sel) body.prepMinutes = parseInt(sel.value, 10);
+    return act('/api/orders/' + id + '/status', 'PUT', body, btn);
   }
 
   langBar();
   MP.boot('orders', function (data) {
     storeId = data.store._id;
+    shopCat = data.store.category;
     load();
     // new paid orders and driver arrivals show up without pressing Refresh -
     // but never while the shop is typing a code
